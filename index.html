@@ -1,0 +1,6730 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黄金史诗 · 资料 Wiki</title>
+<style>
+:root{
+  --bg:#0e1016; --bg2:#161a24; --bg3:#1e2430; --line:#2a3140;
+  --fg:#e8eaf0; --fg2:#a7b0c0; --fg3:#6f7a8d;
+  --gold:#e8c47a; --gold2:#c9a24d; --accent:#7aa2ff;
+  --radius:12px;
+  --red:#e57373; --green:#7fbf8f; --blue:#7aa2ff; --purple:#b08cff; --cyan:#63c6c6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--fg);
+  font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+  font-size:14px; line-height:1.65; min-height:100vh;
+}
+img{max-width:100%;height:auto}
+a{color:var(--accent);text-decoration:none}
+
+/* 顶栏 */
+.top{
+  position:sticky;top:0;z-index:50;
+  background:linear-gradient(180deg,#12151d 0%,#0e1016 100%);
+  border-bottom:1px solid var(--line);
+  padding:14px 20px 10px;
+}
+.top-in{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand h1{font-size:19px;margin:0;letter-spacing:.5px;color:var(--gold);font-weight:700}
+.brand .sub{font-size:12px;color:var(--fg3)}
+.brand .stat{margin-left:auto;font-size:12px;color:var(--fg3)}
+.search-wrap{position:relative}
+.search{
+  width:100%;background:var(--bg3);border:1px solid var(--line);color:var(--fg);
+  border-radius:10px;padding:11px 42px 11px 14px;font-size:14px;outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+.search:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(200,162,77,.12)}
+.search::placeholder{color:var(--fg3)}
+.clear{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  background:none;border:none;color:var(--fg3);cursor:pointer;font-size:18px;line-height:1;
+  display:none;padding:4px 8px;border-radius:6px;
+}
+.clear:hover{color:var(--fg);background:var(--bg)}
+.clear.show{display:block}
+
+/* 分类 tab */
+.tabs{max-width:1180px;margin:0 auto;padding:12px 20px 0;display:flex;gap:6px;flex-wrap:wrap}
+.tab{
+  background:transparent;border:1px solid transparent;color:var(--fg2);
+  padding:6px 13px;border-radius:8px;cursor:pointer;font-size:13px;transition:.15s;
+}
+.tab:hover{color:var(--fg);background:var(--bg2)}
+.tab.active{color:var(--gold);background:rgba(232,196,122,.1);border-color:rgba(232,196,122,.3)}
+.tab .n{font-size:11px;color:var(--fg3);margin-left:4px}
+.tab.active .n{color:var(--gold2)}
+
+/* 筛选行 */
+.filters{max-width:1180px;margin:0 auto;padding:10px 20px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{
+  background:var(--bg2);border:1px solid var(--line);color:var(--fg2);
+  padding:4px 10px;border-radius:20px;cursor:pointer;font-size:12px;transition:.15s;
+}
+.chip:hover{color:var(--fg);border-color:var(--fg3)}
+.chip.active{background:rgba(122,162,255,.14);border-color:var(--accent);color:#a9c0ff}
+.filter-label{font-size:12px;color:var(--fg3);white-space:nowrap}
+
+/* 主内容 */
+.main{max-width:1180px;margin:0 auto;padding:16px 20px 60px}
+.section-title{font-size:13px;color:var(--fg3);margin:0 0 12px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+
+.group{margin-bottom:30px}
+.group-title{
+  font-size:14px;color:var(--gold);margin:0 0 13px;padding-bottom:8px;
+  border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;
+}
+.group-count{
+  font-size:11px;color:var(--fg3);background:var(--bg3);
+  border:1px solid var(--line);border-radius:10px;padding:1px 8px;
+}
+
+.item{
+  background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 15px;cursor:pointer;transition:.15s;position:relative;overflow:hidden;
+}
+.item:hover{border-color:var(--gold2);background:var(--bg3);transform:translateY(-1px)}
+.item:active{transform:translateY(0)}
+.item h3{margin:0 0 7px;font-size:15px;color:var(--fg);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.item .excerpt{
+  color:var(--fg2);font-size:12.5px;line-height:1.6;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.item .meta{margin-top:9px;display:flex;gap:6px;flex-wrap:wrap}
+.badge{
+  font-size:10.5px;padding:2px 7px;border-radius:5px;background:var(--bg3);
+  color:var(--fg3);border:1px solid var(--line);white-space:nowrap;
+}
+.badge.kind{color:var(--gold);border-color:rgba(232,196,122,.28);background:rgba(232,196,122,.07)}
+.badge.series{color:var(--cyan);border-color:rgba(99,198,198,.25)}
+.badge.src{color:var(--purple);border-color:rgba(176,140,255,.25)}
+.badge.role{color:#7fd1a6;border-color:rgba(127,209,166,.3);background:rgba(127,209,166,.08)}
+.badge.cat-card{color:var(--gold);border-color:rgba(232,196,122,.28);background:rgba(232,196,122,.07)}
+.badge.cat-mechanic{color:var(--purple);border-color:rgba(176,140,255,.28);background:rgba(176,140,255,.07)}
+.badge.cat-effect{color:#7fd1a6;border-color:rgba(127,209,166,.3);background:rgba(127,209,166,.08)}
+.badge.cat-other{color:var(--red);border-color:rgba(229,115,115,.28);background:rgba(229,115,115,.07)}
+mark{background:rgba(232,196,122,.22);color:var(--gold);border-radius:3px;padding:0 2px}
+
+.empty{text-align:center;color:var(--fg3);padding:70px 20px;font-size:14px}
+.empty .big{font-size:30px;margin-bottom:10px;opacity:.5}
+
+/* 详情抽屉 */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:90;
+  opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.overlay.show{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);
+  background:var(--bg2);border-left:1px solid var(--line);z-index:100;
+  transform:translateX(100%);transition:transform .25s cubic-bezier(.2,.8,.2,1);
+  display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.4);
+}
+.drawer.show{transform:translateX(0)}
+.drawer-head{
+  padding:20px 24px 16px;border-bottom:1px solid var(--line);
+  display:flex;align-items:flex-start;gap:12px;
+}
+.drawer-head .t{flex:1;min-width:0}
+.drawer-head h2{margin:0 0 6px;font-size:20px;color:var(--gold);word-break:break-word}
+.drawer-head .badges{display:flex;gap:6px;flex-wrap:wrap}
+.close{
+  background:var(--bg3);border:1px solid var(--line);color:var(--fg2);
+  width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:18px;line-height:1;flex-shrink:0;
+}
+.close:hover{color:var(--fg);border-color:var(--fg3)}
+.drawer-body{padding:20px 24px 50px;overflow-y:auto;flex:1}
+.body-text{font-size:14px;line-height:1.85;white-space:pre-wrap;word-break:break-word;color:var(--fg)}
+.body-text .kw{
+  color:var(--gold);border-bottom:1px dashed rgba(232,196,122,.4);
+  cursor:pointer;padding:0 1px;
+}
+.body-text .kw:hover{background:rgba(232,196,122,.12)}
+.sec{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.sec h4{margin:0 0 10px;font-size:12px;color:var(--fg3);font-weight:600;letter-spacing:.5px}
+.tag-link{
+  display:inline-block;background:var(--bg3);border:1px solid var(--line);color:var(--fg2);
+  padding:3px 9px;border-radius:6px;font-size:12px;margin:0 6px 6px 0;cursor:pointer;
+}
+.tag-link:hover{border-color:var(--accent);color:#a9c0ff}
+.arche-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.arche-card{background:var(--bg3);border:1px solid var(--line);border-radius:10px;padding:16px}
+.arche-card h3{margin:0 0 10px;color:var(--gold);font-size:16px}
+.arche-row{margin:6px 0;font-size:13px;color:var(--fg2)}
+.arche-row b{color:var(--fg3);font-weight:500;margin-right:6px}
+.mech-preview{
+  display:block;cursor:pointer;background:var(--bg3);border:1px solid var(--line);
+  border-left:3px solid var(--cyan);border-radius:8px;padding:12px 14px;margin:10px 0;
+  transition:border-color .15s,background .15s;
+}
+.mech-preview:hover{border-color:var(--cyan);background:var(--bg2)}
+.mp-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.mp-title{font-size:13.5px;color:var(--cyan);font-weight:600}
+.mp-badge{font-size:10px;padding:1px 6px;border-radius:4px;background:rgba(99,198,198,.1);color:var(--cyan);border:1px solid rgba(99,198,198,.25)}
+.mp-open{margin-left:auto;font-size:11px;color:var(--fg3)}
+.mech-preview:hover .mp-open{color:var(--cyan)}
+.mp-text{font-size:12.5px;line-height:1.75;color:var(--fg2);white-space:pre-wrap;word-break:break-word}
+.mp-badge.mp-card{color:var(--gold);border-color:rgba(232,196,122,.28);background:rgba(232,196,122,.07)}
+.mp-badge.mp-mechanic{color:var(--purple);border-color:rgba(176,140,255,.28);background:rgba(176,140,255,.07)}
+.mp-badge.mp-effect{color:#7fd1a6;border-color:rgba(127,209,166,.3);background:rgba(127,209,166,.08)}
+.mp-badge.mp-other{color:var(--red);border-color:rgba(229,115,115,.28);background:rgba(229,115,115,.07)}
+.mp-more{font-size:11.5px;color:var(--fg3);padding:4px 2px}
+.hint{font-size:11.5px;color:var(--fg3);margin-top:8px}
+
+.kbd{
+  font-family:ui-monospace,monospace;font-size:10px;background:var(--bg3);
+  border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 5px;color:var(--fg3);
+}
+@media (max-width:640px){
+  .grid{grid-template-columns:1fr}
+  .top{padding:12px 14px 8px}
+  .tabs,.filters,.main{padding-left:14px;padding-right:14px}
+  .drawer-head,.drawer-body{padding-left:18px;padding-right:18px}
+  .brand .stat{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <div class="brand">
+      <h1>黄金史诗 · 资料 Wiki</h1>
+      <span class="sub">卡牌 / 机制 / 效果 / 其他 / 成就 / 流派 / 角色文案 一站式查询</span>
+      <span class="stat" id="stat"></span>
+    </div>
+    <div class="search-wrap">
+      <input id="search" class="search" type="text" autocomplete="off"
+             placeholder="搜索卡牌、机制、成就、角色…  按 / 聚焦" >
+      <button id="clear" class="clear" title="清空">×</button>
+    </div>
+  </div>
+</div>
+
+<nav class="tabs" id="tabs"></nav>
+<div class="filters" id="filters"></div>
+
+<main class="main">
+  <p class="section-title" id="sectionTitle"></p>
+  <div id="grid"></div>
+  <div class="empty" id="empty" style="display:none">
+    <div class="big">⌕</div><div>没有匹配的结果，换个关键词试试</div>
+  </div>
+</main>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="详情">
+  <div class="drawer-head">
+    <div class="t"><h2 id="dTitle"></h2><div class="badges" id="dBadges"></div></div>
+    <button class="close" id="close" title="关闭">×</button>
+  </div>
+  <div class="drawer-body" id="dBody"></div>
+</aside>
+
+<script>
+/* ============ 数据（生成时内嵌） ============ */
+const DATA = {
+ "generated": "2026-12-14 22:16",
+ "items": [
+  {
+   "id": "g0",
+   "name": "希儿",
+   "base": "希儿",
+   "kind": "卡牌",
+   "text": "打出后对对方造成1点伤害，如果手牌「希儿」造成的伤害大于等于4点，则使「希儿」获得一个额外回合。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "再现"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g1",
+   "name": "再现",
+   "base": "再现",
+   "kind": "机制",
+   "text": "队伍中存在「希儿」时生效\n每获得一张重复卡牌后获得一层「再现」，每层「再现」持续2回合，当「希儿」行动时，造成与当前「再现」层数相同的附加伤害，并在「希儿」行动后清空。重铸卡牌可以被计入「再现」。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "希儿"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g2",
+   "name": "布洛妮娅",
+   "base": "布洛妮娅",
+   "kind": "卡牌",
+   "text": "打出后我方获得一层「作战再部署」。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "增伤",
+    "额外回合",
+    "作战再部署",
+    "角色效果"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g3",
+   "name": "作战再部署",
+   "base": "作战再部署",
+   "kind": "机制",
+   "text": "使我方立即获得一个额外回合，并使该额外回合内卡牌造成的总伤害提高1点。\n「作战再部署」不可叠加。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "布洛妮娅",
+    "增伤",
+    "额外回合",
+    "角色效果"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g4",
+   "name": "阿格莱雅",
+   "base": "阿格莱雅",
+   "kind": "卡牌",
+   "text": "打出后对对方造成1点伤害，该手牌打出后不会消失，且获得效果「至高之姿」。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "衣匠",
+    "至高之姿",
+    "角色效果",
+    "召唤物"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g5",
+   "name": "至高之姿",
+   "base": "至高之姿",
+   "kind": "机制",
+   "text": "持续四回合，生效期间每回合我方都会获得一张召唤物手牌「阿格莱雅·衣匠」。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "角色效果",
+    "阿格莱雅"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g6",
+   "name": "阿格莱雅·衣匠",
+   "base": "阿格莱雅·衣匠",
+   "kind": "卡牌",
+   "text": "打出后对对方造成2点伤害。「阿格莱雅·衣匠」造成的伤害视为两次伤害。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "召唤物",
+    "阿格莱雅",
+    "至高之姿"
+   ],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g7",
+   "name": "缇宝",
+   "base": "缇宝",
+   "kind": "卡牌",
+   "text": "打出后使我方接下来造成的总伤害＋2，持续3回合。当我方通过卡牌技能获得手牌时，立即造成1点伤害，每张卡牌只能触发一次。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "追加攻击",
+    "增伤"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g8",
+   "name": "那刻夏",
+   "base": "那刻夏",
+   "kind": "卡牌",
+   "text": "打出后进行技能判定，随机抽取一个效果并立刻生效：「质性揭露」、「升华」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "行动技",
+    "质性揭露",
+    "升华",
+    "重铸"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g9",
+   "name": "质性揭露",
+   "base": "质性揭露",
+   "kind": "机制",
+   "text": "持有「质性揭露」时，卡牌被打出后不会失去，生效一次，持续三回合。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g10",
+   "name": "升华",
+   "base": "升华",
+   "kind": "机制",
+   "text": "持有「升华」时我方重铸卡牌时不会消耗次数，生效一次。「升华」上限为3层。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g11",
+   "name": "赛飞儿",
+   "base": "赛飞儿",
+   "kind": "卡牌",
+   "text": "打出后对对方造成1点伤害，并施加一层无法被解除的负面效果「老主顾」，持续三回合，且获得一张不被视为召唤物的手牌「诡计的祝福」。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "诡计的祝福",
+    "负面效果",
+    "天赋效果"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g12",
+   "name": "老主顾",
+   "base": "老主顾",
+   "kind": "机制",
+   "text": "该效果持续期间，会记录我方对对方造成的伤害。上限25点。\n「老主顾」持续回合结束后，若「诡计的祝福」没有被打出，立即打出该卡牌。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g13",
+   "name": "诡计的祝福",
+   "base": "诡计的祝福",
+   "kind": "卡牌",
+   "text": "打出后「老主顾」每有5点记录，立即对其造成1点伤害。若被打出后「老主顾」的持续回合没有结束，则立即使对方失去效果「老主顾」。\n（若「诡计的祝福」被丢弃或重铸，对方立即失去「老主顾」）",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "赛飞儿"
+   ],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g14",
+   "name": "风堇",
+   "base": "风堇",
+   "kind": "卡牌",
+   "text": "打出后回复2点生命，并获得一张召唤手牌「小伊卡」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "治疗",
+    "召唤物",
+    "小伊卡"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g15",
+   "name": "小伊卡",
+   "base": "小伊卡",
+   "kind": "卡牌",
+   "text": "记录接下来的所有非溢出治疗量，我方每受到一次伤害，都会消耗两点记录回复1点生命。打出手牌「小伊卡」时造成同等当前记录量的伤害，上限为10。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "治疗",
+    "召唤物",
+    "风堇"
+   ],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g16",
+   "name": "白厄",
+   "base": "白厄",
+   "kind": "卡牌",
+   "text": "打出后获得2枚「火种」并使我方进入「救世」状态，当累计获得12枚「火种」时累计「火种」清零，获得卡牌「卡厄斯兰那」并退出「救世」状态获得三层「毁伤」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "卡厄斯兰那",
+    "救世",
+    "角色效果"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g17",
+   "name": "救世",
+   "base": "救世",
+   "kind": "机制",
+   "text": "每受到伤害或对对方造成伤害时获得一枚「火种」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "白厄",
+    "角色效果",
+    "卡厄斯兰那"
+   ],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g18",
+   "name": "卡厄斯兰娜",
+   "base": "卡厄斯兰娜",
+   "kind": "卡牌",
+   "text": "打出造成3点伤害，打出后不会消失并消耗一层「毁伤」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "白厄",
+    "救世"
+   ],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g19",
+   "name": "毁伤",
+   "base": "毁伤",
+   "kind": "机制",
+   "text": "每失去一层「毁伤」获得一个额外回合，当我方持有「毁伤」时只能打出「卡厄斯兰那」，失去所有「毁伤」时丢弃手牌「卡厄斯兰那」",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g20",
+   "name": "刻律德菈",
+   "base": "刻律德菈",
+   "kind": "卡牌",
+   "text": "打出后为我方施加一层「君王执棋」。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "追加攻击"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g21",
+   "name": "君王执棋",
+   "base": "君王执棋",
+   "kind": "机制",
+   "text": "持续3回合。处于「君王执棋」效果的手牌，造成伤害超过3点时，立即使这张手牌获得一个额外回合，该效果最多触发2次，重复释放技能刷新次数。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g22",
+   "name": "海瑟音",
+   "base": "海瑟音",
+   "kind": "卡牌",
+   "text": "打出后对对方造成1点伤害，并对其施加一层「浪潮」。若对方持有的持续伤害大于等于3层，则使对方陷入负面状态「酣醉」。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "浪潮",
+    "酣醉",
+    "持续伤害",
+    "负面效果"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g23",
+   "name": "酣醉",
+   "base": "酣醉",
+   "kind": "机制",
+   "text": "处于「酣醉」状态下的对方每打出2张牌或行动1次都会增加一层「浪潮」。持续两回合。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "海瑟音",
+    "浪潮",
+    "负面效果",
+    "角色效果"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g24",
+   "name": "浪潮",
+   "base": "浪潮",
+   "kind": "机制",
+   "text": "被视为持续伤害。持有方每次行动时减少一层造成1点伤害，最高叠加10层。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "海瑟音",
+    "酣醉",
+    "持续伤害",
+    "负面效果",
+    "角色效果"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g25",
+   "name": "遐蝶",
+   "base": "遐蝶",
+   "kind": "卡牌",
+   "text": "消耗2点生命，对对方造成2点伤害。\n可选：额外消耗2点血量，获得一张手牌「死龙」，并使「遐蝶」额外行动一次。\n手牌「死龙」存在期间，再次释放手牌「遐蝶」，额外消耗1点血量使「死龙」造成1点伤害。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "额外回合",
+    "召唤物",
+    "死龙"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g26",
+   "name": "死龙",
+   "base": "死龙",
+   "kind": "卡牌",
+   "text": "打出后造成3点伤害，若当前生命小于5点，则立即回复3点生命",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "遐蝶",
+    "治疗",
+    "召唤物"
+   ],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g27",
+   "name": "万敌",
+   "base": "万敌",
+   "kind": "卡牌",
+   "text": "打出时失去2点血量，对敌方造成3点伤害。当「万敌」被打出或丢弃时，不会失去（限一次）\n第二次打出时可选：\n打出时失去1点血量，造成2点伤害\n失去2点血量，造成2点伤害并获得一个额外回合（额外回合不可打出「万敌」）",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g28",
+   "name": "长夜月",
+   "base": "长夜月",
+   "kind": "卡牌",
+   "text": "打出后对对方造成1点真实伤害，并回复我方1点血量。\n可选：\n消耗3点血量，获得上一轮打出的所有卡牌（全局限两次）\n失去2张手牌，获得上一轮消耗的所有血量（全局限两次）",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g29",
+   "name": "盗火行者",
+   "base": "盗火行者",
+   "kind": "卡牌",
+   "text": "打出后消耗4点生命值，获得3张召唤物手牌「残破容器」。\n当对方获得的增益效果超过4层时，使盗火行者进入「镣铐崩解」状态",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g30",
+   "name": "镣铐崩解",
+   "base": "镣铐崩解",
+   "kind": "机制",
+   "text": "进入该状态后，我方每失去3点生命，都会使我方获得一张召唤物手牌「残破容器」。\n当我方生命值低于7点时，释放一次「莫因舍弃而哭泣」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g31",
+   "name": "残破容器",
+   "base": "残破容器",
+   "kind": "卡牌",
+   "text": "同时只能存在4张手牌「残破容器」，每张残破容器可抵挡2点伤害。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g32",
+   "name": "莫因舍弃而哭泣",
+   "base": "莫因舍弃而哭泣",
+   "kind": "卡牌",
+   "text": "释放后对对方造成2点伤害，每有1张手牌「残破容器」对对方额外造成1点伤害。并回复4点生命",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "其他"
+  },
+  {
+   "id": "g33",
+   "name": "丹恒·腾荒",
+   "base": "丹恒·腾荒",
+   "kind": "卡牌",
+   "text": "打出后使我方获得4层特殊护盾「岩脊」。\n当我方「岩脊」层数为0时，立即回复2点生命。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g34",
+   "name": "岩脊",
+   "base": "岩脊",
+   "kind": "机制",
+   "text": "特殊护盾，每层可抵挡2点伤害和1点真实伤害。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g35",
+   "name": "昔涟（一模）",
+   "base": "昔涟",
+   "kind": "卡牌",
+   "text": "打出后对对方造成2点伤害，并记录接下来我方的增益效果。我方每获得一个增益效果都为「因你而在的记忆」增加一点充能点。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g36",
+   "name": "因你而在的记忆",
+   "base": "因你而在的记忆",
+   "kind": "机制",
+   "text": "我方每获得一个增益效果都为「因你而存在的记忆」增加一点充能点，上限8层。充能点达到4层时，立即释放一次「浪漫祝愿」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g37",
+   "name": "浪漫祝愿",
+   "base": "浪漫祝愿",
+   "kind": "卡牌",
+   "text": "使我方接下来四个回合内攻击时额外对对方造成1点真实伤害。被视为增益效果。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g38",
+   "name": "昔涟（二模）",
+   "base": "昔涟",
+   "kind": "机制",
+   "text": "每场对局每张「昔涟」仅能打出一次，且打出后无法被丢弃。\n打出后，使「昔涟」进入「如我所述」状态。当「昔涟」处于该状态下时，我方全体生命值低于3点时立即回复至3点，该效果不视为治疗，每场对局中至多触发10次。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g39",
+   "name": "如我所述",
+   "base": "如我所述",
+   "kind": "卡牌",
+   "text": "处于该状态下时，每回合开始时自动消耗1点生命值，对对方造成1点真实伤害。若场上存在手牌「德谬歌」，则额外获得1点「桃子的故事」。\n「如我所述」状态持续6回合。状态结束立即丢弃手牌「昔涟」并对对方造成2点真实伤害。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g40",
+   "name": "德谬歌",
+   "base": "德谬歌",
+   "kind": "卡牌",
+   "text": "打出时「德谬歌」不造成伤害，并转变为后台手牌，召唤召唤物「███」，并获得3点「桃子的故事」",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g41",
+   "name": "献予「开拓」之诗",
+   "base": "献予「开拓」之诗",
+   "kind": "机制",
+   "text": "当选择「开拓者·记忆」时，「迷迷的声援」持续回合数+2。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g42",
+   "name": "献予「门径」之诗",
+   "base": "献予「门径」之诗",
+   "kind": "机制",
+   "text": "当选择「缇宝」时，使打出「缇宝」获得的增伤回合数+1。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g43",
+   "name": "献予「律法」之诗",
+   "base": "献予「律法」之诗",
+   "kind": "机制",
+   "text": "当选择「刻律德菈」时，「君王执棋」效果最多持续次数+1。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g44",
+   "name": "献予「海洋」之诗",
+   "base": "献予「海洋」之诗",
+   "kind": "机制",
+   "text": "当选择「海瑟音」时，「浪潮」层数上限+3层。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g45",
+   "name": "献予「浪漫」之诗",
+   "base": "献予「浪漫」之诗",
+   "kind": "机制",
+   "text": "当选择「阿格莱雅」时，「至高之姿」状态持续时间由4回合延长至5回合",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g46",
+   "name": "献予「理性」之诗",
+   "base": "献予「理性」之诗",
+   "kind": "机制",
+   "text": "当选择「那刻夏」时，获得1层「质性揭露」和1层「升华」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g47",
+   "name": "献予「天空」之诗",
+   "base": "献予「天空」之诗",
+   "kind": "机制",
+   "text": "当选择「风堇」时，「风堇」回复生命由+1点，「小伊卡」记录的治疗量上限+3点。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g48",
+   "name": "献予「诡计」之诗",
+   "base": "献予「诡计」之诗",
+   "kind": "机制",
+   "text": "当选择「赛飞儿」时，「老主顾」上限+5，持续回合数+1。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g49",
+   "name": "献予「纷争」之诗",
+   "base": "献予「纷争」之诗",
+   "kind": "机制",
+   "text": "当选择「万敌」时，「万敌」被打出或丢弃不会失去（优先级高于「万敌」被动）。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g50",
+   "name": "献予「死亡」之诗",
+   "base": "献予「死亡」之诗",
+   "kind": "机制",
+   "text": "当选择「遐蝶」时，打出时消耗生命值-1，「死龙」造成伤害+1。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g51",
+   "name": "献予「大地」之诗",
+   "base": "献予「大地」之诗",
+   "kind": "机制",
+   "text": "当选择「丹恒·腾荒」时，获得2层「岩脊」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g52",
+   "name": "献予「岁月」之诗",
+   "base": "献予「岁月」之诗",
+   "kind": "机制",
+   "text": "当选择「长夜月」时，打出「长夜月」的可选打法不消耗全局使用次数。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g53",
+   "name": "献予「负世」之诗",
+   "base": "献予「负世」之诗",
+   "kind": "机制",
+   "text": "当选择「白厄」时，「白厄」获得两枚「火种」，获得「毁伤」时额外获得1层。\n当选择「盗火行者」时，获得1张「残破容器」，且持有「残破容器」上限+1。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g54",
+   "name": "献予「无瑕」之诗",
+   "base": "献予「无瑕」之诗",
+   "kind": "机制",
+   "text": "当选择「昔涟」时，「如我所述」持续回合+1，「如我所述」结束时造成伤害+1。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g55",
+   "name": "献予「星空」之诗",
+   "base": "献予「星空」之诗",
+   "kind": "机制",
+   "text": "对不属于「黄金裔」类型的所有手牌，施加的特殊效果均为「献予「星空」之诗」。\n获得「献予「星空」之诗」的手牌，使打出时伤害+1，持续两回合。\n若被施加特殊效果的手牌可对对方施加负面状态，则使此手牌施加的负面状态持续回合数+1。\n若被施加特殊效果的手牌可对己方施加护盾/治疗，则使此手牌施加的护盾/治疗，护盾数+1/治疗量+1。\n若被施加特殊效果的手牌可对己方施加增益效果，则使此手牌施加的增益效果持续回合数+1。\n若被施加特殊效果的手牌可对对方造成弱点伤害，则使此手牌造成的击破效率+1，击破伤害+1。\n若被施加特殊效果的手牌可召唤召唤物，则使此手牌召唤的召唤物持续回合数+1/造成伤害+1/特殊增益层数+1/负面效果层数+1。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g56",
+   "name": "你好，世界♪",
+   "base": "你好，世界♪",
+   "kind": "卡牌",
+   "text": "抵消一次对方施加的负面效果。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g57",
+   "name": "砂金",
+   "base": "砂金",
+   "kind": "卡牌",
+   "text": "打出后为我方施加5层「坚垣筹码」，重复释放可叠加，上限5层。\n当「宾果」达到3层，立即释放一次「枪口以右」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "护盾",
+    "坚垣筹码",
+    "宾果",
+    "枪口以右",
+    "追加攻击"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g58",
+   "name": "坚垣筹码",
+   "base": "坚垣筹码",
+   "kind": "机制",
+   "text": "被视为护盾，每层抵挡1点伤害。每受到一次攻击减少一层，并获得一层「宾果」。「坚垣筹码」生效期间我方可抵抗3次负面效果施加。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g59",
+   "name": "枪口以右",
+   "base": "枪口以右",
+   "kind": "卡牌",
+   "text": "对对方立即造成1点伤害，并使「坚垣筹码」增加一层。每回合触发一次。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "其他"
+  },
+  {
+   "id": "g60",
+   "name": "符玄",
+   "base": "符玄",
+   "kind": "卡牌",
+   "text": "打出后使我方获得一层「大衍穷观阵」。「大衍穷观阵」持续期间，我方生命值低于10点时，立即回复2点生命值，生效2次。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "治疗",
+    "大衍穷观阵"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g61",
+   "name": "大衍穷观阵",
+   "base": "大衍穷观阵",
+   "kind": "机制",
+   "text": "持续四回合，生效期间我方受到的所有总伤害减1。并且每回合可以抵抗一次负面效果。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "效果抵抗",
+    "符玄"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g62",
+   "name": "斯科特",
+   "base": "斯科特",
+   "kind": "卡牌",
+   "text": "打出后进行技能判定：「\"买了你鞋！\"的叫声」、「\"瘸了我腿！\"的叫声」、「\"不许发车！\"的叫声」\n若持有「斯科特」的一方拥有效果「烬煨」，则打出「斯科特」时消耗我方两点生命。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g63",
+   "name": "\"买了你鞋！\"的叫声",
+   "base": "\"买了你鞋！\"的叫声",
+   "kind": "机制",
+   "text": "可偷取对方指定1张卡牌。（50%）",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g64",
+   "name": "\"瘸了我腿！\"的叫声",
+   "base": "\"瘸了我腿！\"的叫声",
+   "kind": "机制",
+   "text": "可消耗1点生命值，偷取对方指定2张卡牌。（33.3%）",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g65",
+   "name": "\"不许发车！\"的叫声",
+   "base": "\"不许发车！\"的叫声",
+   "kind": "机制",
+   "text": "重铸我方指定卡牌一张，但偷取对方指定3张卡牌。（16.7%）",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g66",
+   "name": "白珩",
+   "base": "白珩",
+   "kind": "卡牌",
+   "text": "打出后对对方造成1点伤害，并回复我方2点生命值。且我方进入「瞄准」状态。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g67",
+   "name": "瞄准",
+   "base": "瞄准",
+   "kind": "卡牌",
+   "text": "每回合开始时立即对对方造成2点伤害，若我方当前生命值低于15点，立即回复1点生命值。持续2回合。\n我方每打出3张任意卡牌或每重铸3张卡牌可以使「瞄准」持续时间增加1回合。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g68",
+   "name": "芮克先生",
+   "base": "芮克先生",
+   "kind": "卡牌",
+   "text": "打出后对对方造成2点伤害，并使我方获得一个增益效果「重映」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g69",
+   "name": "重映",
+   "base": "重映",
+   "kind": "卡牌",
+   "text": "记录我方卡牌的变化。每获得/失去一张手牌为「重映」增加1点充能点。\n当充能点达到9点时，使接下来打出的3张手牌打出后不会失去，并清空记录点。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g70",
+   "name": "星期日",
+   "base": "星期日",
+   "kind": "卡牌",
+   "text": "打出后使我方获得一层「蒙福者」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "召唤物",
+    "增伤",
+    "蒙福者",
+    "角色效果"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g71",
+   "name": "蒙福者",
+   "base": "蒙福者",
+   "kind": "机制",
+   "text": "总伤害＋1，召唤物造成的总伤害＋2，生效2次",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "召唤物",
+    "增伤",
+    "星期日",
+    "角色效果"
+   ],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g72",
+   "name": "知更鸟",
+   "base": "知更鸟",
+   "kind": "卡牌",
+   "text": "打出后使我方获得「协奏」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "增伤",
+    "角色效果",
+    "协奏",
+    "额外回合",
+    "追加攻击"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g73",
+   "name": "协奏",
+   "base": "协奏",
+   "kind": "机制",
+   "text": "使我方下一回合行动时立即获得一个额外回合，生效一次。并使接下来我方额外回合内行动时造成的总伤害提高1点，追加攻击额外提高一点，增伤生效三次。（额外回合和追加攻击共用次数）",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "知更鸟",
+    "额外回合",
+    "追加攻击",
+    "增伤"
+   ],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g74",
+   "name": "黄泉",
+   "base": "黄泉",
+   "kind": "卡牌",
+   "text": "打出「黄泉」时，若对方持有3个及以上的负面效果，我方获得等同于负面效果层数的「残梦」，最高可通过这种方式获得9层「残梦」。\n若打出「黄泉」时对方没有负面效果，则造成2点伤害，并获得1点「残梦」。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "负面效果",
+    "残梦",
+    "角色效果",
+    "增伤"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g75",
+   "name": "残梦",
+   "base": "残梦",
+   "kind": "机制",
+   "text": "消耗所有「残梦」造成等同于「残梦」层数的伤害。（最多6点）",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g76",
+   "name": "花火",
+   "base": "花火",
+   "kind": "卡牌",
+   "text": "打出后进行技能判定，随机抽取一个效果并立刻生效：「面具」、「愚者」、「炸弹」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "行动技",
+    "增伤",
+    "其他增益",
+    "面具",
+    "愚者",
+    "炸弹"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g77",
+   "name": "面具",
+   "base": "面具",
+   "kind": "机制",
+   "text": "使我方额外行动一次，并重新获得手牌「花火」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "行动技",
+    "花火"
+   ],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g78",
+   "name": "愚者",
+   "base": "愚者",
+   "kind": "机制",
+   "text": "使我方下一次打出的总伤害提高2点",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "增伤",
+    "花火"
+   ],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g79",
+   "name": "炸弹",
+   "base": "炸弹",
+   "kind": "机制",
+   "text": "使我方下回合获得一次额外回合，且接下来每额外行动一次时都增加一点总伤害，生效3次",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "增伤",
+    "花火",
+    "额外回合"
+   ],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g80",
+   "name": "飞霄",
+   "base": "飞霄",
+   "kind": "卡牌",
+   "text": "打出后对对方造成2点伤害，并获得一层「飞黄」。\n且记录接下来我方造成的追加攻击。每造成2次追加攻击记录一点。\n记录最多叠加至3点。下一次「飞霄」行动时每有一点记录额外造成一点伤害。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "飞黄",
+    "充能技",
+    "追加攻击",
+    "增伤"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g81",
+   "name": "飞黄",
+   "base": "飞黄",
+   "kind": "机制",
+   "text": "当队伍中存在「飞霄」时生效\n充能值「飞黄」我方每额外行动一次增加一点，「飞黄」拥有5点后对对方立即造成2点伤害。\n若额外行动的手牌为「飞霄」，则额外获得一层「飞黄」，一局内仅生效两次。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "充能技",
+    "飞霄",
+    "额外回合",
+    "追加攻击"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g82",
+   "name": "罗刹",
+   "base": "罗刹",
+   "kind": "卡牌",
+   "text": "打出后，释放一次「白花的祈愿」。\n若我方生命值低于10点，立即再释放一次「白花的祈愿」，但使下一次释放的「白花的祈愿」治疗量削减至1点。\n「白花的祈愿」释放次数达到2次后，获得效果「生息的轮转」。处于「生息的轮转」效果内，每打出手牌两次获得一点生命值，持续2回合。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "治疗",
+    "白花的祈愿",
+    "生息的轮转"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g83",
+   "name": "白花的祈愿",
+   "base": "白花的祈愿",
+   "kind": "机制",
+   "text": "释放后回复我方3点生命。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "罗刹",
+    "治疗",
+    "生息的轮转"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g84",
+   "name": "生息的轮转",
+   "base": "生息的轮转",
+   "kind": "机制",
+   "text": "处于「生息的轮转」效果内，每打出手牌两次获得一点生命值，持续2回合。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "罗刹",
+    "治疗",
+    "白花的祈愿"
+   ],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g85",
+   "name": "白露",
+   "base": "白露",
+   "kind": "卡牌",
+   "text": "不可打出，拥有「白露」时获得两张「生息」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "万敌",
+    "治疗",
+    "生息"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g86",
+   "name": "生息",
+   "base": "生息",
+   "kind": "卡牌",
+   "text": "打出「生息」时可获得「悬壶济世」\n（被动）每张「生息」可使我方重新获得一张失去的手牌（优先级低于卡牌自带的被动）。\n未拥有「生息」时，失去手牌「白露」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g87",
+   "name": "悬壶济世",
+   "base": "悬壶济世",
+   "kind": "机制",
+   "text": "获得持续2回合的1点血量回复",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g88",
+   "name": "福泽（被动技）",
+   "base": "福泽",
+   "kind": "机制",
+   "text": "若两张「生息」均因被动触发而失去，\n则获得两层「福泽」，每层可抵挡2点伤害",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g89",
+   "name": "加拉赫",
+   "base": "加拉赫",
+   "kind": "卡牌",
+   "text": "打出后对敌方造成1点伤害，回复1点生命，并获得效果「酩酊」\n若「加拉赫」打出时击破了敌方弱点，则立刻额外回复3点生命",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "治疗",
+    "酩酊",
+    "角色效果",
+    "弱点击破"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g90",
+   "name": "酩酊",
+   "base": "酩酊",
+   "kind": "机制",
+   "text": "敌方弱点被击破时，回复2点生命。每层「酩酊」持续三回合，若我方三回合内未击破弱点则重新获得「加拉赫」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "治疗",
+    "加拉赫",
+    "角色效果",
+    "弱点击破"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g91",
+   "name": "开拓者·毁灭",
+   "base": "开拓者·毁灭",
+   "kind": "卡牌",
+   "text": "打出后若重铸次数为0，使重铸次数增加为2次",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "重铸"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g92",
+   "name": "开拓者·记忆",
+   "base": "开拓者·记忆",
+   "kind": "卡牌",
+   "text": "打出后造成1点伤害，并获得一张召唤物手牌「迷迷」。\n若我方此时持有卡牌「昔涟」，则使「迷迷的声援」变更为「浪漫的祝愿」，该效果每局限两次。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g93",
+   "name": "迷迷",
+   "base": "迷迷",
+   "kind": "卡牌",
+   "text": "每回合开始时对对方造成1点伤害。\n若我方单次造成的伤害大于等于4点，则立即使我方获得一个效果「迷迷的声援」，并立即失去手牌「迷迷」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g94",
+   "name": "迷迷的声援",
+   "base": "迷迷的声援",
+   "kind": "机制",
+   "text": "使我方接下来3个回合内对对方造成伤害时额外造成1点真实伤害。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g95",
+   "name": "浪漫的祝愿",
+   "base": "浪漫的祝愿",
+   "kind": "卡牌",
+   "text": "使我方接下来四个回合内攻击时额外对对方造成1点真实伤害。被视为增益效果。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g96",
+   "name": "大黑塔",
+   "base": "大黑塔",
+   "kind": "卡牌",
+   "text": "打出后对对方造成2点伤害，并使我方进入状态「群星漫步寰宇」。当我方获得「空白」手牌后，立即获得一张「黑塔人偶」。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "解读",
+    "重铸",
+    "空白"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g97",
+   "name": "群星漫步寰宇",
+   "base": "群星漫步寰宇",
+   "kind": "机制",
+   "text": "该状态持续整场对局，不可被移除。重复释放后使我方获得3层「解读」。\n进入该状态时，使我方获得一张后台手牌「知识奇点」。\n处于该状态时，我方每回合都能获得1次重铸机会。\n当我方持有的「解读」次数超过21层后，使「知识奇点」造成的伤害提高2点。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g98",
+   "name": "解读",
+   "base": "解读",
+   "kind": "机制",
+   "text": "我方每消耗一次重铸机会或获得一张「空白」时，获得3层「解读」。最高可叠加到42层。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "大黑塔",
+    "螺丝咕姆",
+    "空白",
+    "黑塔人偶"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g99",
+   "name": "知识奇点",
+   "base": "知识奇点",
+   "kind": "卡牌",
+   "text": "无法被打出、偷取、丢弃、重铸。\n回合结束后，对对方造成1点伤害。\n我方每有2层「解读」，使「知识奇点」造成的伤害提高1点。\n「知识奇点」造成伤害后，立即使我方失去当前「解读」层数的2/3。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g100",
+   "name": "螺丝咕姆",
+   "base": "螺丝咕姆",
+   "kind": "卡牌",
+   "text": "打出后对对方造成1点伤害。并使我方进入状态「致生命」。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "重铸",
+    "解读",
+    "空白",
+    "大黑塔"
+   ],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g101",
+   "name": "致生命",
+   "base": "致生命",
+   "kind": "机制",
+   "text": "该状态持续5回合。\n处于该状态时，我方每回合都可以获得2张「空白」，我方每获得2张手牌，相当于重铸了一张手牌。\n该状态持续三回合后，使我方立即获得一个额外回合。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g102",
+   "name": "黑塔人偶",
+   "base": "黑塔人偶",
+   "kind": "卡牌",
+   "text": "打出后造成1点伤害。接下来我方每对对方释放一次追加攻击，立即对对方造成1点伤害。\n场上拥有3张「黑塔人偶」及以上后，立即消耗所有「黑塔人偶」，每有3张「黑塔人偶」，获得一张随机「天才俱乐部」阵营手牌。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "空白",
+    "大黑塔",
+    "解读",
+    "重铸",
+    "追加攻击"
+   ],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g103",
+   "name": "斯蒂芬",
+   "base": "斯蒂芬",
+   "kind": "卡牌",
+   "text": "打出后使我方获得4点「别找我鸭」。「别找我鸭」的点数达到9点后，立即消耗所有「别找我鸭」，使我方获得状态「看不见我」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g104",
+   "name": "别找我鸭",
+   "base": "别找我鸭",
+   "kind": "卡牌",
+   "text": "我方每消耗1次重铸机会或获得一张手牌，获得一点「别找我鸭」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g105",
+   "name": "看不见我",
+   "base": "看不见我",
+   "kind": "机制",
+   "text": "该状态持续3回合。重复获得该状态刷新持续回合。获得该状态时，使我方获得2层「解读」。\n处于该状态时，使我方受到的伤害减少1点。我方生命值低于10点时，受到的伤害额外减少2点。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g106",
+   "name": "希露瓦",
+   "base": "希露瓦",
+   "kind": "卡牌",
+   "text": "对敌方造成3点伤害，累计获得5张重复卡牌时，再次获得「希露瓦」，且「希露瓦」无其他获取方式",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g107",
+   "name": "艾丝妲",
+   "base": "艾丝妲",
+   "kind": "卡牌",
+   "text": "打出后使我方失去全部增益效果，并根据失去的增益效果层数对敌方造成对应数量伤害",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g108",
+   "name": "虎克",
+   "base": "虎克",
+   "kind": "卡牌",
+   "text": "打出后造成2点伤害，并获得一层增益效果「洞洞机」\n可选：消耗一层「洞洞机」，为敌方添加3层持续伤害",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "角色效果",
+    "其他增益",
+    "洞洞机",
+    "负面伤害",
+    "持续伤害"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g109",
+   "name": "洞洞机",
+   "base": "洞洞机",
+   "kind": "机制",
+   "text": "持有「洞洞机」时，获得重复卡牌时额外获得一张，生效3回合，生效一次后失效",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "其他增益",
+    "角色效果",
+    "虎克"
+   ],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g110",
+   "name": "灼烧",
+   "base": "灼烧",
+   "kind": "机制",
+   "text": "持续伤害，由「桂乃芬」或「虎克」进行添加",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "持续伤害",
+    "负面效果",
+    "虎克",
+    "桂乃芬"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g111",
+   "name": "娜塔莎",
+   "base": "娜塔莎",
+   "kind": "卡牌",
+   "text": "打出对敌方造成1点伤害，并获得效果「晦暗的生机」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "治疗",
+    "角色效果"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g112",
+   "name": "晦暗的生机",
+   "base": "晦暗的生机",
+   "kind": "机制",
+   "text": "每获得一张重复卡牌时，回复1点生命，生效10次后失去该效果，该效果不可叠加",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "治疗",
+    "角色效果",
+    "娜塔莎"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g113",
+   "name": "黑天鹅",
+   "base": "黑天鹅",
+   "kind": "卡牌",
+   "text": "打出后，对对方施加两层「奥迹」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "奥迹",
+    "负面效果",
+    "持续伤害"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g114",
+   "name": "奥迹",
+   "base": "奥迹",
+   "kind": "机制",
+   "text": "持有方每次行动时使持有方减少1滴血量。\n每回合减少一层，每次持有方受到伤害时（「奥迹」本身造成的伤害不算在内）增加一层，最多可从这种方式提高至10层。\n该伤害被视作持续伤害。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "持续伤害",
+    "负面效果",
+    "黑天鹅",
+    "角色状态"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g115",
+   "name": "卡芙卡",
+   "base": "卡芙卡",
+   "kind": "卡牌",
+   "text": "打出后，对对方施加三层持续伤害，并立即引爆当前对方所有的持续伤害。且封印对方一张指定手牌",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "持续伤害",
+    "负面效果"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g116",
+   "name": "青雀",
+   "base": "青雀",
+   "kind": "卡牌",
+   "text": "打出后对敌方造成1点伤害，并获得一枚「琼玉牌」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "帝垣琼玉",
+    "充能技"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g117",
+   "name": "帝垣琼玉",
+   "base": "帝垣琼玉",
+   "kind": "机制",
+   "text": "我方每进行一次技能判定时，「青雀」积累一枚「琼玉牌」，将「青雀」编入牌组后始终生效。当「青雀」行动时可选择消耗「琼玉牌」释放更强力的充能技：「门前清」、「海底捞月」、「杠上开花」、「四幺暗刻」",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g118",
+   "name": "门前清",
+   "base": "门前清",
+   "kind": "机制",
+   "text": "当持有1枚「琼玉牌」，「青雀」造成2点伤害",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g119",
+   "name": "海底捞月",
+   "base": "海底捞月",
+   "kind": "机制",
+   "text": "当持有2枚「琼玉牌」，「青雀」造成2点伤害，并获得2点重铸次数",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g120",
+   "name": "杠上开花",
+   "base": "杠上开花",
+   "kind": "机制",
+   "text": "当持有3枚「琼玉牌」，「青雀」造成3点伤害，并获得4点重铸次数和1个额外回合",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g121",
+   "name": "四幺暗刻",
+   "base": "四幺暗刻",
+   "kind": "机制",
+   "text": "当持有4枚「琼玉牌」，「青雀」造成6点伤害，并重新获得一张指定手牌",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g122",
+   "name": "乱破",
+   "base": "乱破",
+   "kind": "卡牌",
+   "text": "打出时对敌方造成1点伤害或对敌方的弱点造成4点伤害，若攻击处于弱点击破状态下的敌人，则对其造成2点伤害\n持有「乱破」时，若我方在上一回合累计对敌方造成的伤害超过4点，则选择一张已打出的手牌重新获得。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "弱点击破"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g123",
+   "name": "桂乃芬",
+   "base": "桂乃芬",
+   "kind": "卡牌",
+   "text": "打出后为敌方添加2层「灼烧」\n清空对方全部可移除负面效果，并根据移除层数为我方回复生命值",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "负面效果",
+    "持续伤害",
+    "灼烧",
+    "治疗"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g124",
+   "name": "灼烧",
+   "base": "灼烧",
+   "kind": "机制",
+   "text": "持续伤害，由「桂乃芬」或「虎克」进行添加",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "持续伤害",
+    "负面效果",
+    "虎克",
+    "桂乃芬"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g125",
+   "name": "佩拉",
+   "base": "佩拉",
+   "kind": "卡牌",
+   "text": "打出后立刻获得一个额外回合\n在「佩拉」被打出后的轮次中，我方每行动一次（包括追加攻击）使「佩拉」的「数据采集」获得一点充能",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "数据采集",
+    "全面反击",
+    "额外回合"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g126",
+   "name": "数据采集",
+   "base": "数据采集",
+   "kind": "机制",
+   "text": "充能满足五点后自动释放，释放后为敌方添加「全面反击」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "佩拉",
+    "全面反击",
+    "充能技"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g127",
+   "name": "全面反击",
+   "base": "全面反击",
+   "kind": "机制",
+   "text": "使持有方受到的伤害+1，仅每回合首次受伤时生效一次，一共持续3回合",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "佩拉",
+    "数据采集",
+    "负面效果",
+    "角色效果"
+   ],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g128",
+   "name": "藿藿",
+   "base": "藿藿",
+   "kind": "卡牌",
+   "text": "打出后为我方回复2点生命，解除我方一个负面效果。并使我方获得2层「穰命」。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "效果解除",
+    "穰命",
+    "治疗"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g129",
+   "name": "穰命",
+   "base": "穰命",
+   "kind": "机制",
+   "text": "若我方一次行动内失去的生命超过了5点，立即回复2点生命，并解除一个负面效果。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "治疗",
+    "藿藿",
+    "效果解除",
+    "角色效果"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g130",
+   "name": "卢卡",
+   "base": "卢卡",
+   "kind": "卡牌",
+   "text": "打出后为敌方添加2层\n若对方拥有超过5层可移除负面效果可选：移除5层负面效果并将为其1层「致胜一击」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "持续伤害",
+    "负面效果",
+    "裂伤",
+    "致胜一击"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g131",
+   "name": "致胜一击",
+   "base": "致胜一击",
+   "kind": "机制",
+   "text": "每层「致胜一击」使对方受到的持续伤害伤害+1，永久生效，每回合最多可生效一次，不可移除，最多叠加5层",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "卢卡",
+    "持续伤害",
+    "负面效果",
+    "天赋效果"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g132",
+   "name": "裂伤",
+   "base": "裂伤",
+   "kind": "机制",
+   "text": "持续伤害，由「卢卡」进行添加",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "持续伤害",
+    "负面效果",
+    "卢卡"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g133",
+   "name": "阿兰",
+   "base": "阿兰",
+   "kind": "卡牌",
+   "text": "打出后获得一张召唤物手牌「佩佩」，我方场上召唤物超过5个时，再次打出「阿兰」时移除对方全部增益效果并根据移除的层数对敌方造成伤害",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "佩佩",
+    "增益",
+    "召唤物"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g134",
+   "name": "佩佩",
+   "base": "佩佩",
+   "kind": "卡牌",
+   "text": "持续3回合，且场上每方有且仅能拥有1只，「佩佩」在场时获得增益「散步时间」，可以被移除",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "阿兰",
+    "散步时间",
+    "召唤物",
+    "增益",
+    "角色效果"
+   ],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g135",
+   "name": "散步时间",
+   "base": "散步时间",
+   "kind": "机制",
+   "text": "持有散步时间时，我方召唤物每次造成伤害后，「佩佩」进行一点追加攻击",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "阿兰",
+    "佩佩",
+    "召唤物",
+    "追加攻击",
+    "增益",
+    "角色效果"
+   ],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g136",
+   "name": "素裳",
+   "base": "素裳",
+   "kind": "卡牌",
+   "text": "打出后造成3点伤害，当我方累计获得5个额外回合时，获得一张「素裳」，且「素裳」无其他获取途径",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "额外回合",
+    "被动"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g137",
+   "name": "翡翠",
+   "base": "翡翠",
+   "kind": "卡牌",
+   "text": "打出后为我方施加一层「收债人」，持续五回合。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "收债人",
+    "剔烁之牙",
+    "堕渊之契",
+    "充能技",
+    "追加攻击"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g138",
+   "name": "收债人",
+   "base": "收债人",
+   "kind": "机制",
+   "text": "我方每打出一个手牌消耗1点生命值，并使特殊充能值「剔烁之牙」提高2点。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "翡翠",
+    "剔烁之牙",
+    "堕渊之契",
+    "天赋效果"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g139",
+   "name": "剔烁之牙",
+   "base": "剔烁之牙",
+   "kind": "机制",
+   "text": "最高叠加8层，充能达到4点后对对方造成2点伤害。\n累计通过「收债人」消耗5点生命值时，立即释放一次「堕渊之契」。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "翡翠",
+    "收债人",
+    "充能技"
+   ],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g140",
+   "name": "堕渊之契",
+   "base": "堕渊之契",
+   "kind": "机制",
+   "text": "对对方造成3点伤害。每张「翡翠」生效一次。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "翡翠",
+    "收债人",
+    "充能技"
+   ],
+   "roleCard": false,
+   "category": "其他"
+  },
+  {
+   "id": "g141",
+   "name": "丹恒·饮月",
+   "base": "丹恒·饮月",
+   "kind": "卡牌",
+   "text": "对对方造成2点伤害。并记录重铸次数的变化。\n重铸次数每增加1次获得一层「逆鳞」，使下一次「丹恒·饮月」造成的总伤害＋1，「逆鳞」的增伤效果最多叠加3层。\n重铸次数每减少2次获得一层「蜕生」。当「蜕生」层数达到2层时立即获得一张手牌「空白」。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "重铸",
+    "逆鳞",
+    "蜕生",
+    "天赋效果",
+    "空白"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g142",
+   "name": "真理医生",
+   "base": "真理医生",
+   "kind": "卡牌",
+   "text": "对对方造成1点伤害。\n若对方持有的负面效果低于3个，则进行技能判定。\n1：立即释放一次「我思故我在」。（概率低）\n2：对对方施加一层负面效果「智者的短见」。（概率高）\n若对方持有的负面效果大于等于3个，则立即释放一次「我思故我在」。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "负面状态",
+    "行动技",
+    "技能判定",
+    "追加攻击"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g143",
+   "name": "我思故我在",
+   "base": "我思故我在",
+   "kind": "机制",
+   "text": "触发后对敌方造成3点伤害",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "真理医生",
+    "追加攻击"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g144",
+   "name": "智者的短见",
+   "base": "智者的短见",
+   "kind": "机制",
+   "text": "使下一次「真理医生」造成的伤害提高1点，仅被「真理医生」视作负面效果",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "真理医生",
+    "负面效果"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g145",
+   "name": "托帕",
+   "base": "托帕",
+   "kind": "卡牌",
+   "text": "打出后对对方施加一层负面效果「催讨证明」。并获得一张召唤物手牌「账账」。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "账账",
+    "催讨证明",
+    "全面追索",
+    "召唤物",
+    "负面效果"
+   ],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g146",
+   "name": "账账",
+   "base": "账账",
+   "kind": "卡牌",
+   "text": "每回合开始时立即对对方造成1点伤害，持续4回合。若攻击时对方持有「催讨证明」，则追加攻击额外造成一点伤害。「账账」可以被重铸、丢弃、封印。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "托帕",
+    "催讨证明",
+    "召唤物",
+    "追加攻击"
+   ],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g147",
+   "name": "催讨证明",
+   "base": "催讨证明",
+   "kind": "机制",
+   "text": "无法被解除，持续两回合。在持有状态下被「账账」攻击累计2次后转为「全面追索」。使持有方受到的伤害提高1点，「全面追索」可以被解除。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "托帕",
+    "账账",
+    "全面追索",
+    "负面效果"
+   ],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g148",
+   "name": "全面追索",
+   "base": "全面追索",
+   "kind": "机制",
+   "text": "由「催讨证明」转化，使持有方受到的伤害提高一点，可以被解除",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "托帕",
+    "催讨证明",
+    "账账",
+    "负面效果"
+   ],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g149",
+   "name": "银枝",
+   "base": "银枝",
+   "kind": "卡牌",
+   "text": "打出后对对方造成1点伤害，并进行技能判定。\n「纯美裁决」：对对方造成2-3点伤害。\n「玫瑰领域」：封印对方指定的2张手牌。\n「崇高客体」：若对方持有手牌大于5张，则对方下一次行动时对其立即造成3点伤害。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "行动技",
+    "技能判定",
+    "封印卡牌",
+    "追加攻击",
+    "纯美裁决",
+    "玫瑰领域",
+    "崇高客体"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g150",
+   "name": "寒鸦",
+   "base": "寒鸦",
+   "kind": "卡牌",
+   "text": "我方每获得一个额外回合时，累计一层「十王敕令」。打出「寒鸦」时，将全部「十王敕令」转移至一张指定其他卡牌，若打出「寒鸦」时我方无其他卡牌则不生效",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "额外回合",
+    "增伤",
+    "角色效果",
+    "十王敕令"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g151",
+   "name": "十王敕令",
+   "base": "十王敕令",
+   "kind": "机制",
+   "text": "根据所叠加层数使持有者下一次攻击的直接伤害",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "增伤",
+    "角色效果",
+    "寒鸦",
+    "雪衣"
+   ],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g152",
+   "name": "雪衣",
+   "base": "雪衣",
+   "kind": "卡牌",
+   "text": "打出后获得一层「十王敕令」，并在我方下次造成伤害时生效\n打出「雪衣」后，获得「摄伏诸恶」，此效果只能叠加一次且无法被移除\n累计打出5次「雪衣」时可选：消耗3点生命并使我方任意一位角色的充能技立刻充满",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "充能技",
+    "十王敕令",
+    "摄伏诸恶"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g153",
+   "name": "摄伏诸恶",
+   "base": "摄伏诸恶",
+   "kind": "机制",
+   "text": "拥有「摄伏诸恶」时，我方每进行一次技能判定获得一张「雪衣」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "技能判定",
+    "雪衣",
+    "天赋效果"
+   ],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g154",
+   "name": "彦卿",
+   "base": "彦卿",
+   "kind": "卡牌",
+   "text": "打出后造成2点伤害\n我方每造成一次2点及以上的伤害时，为「彦卿」积累一层「逐燕」，最高叠加12层，「彦卿」自身伤害也会叠加「逐燕」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "逐燕",
+    "天赋效果"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g155",
+   "name": "逐燕",
+   "base": "逐燕",
+   "kind": "机制",
+   "text": "手牌中不存在「彦卿」时，可消耗3点「逐燕」，令「彦卿」造成1点追加攻击；或消耗4点「逐燕」，获得一个额外回合和一张「彦卿」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "彦卿",
+    "追加攻击",
+    "额外回合",
+    "天赋效果"
+   ],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g156",
+   "name": "桑博",
+   "base": "桑博",
+   "kind": "卡牌",
+   "text": "打出后对敌方添加5层「风化」\n若打出「桑博」时对方持有任意其他持续伤害，则使其他持续伤害层数+1",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "持续伤害",
+    "负面效果",
+    "风化"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g157",
+   "name": "风化",
+   "base": "风化",
+   "kind": "机制",
+   "text": "持续伤害，由「桑博」进行添加",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "持续伤害",
+    "负面效果",
+    "桑博"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g158",
+   "name": "灵砂",
+   "base": "灵砂",
+   "kind": "卡牌",
+   "text": "对对方造成2点伤害，回复我方2点生命。并获得一张召唤物手牌「浮元」。\n此后「浮元」在场时我方每对弱点造成2点伤害，使「浮元」的存在回合提高1回合。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "浮元",
+    "召唤物",
+    "弱点击破",
+    "治疗"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g159",
+   "name": "浮元",
+   "base": "浮元",
+   "kind": "卡牌",
+   "text": "每回合开始时对敌方造成1点伤害，对弱点额外造成1点伤害。\n并回复我方1点生命。每行动2次解除我方一个负面效果，初始存在6回合。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "灵砂",
+    "召唤物",
+    "弱点击破",
+    "治疗"
+   ],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g160",
+   "name": "貊泽",
+   "base": "貊泽",
+   "kind": "卡牌",
+   "text": "对对方造成1点伤害，并对对方施加一层「猎物」。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "猎物",
+    "充能技"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g161",
+   "name": "猎物",
+   "base": "猎物",
+   "kind": "机制",
+   "text": "我方每对对方造成一点伤害为「猎物」充能一点。\n「猎物」充能至3/6/9时对对方造成1点伤害。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "貊泽",
+    "充能技"
+   ],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g162",
+   "name": "姬子",
+   "base": "姬子",
+   "kind": "卡牌",
+   "text": "打出后使我方获得一个额外回合。该额外回合内我方每造成2点伤害时，「姬子」立刻造成1点伤害。\n可选：不释放卡牌固有技能，获得一张与「弱点」机制相关的随机卡牌，该技能视为重铸。并使该卡牌造成的伤害提高1点。由手牌「姬子」获得的卡牌不视为召唤物。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "额外回合",
+    "追加攻击",
+    "弱点击破",
+    "重铸"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g163",
+   "name": "克拉拉",
+   "base": "克拉拉",
+   "kind": "机制",
+   "text": "当持有「克拉拉」时，若我方在一回合内受到3点及以上伤害，「克拉拉」立即对对方反击1点伤害。\n打出「克拉拉」时造成1点伤害，并获得召唤物手牌「史瓦罗先生」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g164",
+   "name": "史瓦罗先生",
+   "base": "史瓦罗先生",
+   "kind": "卡牌",
+   "text": "永久存在，场上最多存在一张「史瓦罗先生」。\n当「史瓦罗先生」在场时，若我方在一回合内受到3点及以上伤害，则获得一层护盾和一层效果抵抗",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g165",
+   "name": "驭空",
+   "base": "驭空",
+   "kind": "卡牌",
+   "text": "打出后使我方下一个造成有效伤害的角色造成的总伤害提高一点\n我方每获得一次角色提供的增益效果时为「鸣弦号令」充能一点",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g166",
+   "name": "鸣弦号令",
+   "base": "鸣弦号令",
+   "kind": "机制",
+   "text": "队伍中存在「驭空」时生效\n积累5点充能值后，打出「驭空」时可选释放，释放后获得我方在上一轮失去的全部卡牌",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g167",
+   "name": "流萤",
+   "base": "流萤",
+   "kind": "卡牌",
+   "text": "打出后消耗4点生命，造成1点伤害。「流萤」被打出后不会失去，并进入「完全燃烧」。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "弱点击破",
+    "额外回合"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g168",
+   "name": "完全燃烧",
+   "base": "完全燃烧",
+   "kind": "卡牌",
+   "text": "造成2点伤害，并回复1点生命。若攻击时弱点正好被击破，则额外行动一次。若对方处于弱点击破状态，则造成3点伤害。退出「完全燃烧」后，失去「流萤」",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g169",
+   "name": "阮·梅",
+   "base": "阮·梅",
+   "kind": "卡牌",
+   "text": "打出后对对方施加「残梅绽」。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "弱点击破",
+    "负面效果",
+    "天赋效果",
+    "残梅绽"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g170",
+   "name": "残梅绽",
+   "base": "残梅绽",
+   "kind": "机制",
+   "text": "若下一回合我方造成了有效攻击，则使对方弱点击破状态延长一回合，并使我方击破效率+2，持续3次行动。\n可额外封印对方一张牌（指定），生效2回合",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "阮梅",
+    "弱点击破",
+    "击破效率",
+    "封印卡牌",
+    "负面效果",
+    "天赋效果"
+   ],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g171",
+   "name": "阮·梅（模组）",
+   "base": "阮·梅",
+   "kind": "卡牌",
+   "text": "打出后使我方获得一张召唤物「生命培养皿」，并获得3层「解读」。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "弱点击破",
+    "负面效果",
+    "天赋效果",
+    "残梅绽"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g172",
+   "name": "生命培养皿",
+   "base": "生命培养皿",
+   "kind": "卡牌",
+   "text": "该手牌被重铸后仍为「生命培养皿」\n该手牌每存在于手牌栏一回合，使我方回复的生命值增加一点。\n我方每重铸「生命培养皿」一次，使我方额外获得一层「解读」。\n打出后，对对方造成1点伤害，使我方立即获得3个额外回合。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g173",
+   "name": "米沙",
+   "base": "米沙",
+   "kind": "卡牌",
+   "text": "打出后使我方下一回合伤害+2",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "充能技",
+    "请等一等",
+    "弱点击破",
+    "增伤"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g174",
+   "name": "......请...请等一等！",
+   "base": "......请...请等一等！",
+   "kind": "机制",
+   "text": "当我方持有「米沙」时，我方每次行动时获得1层段数，每轮仅计入一次，最多可叠加5层。米沙被打出时获得2层段数，停止段数计算但不清空。当敌方弱点被击破时，对敌人造成对应持有段数的伤害，失去「米沙」并清空所有段数",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g175",
+   "name": "镜流",
+   "base": "镜流",
+   "kind": "卡牌",
+   "text": "打出后对对方造成1点伤害。若我方生命值大于等于15点，立即消耗2点生命，获得一层「转魄」。可选：消耗生命值后额外再消耗3点生命值获得2层「转魄」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "转魄",
+    "额外回合",
+    "天赋状态"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g176",
+   "name": "转魄",
+   "base": "转魄",
+   "kind": "机制",
+   "text": "上限为4层。达到3层时立即获得一个手牌「镜流」的额外回合。该额外回合内镜流打出后不造成原有技能，每有1层「转魄」立即对对方造成1点伤害。额外回合结束后失去手牌「镜流」与「转魄」层数。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "镜流",
+    "额外回合",
+    "天赋状态"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g177",
+   "name": "刃",
+   "base": "刃",
+   "kind": "卡牌",
+   "text": "打出后消耗1点生命对对方造成1点伤害。\n并进入「地狱变」状态，记录接下来三个回合内我方生命值的变化。\n我方每失去1点生命都为「地狱变」充能一点。\n当「地狱变」充能至3点时，立即对对方释放一次「倏忽恩赐」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g178",
+   "name": "倏忽恩赐",
+   "base": "倏忽恩赐",
+   "kind": "卡牌",
+   "text": "对释放目标造成2点伤害。若释放目标生命值低于10点，则额外造成1点伤害，并回复我方生命值2点",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "其他"
+  },
+  {
+   "id": "g179",
+   "name": "三月七",
+   "base": "三月七",
+   "kind": "卡牌",
+   "text": "打出后为我方施加4点护盾。当我方受到攻击时，「三月七」立即对对方造成1点伤害，生效2次。当「三月七」无法追击时，获得一次重铸机会。当我方护盾消失时，再次获得一张「三月七」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "护盾",
+    "追加攻击",
+    "重铸"
+   ],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g180",
+   "name": "三月七·巡猎",
+   "base": "三月七·巡猎",
+   "kind": "卡牌",
+   "text": "获得「三月七·仙舟」时，可选择一张手牌作为「师傅」\n打出后造成1点伤害，若我方下回合造成了有效伤害，则立即对对方造成2点伤害\n「师傅」被打出后可选：令「三月七·仙舟」造成「师傅」被打出时造成的伤害，不计入追加攻击伤害",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g181",
+   "name": "杰帕德",
+   "base": "杰帕德",
+   "kind": "卡牌",
+   "text": "打出后为我方提供2点护盾并再次获得「杰帕德」；再次获得卡牌效果每张卡牌仅生效一次。若我方持有护盾时受到伤害，且我方持有「杰帕德」，使「杰帕德」造成1点反击伤害，该伤害被视为追加攻击",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "追加攻击",
+    "护盾"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g182",
+   "name": "玲可",
+   "base": "玲可",
+   "kind": "卡牌",
+   "text": "打出后为我方回复1点生命值，并获得效果「应急补给」\n第三次重复打出「玲可」时可选：使将我方全部治疗类增益立刻生效一次，然后将全部血量转化为等量护盾",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "治疗",
+    "角色效果",
+    "护盾",
+    "应急补给"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g183",
+   "name": "应急补给",
+   "base": "应急补给",
+   "kind": "机制",
+   "text": "在我方受到攻击时回复1点生命值，累计生效2次后失效",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "治疗",
+    "玲可",
+    "角色效果"
+   ],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g184",
+   "name": "云璃",
+   "base": "云璃",
+   "kind": "卡牌",
+   "text": "打出后，对对方释放一次「飞铗震赫」。我方每减少2点生命都会使「云璃」立即释放一次「飞铗震赫」。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "追加攻击",
+    "治疗",
+    "充能技"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g185",
+   "name": "飞铗震赫",
+   "base": "飞铗震赫",
+   "kind": "卡牌",
+   "text": "对对方造成1点伤害。每释放一次会积累一点「闪烁」，每回合最多积累2点「闪烁」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "其他"
+  },
+  {
+   "id": "g186",
+   "name": "闪烁",
+   "base": "闪烁",
+   "kind": "卡牌",
+   "text": "每达到3点时使下一次释放的反击转变为「勘破·灭」或「勘破·斩」，并清空「闪烁」记录点数。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g187",
+   "name": "勘破·灭",
+   "base": "勘破·灭",
+   "kind": "机制",
+   "text": "对对方造成2点伤害，并回复1点生命值。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "其他"
+  },
+  {
+   "id": "g188",
+   "name": "勘破·斩",
+   "base": "勘破·斩",
+   "kind": "机制",
+   "text": "对方每消耗3点生命，立即对对方造成2点伤害，释放「勘破·灭」后依旧可以释放「勘破·斩」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "其他"
+  },
+  {
+   "id": "g189",
+   "name": "瓦尔特",
+   "base": "瓦尔特",
+   "kind": "卡牌",
+   "text": "打出后造成2点伤害，并进行技能判定，随机抽取一个效果并立刻生效",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "力场扭曲",
+    "虚空断界",
+    "伊甸之星",
+    "行动技",
+    "其他增益",
+    "重铸"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g190",
+   "name": "力场扭曲",
+   "base": "力场扭曲",
+   "kind": "机制",
+   "text": "指定对方一张手牌重铸为任意卡牌",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "瓦尔特",
+    "其他增益",
+    "重铸"
+   ],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g191",
+   "name": "虚空断界",
+   "base": "虚空断界",
+   "kind": "机制",
+   "text": "使我方重铸次数加一",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "瓦尔特",
+    "其他增益",
+    "重铸"
+   ],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g192",
+   "name": "伊甸之星",
+   "base": "伊甸之星",
+   "kind": "机制",
+   "text": "队伍中存在「瓦尔特」时生效。\n我方重铸为0且当前未持有手牌「开拓者」时，可通过判定随机获得1-3张卡牌，该效果被视为重铸",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "瓦尔特",
+    "重铸",
+    "行动技"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g193",
+   "name": "丹恒",
+   "base": "丹恒",
+   "kind": "卡牌",
+   "text": "打出后造成1点伤害，并记录接下来我方重铸的次数，每重铸一次卡牌获得一层「潜龙」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "角色效果",
+    "重铸",
+    "潜龙"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g194",
+   "name": "潜龙",
+   "base": "潜龙",
+   "kind": "机制",
+   "text": "队伍中存在「丹恒」时生效，「丹恒」被打出后，每次重铸卡牌时获得一层「潜龙」，每2层「潜龙」使我方造成的总伤害提高1点",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "丹恒",
+    "角色效果",
+    "重铸"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g195",
+   "name": "忘归人",
+   "base": "忘归人",
+   "kind": "卡牌",
+   "text": "打出后为我方施加3层「狐祈」。拥有「狐祈」时再次打出「忘归人」刷新「狐祈」层数并对对方的弱点造成一点伤害",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "弱点击破",
+    "狐祈",
+    "角色效果"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g196",
+   "name": "狐祈",
+   "base": "狐祈",
+   "kind": "机制",
+   "text": "使我方造成伤害时额外对弱点造成1点伤害，并使削弱弱点最高的手牌额外行动一次",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "额外回合",
+    "忘归人",
+    "弱点击破",
+    "角色效果"
+   ],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g197",
+   "name": "银狼",
+   "base": "银狼",
+   "kind": "卡牌",
+   "text": "打出后造成2点伤害，同时进行技能判定，封印对方1-3张指定卡牌，持续2回合。获得「银狼」后，我方弱点弱点击破效率提高2点，持续1回合；若对方不存在弱点，则使对方下一回合受到的伤害+1",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "负面效果",
+    "弱点击破",
+    "封印卡牌"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g198",
+   "name": "景元",
+   "base": "景元",
+   "kind": "卡牌",
+   "text": "打出后造成1点伤害，并获得一张召唤物手牌「神君」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "召唤物",
+    "神君"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g199",
+   "name": "神君",
+   "base": "神君",
+   "kind": "卡牌",
+   "text": "「神君」未打出时，我方每有两个额外回合使「神君」下一次造成的伤害提高1点。\n打出后对对方造成2点基础伤害，并立即获得一个额外回合。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "召唤物",
+    "景元",
+    "额外回合"
+   ],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g200",
+   "name": "开拓者·存护",
+   "base": "开拓者·存护",
+   "kind": "卡牌",
+   "text": "打出后获得3点特殊护盾「灼热意志」。对方攻击我方时优先攻击「灼热意志」。\n当对方累计攻击我方3次后，「开拓者·存护」立即对对方造成2点伤害。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g201",
+   "name": "灼热意志",
+   "base": "灼热意志",
+   "kind": "机制",
+   "text": "每层可抵挡2点伤害。被视作护盾",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g202",
+   "name": "椒丘",
+   "base": "椒丘",
+   "kind": "卡牌",
+   "text": "打出后对对方施加2层持续伤害「烬煨」",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "持续伤害",
+    "负面效果",
+    "烬煨"
+   ],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g203",
+   "name": "烬煨",
+   "base": "烬煨",
+   "kind": "机制",
+   "text": "每有一层「烬煨」，使对方受到的总伤害＋1，每层「烬煨」生效1次。\n当我方造成的未计入「烬煨」增伤的伤害超过4点时，使本次伤害额外提高1点。",
+   "source": "银河漫游图鉴",
+   "tags": [
+    "持续伤害",
+    "负面效果",
+    "椒丘"
+   ],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g204",
+   "name": "波提欧",
+   "base": "波提欧",
+   "kind": "卡牌",
+   "text": "打出后对对方造成1点伤害，且「波提欧」不会被丢弃，并使我方进入「绝命对峙」状态。\n再次打出「波提欧」时，额外对对方的弱点造成1点伤害。若此次攻击击破了弱点，则对对方造成3点伤害，并回复1点生命。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g205",
+   "name": "绝命对峙",
+   "base": "绝命对峙",
+   "kind": "机制",
+   "text": "处于「绝命对峙」的我方，受到的伤害增加一点，但对对方的弱点造成的伤害提高1点。持续2回合。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g206",
+   "name": "火花",
+   "base": "火花",
+   "kind": "卡牌",
+   "text": "打出后，我方进入状态「天国☆直播间」。且「火花」不会被丢弃。\n当打赏的「花花火火箭」数量足够时，「火花」会立即释放一次技能判定「初次配信，多多指教」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g207",
+   "name": "天国☆直播间",
+   "base": "天国☆直播间",
+   "kind": "机制",
+   "text": "该状态持续整场对局。\n当处于状态「天国☆直播间」时，每释放一次技能判定，获得一层「花花火火箭」。\n「天国☆直播间」持续期间打出「火花」时，根据「花花火火箭」的数量进行判定。\n（此处判定使用骰子。骰子掷点数＋「花花火火箭」的层数）\n点数为0～4点时，将「初次配信，请多指教」转变为「毕业通知，感谢陪伴」\n点数为5～9点时，将「初次配信，请多指教」转变为「开局爆款，高能切片」\n点数为10～14点时，将「初次配信，请多指教」转变为「直播！狂欢！花火绽放」\n点数为15～19点时，将「初次配信，请多指教」转变为「✝超级可爱天使火花酱参上☆✝升天✝」",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g208",
+   "name": "初次配信，请多指教",
+   "base": "初次配信，请多指教",
+   "kind": "机制",
+   "text": "释放后，根据判定点数转变成其他技能判定。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g209",
+   "name": "毕业通知，感谢陪伴",
+   "base": "毕业通知，感谢陪伴",
+   "kind": "机制",
+   "text": "释放后，获得2层「花花火火箭」，并使下一张手牌造成的伤害提高1点。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g210",
+   "name": "开局爆款，高能切片",
+   "base": "开局爆款，高能切片",
+   "kind": "机制",
+   "text": "释放后，获得5层「花花火火箭」，并使我方立即获得一个额外回合。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g211",
+   "name": "直播！狂欢！花火绽放",
+   "base": "直播！狂欢！花火绽放",
+   "kind": "机制",
+   "text": "释放后，对对方造成1点伤害。并使「火花」下一次造成的伤害额外增高1点。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g212",
+   "name": "✝超级可爱天使火花酱参上☆✝升天✝",
+   "base": "✝超级可爱天使火花酱参上☆✝升天✝",
+   "kind": "机制",
+   "text": "释放后，对对方造成2点伤害，并使「火花」立刻再次施放一次「初次配信，请多指教」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g213",
+   "name": "花花火火箭",
+   "base": "花花火火箭",
+   "kind": "机制",
+   "text": "层数无上限。每有4层「花花火火箭」使「火花」造成的伤害提高1点。（若层数不够，不必加小数点。）",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g214",
+   "name": "Saber",
+   "base": "Saber",
+   "kind": "卡牌",
+   "text": "打出后对对方释放一次「风王铁槌」，并获得4点「炉心共鸣」。\n当「炉心共鸣」达到12点时，立即获得一张「Saber」，并使其获得「魔力放出」状态。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g215",
+   "name": "风王铁槌",
+   "base": "风王铁槌",
+   "kind": "卡牌",
+   "text": "对对方造成2点伤害。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "其他"
+  },
+  {
+   "id": "g216",
+   "name": "炉心共鸣",
+   "base": "炉心共鸣",
+   "kind": "卡牌",
+   "text": "我方每打出一张手牌/获得一个额外回合时，获得1点「炉心共鸣」。当我方生命值低于15点时，消耗4点「炉心共鸣」回复3点生命值，该效果每回合只能触发最多2次。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g217",
+   "name": "魔力放出",
+   "base": "魔力放出",
+   "kind": "机制",
+   "text": "「Saber」的专属状态。持有该状态的「Saber」被打出时，将「风王铁槌」转变为「誓约胜利之剑」。并使「Saber」被打出后立即获得一个额外回合。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g218",
+   "name": "誓约胜利之剑",
+   "base": "誓约胜利之剑",
+   "kind": "机制",
+   "text": "对对方造成1点伤害。释放时消耗所有「炉心共鸣」，每有4点「炉心共鸣」，使「誓约胜利之剑」的伤害提高1点。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "其他"
+  },
+  {
+   "id": "g219",
+   "name": "Archer",
+   "base": "Archer",
+   "kind": "卡牌",
+   "text": "打出后对对方连续释放2次「伪·螺旋剑」，并获得一个额外回合。当我方释放一次行动技时，立即释放一次「心眼（真）」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g220",
+   "name": "伪·螺旋剑",
+   "base": "伪·螺旋剑",
+   "kind": "卡牌",
+   "text": "被视为技能判定。释放后对对方造成1～2点伤害。每释放一次「伪·螺旋剑」，使「Archer」造成的伤害提高1点，持续2回合，该效果可叠加。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "其他"
+  },
+  {
+   "id": "g221",
+   "name": "心眼（真）",
+   "base": "心眼（真）",
+   "kind": "卡牌",
+   "text": "追加攻击。释放后对对方造成1点伤害。每回合最多释放四次。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "其他"
+  },
+  {
+   "id": "g222",
+   "name": "大丽花",
+   "base": "大丽花",
+   "kind": "卡牌",
+   "text": "打出后指定一张手牌获得效果「共舞者」。\n「共舞者」攻击次数累计4次后，立即对对方造成1点伤害。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g223",
+   "name": "共舞者",
+   "base": "共舞者",
+   "kind": "卡牌",
+   "text": "持有该状态的手牌，弱点击破效率提高2点，造成的击破伤害提高1点。使对方陷入弱点击破状态2次后，施加一层负面效果「枯败」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g224",
+   "name": "枯败",
+   "base": "枯败",
+   "kind": "机制",
+   "text": "受到的击破伤害提高1点，持续3回合。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g225",
+   "name": "绯英",
+   "base": "绯英",
+   "kind": "卡牌",
+   "text": "打出后立即对对方释放4次「浮世万飞樱斩散」，并使我方获得2点护盾。若我方失去了全部护盾，则立即减少2点血量。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g226",
+   "name": "浮世万飞樱斩散",
+   "base": "浮世万飞樱斩散",
+   "kind": "卡牌",
+   "text": "打出时立即进行判定。\n当点数为1～2时，封印对方1张手牌。\n当点数为3～4时，使我方下一次造成的伤害提高1点。该效果可叠加。\n当点数为5时，对对方造成2点伤害。\n当点数为6时，使我方立即获得4点护盾",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g227",
+   "name": "爻光",
+   "base": "爻光",
+   "kind": "卡牌",
+   "text": "打出后使我方获得状态「算无遗珠」与3层「羽符」。「羽符」累积8层后获得一张「爻光」，并使由「算无遗珠」获得的「爻光」获得状态「一窥天象」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g228",
+   "name": "羽符",
+   "base": "羽符",
+   "kind": "机制",
+   "text": "持有该效果时，使我方行动技造成的伤害加1点。我方每释放一次行动技，使「羽符」增加一层。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g229",
+   "name": "一窥天象",
+   "base": "一窥天象",
+   "kind": "机制",
+   "text": "「爻光」的专属状态。打出持有该状态的「爻光」时，消耗所有羽符选择一张一张手牌获得状态「雀舞翕哢」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g230",
+   "name": "雀舞翕哢",
+   "base": "雀舞翕哢",
+   "kind": "卡牌",
+   "text": "持有该状态的手牌被打出后，会使其释放的「行动技」额外释放两次。若该手牌无法释放「行动技」，则使其下次造成的伤害提高2点。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g231",
+   "name": "深潜银狼",
+   "base": "深潜银狼",
+   "kind": "卡牌",
+   "text": "打出时造成1点伤害\n获得「深潜银狼」时，立刻进行一次技能判定，随机抽取一个效果\nN·今天倒霉（20%）\n无效果\nR·平平无奇（50%）\n累积2点「保底」\nSR·来感觉了（20%）\n获得1张「深潜银狼」，并累积1点「保底」\nSSR·金色传说（10%）\n获得3张「深潜银狼」，并使下一回合中每张「深潜银狼」造成的伤害+2",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g232",
+   "name": "保底",
+   "base": "保底",
+   "kind": "机制",
+   "text": "通过「深潜银狼」的技能效果累积，累计获得3层「保底」时，选择一张已拥有手牌复制",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g233",
+   "name": "队友补给全保底",
+   "base": "队友补给全保底",
+   "kind": "机制",
+   "text": "当「深潜银狼」和「绯英」编入同一队伍时，「深潜银狼」抽取效果只能抽到R卡",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "其他"
+  },
+  {
+   "id": "g234",
+   "name": "不死途",
+   "base": "不死途",
+   "kind": "卡牌",
+   "text": "打出后，使我方的生命值上限提高5点，并使我方获得状态「飨宴噬尽」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g235",
+   "name": "飨宴噬尽",
+   "base": "飨宴噬尽",
+   "kind": "卡牌",
+   "text": "分为「逐」、「猎」、「食」三种进阶状态。第一次获得的「飨宴噬尽」状态默认为「逐」。\n进入该状态后，使我方立刻减少5点生命值。我方每减少10点生命值或打出4张手牌，使「飨宴噬尽」进入到下一个进阶状态。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g236",
+   "name": "飨宴噬尽·逐",
+   "base": "飨宴噬尽·逐",
+   "kind": "卡牌",
+   "text": "「飨宴噬尽」为该进阶状态时，我方每回复1点血量，立即消耗2点血量。且每回合对对方造成伤害时，使我方下一次受到的伤害减少1点。我方每有1点溢出治疗，获得1点「贪欲」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g237",
+   "name": "飨宴噬尽·猎",
+   "base": "飨宴噬尽·猎",
+   "kind": "机制",
+   "text": "「飨宴噬尽」为该进阶状态时，若我方生命值低于15点，则立即使我方获得10点「贪欲」。我方每有1点溢出治疗，获得1点「贪欲」。处于该状态时，我方「贪欲」超过10点后接下来2回合内每次行动可额外打出一张手牌。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g238",
+   "name": "飨宴噬尽·食",
+   "base": "飨宴噬尽·食",
+   "kind": "机制",
+   "text": "「飨宴噬尽」为该进阶状态时，若我方持有「贪欲」超过20点，则将所有「贪欲」转化为生命值，且每转化5点「贪欲」，增加一点我方生命值上限，溢出生命值则保留为「贪欲」。我方每有1点溢出治疗，获得1点「贪欲」。当我方「贪欲」超过15点但不超过20点时，我方可以选择消耗5张手牌，消耗所有「贪欲」并对对方造成等量伤害，且立即使「飨宴噬尽」的进阶状态切换为「逐」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g239",
+   "name": "贪欲",
+   "base": "贪欲",
+   "kind": "卡牌",
+   "text": "由「飨宴噬尽」获得，可转化为伤害或血量。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g240",
+   "name": "虚照",
+   "base": "虚照",
+   "kind": "卡牌",
+   "text": "打出后，使我方获得状态「漫画原稿」，并使我方获得2张「空白」。重复打出后使「漫画原稿」进入下一个进阶状态。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "g241",
+   "name": "漫画原稿",
+   "base": "漫画原稿",
+   "kind": "机制",
+   "text": "可转化为进阶状态「转生成为希佩后天下都是我小弟」、「这个Ⅸ明明超强却非要摆烂」、「霸道老纳爱上哈」。\n持有「漫画原稿」时，可通过消耗3张「空白」，使其转化为「转生成为希佩后天下都是我小弟」。\n转换为进阶状态后，我方每消耗5张「空白」都可使其进入至下一个进阶状态。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g242",
+   "name": "转生成为希佩后天下都是我小弟",
+   "base": "转生成为希佩后天下都是我小弟",
+   "kind": "机制",
+   "text": "由状态「漫画原稿」进阶而来。\n处于该状态时，我方每次行动都可额外打出至多2张「空白」。我方每打出一张「空白」，使我方随机获得1个指定范围内的随机增益效果，由该方式获得的增益效果若无特殊说明，持续1回合。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g243",
+   "name": "这个Ⅸ明明超强却非要摆烂",
+   "base": "这个Ⅸ明明超强却非要摆烂",
+   "kind": "机制",
+   "text": "由状态「漫画原稿」进阶而来。\n处于该状态时，我方每次行动都可额外打出至多3张「空白」。我方每打出一张「空白」，立刻对对方施加一层持续伤害。若我方单回合内消耗了超过4张「空白」，则立即对对方施加3层持续伤害，并立即引爆对方所有持续伤害，且使「漫画原稿」切换至「霸道老纳爱上哈」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g244",
+   "name": "霸道老纳爱上哈",
+   "base": "霸道老纳爱上哈",
+   "kind": "卡牌",
+   "text": "由状态「漫画原稿」进阶而来。\n处于该状态时，我方每次行动时都可额外打出一张「空白」。我方行动中每打出一张「空白」，使本次行动内造成的每次伤害提高一点。我方生命值低于5点时，则立即对对方造成3点伤害，此次攻击被视为追加攻击。\n模组",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "g245",
+   "name": "银狼LV.999",
+   "base": "银狼LV.999",
+   "kind": "卡牌",
+   "text": "打出后不会被丢弃，使我方进入「现在是第几周目？」状态。该状态下我方每进行4次技能判定，「银狼LV.999」为我方施加1层增益效果「真结局解锁条件」。\n我方满足场上存在至少一张「银狼LV.999」且「真结局解锁条件」达到5层后，使一张「银狼LV.999」进入「无敌玩家」状态。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g246",
+   "name": "现在是第几周目？",
+   "base": "现在是第几周目？",
+   "kind": "机制",
+   "text": "当一张「银狼LV.999」被打出去后至少一次后持续存在，直到场上不存在「银狼LV.999」。\n处于该状态时，我方的追加攻击与行动技被视为技能判定。\n若五回合内我方没有进行技能判定，则为我方施加2层「真结局解锁条件」",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g247",
+   "name": "真结局解锁条件",
+   "base": "真结局解锁条件",
+   "kind": "机制",
+   "text": "持有该增益效果时，我方所有技能判定造成的伤害提高1点。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g248",
+   "name": "无敌玩家",
+   "base": "无敌玩家",
+   "kind": "机制",
+   "text": "「银狼LV.999」专属状态，被视为增益效果。处于该状态的「银狼LV.999」无法被偷取、陷入封印状态。\n处于该状态下的「银狼LV.999」每次打出后的行动技替换为「看我一命通关！」。且每释放一次该行动技\n，使「银狼LV.999」的伤害提高1点。每打出「银狼LV.999·无敌玩家」一次，失去3点我方生命值。我方生命值低于5点时，丢弃持有「无敌玩家」的「银狼LV.999」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g249",
+   "name": "看我一命通关！",
+   "base": "看我一命通关！",
+   "kind": "机制",
+   "text": "使用该行动技后进行技能判定。有概率抽取到以下结果：",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "其他"
+  },
+  {
+   "id": "g250",
+   "name": "崩坏级伤害演示",
+   "base": "崩坏级伤害演示",
+   "kind": "卡牌",
+   "text": "对对方造成1点伤害。此前我方每使用一次技能判定（不包括「看我一命通关！」），使本次伤害额外附带1点真实伤害。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "其他"
+  },
+  {
+   "id": "g251",
+   "name": "奖励关：狼尊时刻",
+   "base": "奖励关：狼尊时刻",
+   "kind": "卡牌",
+   "text": "对对方造成2点伤害，若对方生命值低于10点，则额外造成2点真实伤害。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "其他"
+  },
+  {
+   "id": "g252",
+   "name": "拳头硬了！",
+   "base": "拳头硬了！",
+   "kind": "卡牌",
+   "text": "对对方造成2点伤害。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "其他"
+  },
+  {
+   "id": "g253",
+   "name": "姬子·启行",
+   "base": "姬子·启行",
+   "kind": "卡牌",
+   "text": "打出后使我方进入「领航星正熠熠」状态，并获得一张召唤物手牌「拓星者」。\n卡组中若还编入了其他特殊手牌，则按照特殊手牌数量来获得对应数量的「烽火不息燃燃」。\n若我方处于状态「向未知驶行的我们」，则将处于该状态下的「姬子·启行」行动技变更为：\n打出后使我方立即获得3次重塑机会，并获得三层「烽火不息燃燃」。\n\\*特殊手牌：「姬子」、「丹恒」、「丹恒·饮月」、「丹恒·腾荒」、「开拓者」、「三月七」、「长夜月」、「瓦尔特」、「星期日」",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": true,
+   "category": "卡牌"
+  },
+  {
+   "id": "g254",
+   "name": "领航星正熠熠",
+   "base": "领航星正熠熠",
+   "kind": "机制",
+   "text": "处于该状态下的我方，每回合可选择消耗一层「烽火不息燃燃」，对对方释放一次「伙伴携手同行」，该效果每回合仅可触发一次。\n我方每对对方造成3点伤害或削减对方3点护盾值，获得一层「烽火不息燃燃」。（特殊护盾不计入计算）\n当「烽火不息燃燃」的层数达到10层时，使状态「领航星正熠熠」转化为「向未知驶行的我们」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g255",
+   "name": "伙伴携手同行",
+   "base": "伙伴携手同行",
+   "kind": "卡牌",
+   "text": "该技能被视为「拓星者」与本轮打出手牌释放。使用时消耗一层「烽火不息燃燃」\n使用后对对方造成2点伤害。\n若我方处于「向未知驶行的我们」，则使该技能的效果变为对对方造成3点真实伤害；并使下一次「拓星者」造成的总伤害提高一点，该效果可叠加；使用条件改为消耗两层「烽火不息燃燃」。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "其他"
+  },
+  {
+   "id": "g256",
+   "name": "追星星的人们",
+   "base": "追星星的人们",
+   "kind": "机制",
+   "text": "由「伙伴携手同行」转化，该技能被视为「拓星者」与本轮打出手牌释放。使用时消耗当前所有「烽火不息燃燃」。使用后对对方造成8点伤害。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "其他"
+  },
+  {
+   "id": "g257",
+   "name": "向未知驶行的我们",
+   "base": "向未知驶行的我们",
+   "kind": "机制",
+   "text": "进入该状态后，立即获得一张「姬子·启行」。\n处于该状态的我方，打出手牌后不会消耗，但消耗一点生命值或护盾值。\n所有手牌造成的总伤害提高2点，但我方受到的伤害提高1点。\n我方每对对方造成3点伤害或削减对方3点护盾值，获得一层「烽火不息燃燃」。（特殊护盾不计入计算）\n每轮结束时，自动释放一次「伙伴携手同行」。若打出的手牌为特殊手牌，则获得特殊效果。\n累计释放六次「伙伴携手同行」后，使「拓星者」的行动技转化为「追星星的人们」；「拓星者」释放「追星星的人们」后，使我方退出状态「向未知驶行的我们」，丢弃当前我方的「姬子·启行」、「拓星者」，并消耗3点生命值。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "g258",
+   "name": "童年、邂逅、自我、投入、梦想、开拓！",
+   "base": "童年、邂逅、自我、投入、梦想、开拓！",
+   "kind": "卡牌",
+   "text": "当卡组编入「姬子·启行」时，生效该特殊效果。\n以下所有效果若无额外说明，仅持续一回合。\n当我方处于状态「向未知驶行的我们」时，\n若打出了「姬子·启行」，使我方获得效果「旅程从梦想开始」：\n使本轮「拓星者」额外释放一次「伙伴携手同行」。\n若打出了「瓦尔特」，使我方获得效果「理想去构筑明天」：\n使我方立即获得4次重塑机会。\n若打出了「丹恒」，使我方获得效果「沉默不能含化冰」：\n使本轮「拓星者」释放的「伙伴携手同行」总伤害提高2点。\n若打出了「丹恒·饮月」，使我方获得效果「只留昨日的甜咸」：\n消耗3次重塑机会，获得3张随机的卡组中编入的手牌。\n若打出了「丹恒·腾荒」，使我方获得效果「要去守护些幸福」：\n使我方受到的每次伤害减少1点。\n若打出了「开拓者」，使我方获得效果「若记忆总是重现」：\n使我方本次对局生命值上限永久提高3点。\n若打出了「长夜月」，使我方获得效果「将烦恼通通忘却」：\n使我方立即恢复上一轮损失的所有血量，若没有可回复血量，则对对方造成1点伤害。\n若打出了「三月七」，使我方获得效果「再留存美好一片」：\n使我方立即获得4点护盾。\n若打出了「星期日」，使我方获得效果「好梦在太阳到前」：\n使「拓星者」下一次造成的伤害提高2点。\n若打出了「姬子」使我方获得效果「而探索不会停歇！」：\n使「拓星者」造成的真实伤害提高1点，持续2回合。",
+   "source": "银河漫游图鉴",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "b259",
+   "name": "负世",
+   "kind": "基础卡",
+   "text": "丢弃一张手牌，对对方造成三点伤害",
+   "source": "本体",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "b260",
+   "name": "律法",
+   "kind": "基础卡",
+   "text": "打出后造成2点穿透伤害，并令我方下一次打出有效伤害时增加2点伤害",
+   "source": "本体",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "b261",
+   "name": "岁月",
+   "kind": "基础卡",
+   "text": "对对方造成一点穿透伤害，并回复一点血量。可选：扣除两点血量，获得上一回合打出的手牌（全局限一次）/失去两张手牌，获得上一回合失去的血量（全局限一次）",
+   "source": "本体",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "b262",
+   "name": "死亡",
+   "kind": "基础卡",
+   "text": "失去一点血量，对对方造成2点伤害。执行后可选：失去一点血量，指定获得一张我方已打出的手牌",
+   "source": "本体",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "b263",
+   "name": "纷争",
+   "kind": "基础卡",
+   "text": "对对方造成两点伤害，打出/被丢弃时重新获得他（每次抽到纷争只生效一次）",
+   "source": "本体",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "b264",
+   "name": "理性",
+   "kind": "基础卡",
+   "text": "对对方造成一点伤害，封印对方随机数量的指定卡牌（投骰子，1-4一张 2 5两张 3 6三张）持续一回合",
+   "source": "本体",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "b265",
+   "name": "浪漫",
+   "kind": "基础卡",
+   "text": "对对方造成一点伤害，并额外行动一次",
+   "source": "本体",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "b266",
+   "name": "诡计",
+   "kind": "基础卡",
+   "text": "对对方造成两点伤害，窃取对方1张牌（1理性 2浪漫 3血量一点 4纷争 5负世 6门径），空偷的话重新投（先手第一轮不能打出此牌）",
+   "source": "本体",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "b267",
+   "name": "门径",
+   "kind": "基础卡",
+   "text": "打出后我方正常出牌总伤害+1，生效三回合，持续期间每种卡牌只触发一次",
+   "source": "本体",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "b268",
+   "name": "天空",
+   "kind": "基础卡",
+   "text": "打出后为己方回复一点血量，并添加状态：双方每次行动都为我方恢复一点血量，生效三次行动（效果不可叠加）。每人同时只能拥有一张「天空」",
+   "source": "本体",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "b269",
+   "name": "海洋",
+   "kind": "基础卡",
+   "text": "打出后造成一点穿透伤害，并为对方挂上负面效果：每次行动扣除一点血量，生效三次行动。当对方身上有负面效果时，再次打出「海洋」可引爆所有负面伤害",
+   "source": "本体",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "b270",
+   "name": "大地",
+   "kind": "基础卡",
+   "text": "打出后为己方添加固定4点盾量，可叠加",
+   "source": "本体",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "b271",
+   "name": "重铸",
+   "kind": "机制",
+   "text": "将任意一张卡牌重铸为指定另一张卡牌，该技能每局每人仅使用两次（被封印的卡牌不能重铸）。每局初始拥有2次重铸机会，重铸机会没有上限。",
+   "source": "本体",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m272",
+   "name": "血量",
+   "kind": "机制",
+   "text": "双方开局时基础拥有25点，上限基础为25点。\n角色技能描述中有提到「提高/减少血量上限」的，可提升/减少血量上限。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m273",
+   "name": "胜利条件",
+   "kind": "机制",
+   "text": "一方血量等于低于0时，无复活技能或当前回合双方已行动后，另一方胜利。若双方都满足这个条件，则视为平局。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m274",
+   "name": "回合",
+   "kind": "机制",
+   "text": "双方按照一定顺序出牌后即一个回合。\n若出牌期间拥有额外回合，一样算作一次出牌。\n部分技能/效果/状态会持续一定回合，回合过后失效。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m275",
+   "name": "行动技",
+   "kind": "机制",
+   "text": "手牌被打出来后立即释放的技能。\n大部分手牌都拥有行动技。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m276",
+   "name": "技能判定",
+   "kind": "机制",
+   "text": "手牌打出后需要进行判定的技能。\n部分手牌拥有技能判定。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m277",
+   "name": "充能技",
+   "kind": "机制",
+   "text": "打出手牌后，需要进行充能的技能。\n部分手牌拥有充能技。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m278",
+   "name": "攻击",
+   "kind": "机制",
+   "text": "一方使另一方的血量降低的行动，一般被称作一次攻击。\n大部分的手牌都拥有攻击，且手牌拥有多种攻击手段。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m279",
+   "name": "真实伤害",
+   "kind": "机制",
+   "text": "绝大部分护盾无法抵挡的伤害。可以直接穿透盾对血量造成伤害。\n部分手牌的技能可令我方造成真实伤害。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m280",
+   "name": "治疗",
+   "kind": "机制",
+   "text": "使我方回复一定血量的，被称作治疗。\n一些角色的技能可以进行治疗。\n能够在血量低于0时治疗的，则被称作复活。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m281",
+   "name": "护盾",
+   "kind": "机制",
+   "text": "护盾被施加后，能够为我方抵抗绝大部分伤害。护盾值为0时则无法抵抗。\n护盾大部分情况下无法抵抗真实伤害。\n一些手牌的技能可以为我方施加护盾。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m282",
+   "name": "烧血",
+   "kind": "机制",
+   "text": "使我方主动消耗部分血量。\n一些手牌的技能释放条件为烧血。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m283",
+   "name": "追加攻击",
+   "kind": "机制",
+   "text": "追加攻击指手牌在回合中立即释放的技能，且造成了攻击。\n一般情况下，反弹攻击即追加攻击。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m284",
+   "name": "连携技",
+   "kind": "机制",
+   "text": "被视为两个及以上手牌共同释放的技能，叫做「连携技」。\n一般而言，连携技可以造成多次攻击。并且伤害受释放手牌所持有的增益效果/负面效果影响。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m285",
+   "name": "手牌",
+   "kind": "机制",
+   "text": "打出后可释放对应描述技能的角色牌或召唤物手牌。\n编辑队伍时，最多可编入12张手牌，最低编入1张手牌。\n当手牌清零时，可通过「抽牌」来获取手牌。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m286",
+   "name": "召唤物手牌",
+   "kind": "机制",
+   "text": "由手牌技能获取的被描述为召唤物的手牌。\n若无特殊说明，召唤物手牌一般可以被正常打出，丢弃，重铸，偷取。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m287",
+   "name": "打出手牌",
+   "kind": "机制",
+   "text": "每一回合，若无特殊说明，可打出一张手牌。\n一般情况下，手牌被打出后就会被丢弃。\n拥有额外回合时，可以额外打出一张手牌。\n某个手牌拥有其额外回合时，打出后会再次行动一次。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m288",
+   "name": "额外回合",
+   "kind": "机制",
+   "text": "拥有额外回合时，能使我方再次打出一张牌。\n部分手牌技能可以提供额外回合。\n如果描述为「xx手牌的额外回合」，则只有该手牌可以再次行动。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m289",
+   "name": "偷取手牌",
+   "kind": "机制",
+   "text": "当手牌的技能中提到「偷取」时可用。\n打出技能带有偷取的手牌时，根据技能描述偷取对方的一张卡牌到自己的卡牌栏里。但一般情况下不会将其加入基础卡组。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m290",
+   "name": "丢弃手牌",
+   "kind": "机制",
+   "text": "将描述中指定的手牌移出当前牌栏。\n一般情况下，打出一张手牌后就会丢弃这张手牌。\n部分手牌的技能也会丢弃手牌。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m291",
+   "name": "重铸",
+   "kind": "机制",
+   "text": "消耗一次重铸机会，将一张手牌重铸为编成卡组范围内的手牌。每局初始拥有2次重铸机会，重铸机会没有上限。\n部分手牌的技能可以增加重铸机会。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m292",
+   "name": "抽取手牌",
+   "kind": "机制",
+   "text": "抽取一定范围内的手牌增加到当前牌栏里。\n一般情况下，当前手牌数量为0时，需要消耗一次行动机会抽取卡牌。\n部分手牌的技能也能抽取一定范围内的随机手牌。\n场上如果存在无法被丢弃的手牌，除这些手牌外无任何手牌时也可以进行抽牌，但无法再获得已有手牌。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m293",
+   "name": "封印手牌",
+   "kind": "机制",
+   "text": "处于封印状态下的手牌，无法被打出、无法行动。\n一般情况下，一方弱点被另一方击破时，另一方可指定封印这一方指定1张手牌。\n一些手牌的技能也能封印卡牌。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m294",
+   "name": "弱点",
+   "kind": "机制",
+   "text": "双方初始拥有10点弱点。在对对方造成攻击时，弱点会减少对应此次攻击伤害的数量。弱点为0时，进入弱点击破状态。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m295",
+   "name": "击破伤害",
+   "kind": "机制",
+   "text": "弱点被击破时，固定对被弱点击破方造成一点击破伤害。\n该伤害无法受到常规增益效果影响。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m296",
+   "name": "击破效率",
+   "kind": "机制",
+   "text": "部分手牌的技能可使对对方造成伤害时，对其弱点造成的伤害增加。除此之外单对弱点造成的伤害无其他增加手段。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m297",
+   "name": "弱点击破",
+   "kind": "机制",
+   "text": "弱点为0时，进入弱点击破状态。\n处于该状态时，受到的伤害加一点。\n进入该状态时的一方，封印对方其1张指定手牌。\n该状态持续1回合。\n一些手牌的技能能够延长该状态持续回合。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m298",
+   "name": "状态与效果",
+   "kind": "机制",
+   "text": "一般情况下，状态与效果的意思一致。是增益效果与负面效果的统称。\n使我方/对方/手牌获得一个增益/负面效果。\n一般拥有回合限制。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m299",
+   "name": "增益效果",
+   "kind": "机制",
+   "text": "使我方获得正面提升的效果。\n部分手牌可为我方施加增益效果。\n可被一些手牌的技能移除。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m300",
+   "name": "负面效果",
+   "kind": "机制",
+   "text": "能使一方获得负面下降的效果。\n一些手牌可以施加负面效果。\n若无特殊说明，负面效果一般可以被效果抵抗，效果解除。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m301",
+   "name": "持续伤害",
+   "kind": "机制",
+   "text": "负面效果的一种，能持续对持有方造成伤害。\n一些手牌可为对方施加持续伤害，持续伤害在每次触发时减少一层层数。\n持续伤害种类：\n「灼烧」：每层使对方回合开始时受到两点伤害，最多叠加两层，\n「风化」：每层使对方回合开始时受到一点伤害，最多叠加五层，\n「触电」：每层使对方行动时受到两点伤害，最多叠加两层，\n「裂伤」：每层使对方行动时受到当前生命值10%的伤害（向下取整），最多叠加三层，",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m302",
+   "name": "效果抵抗",
+   "kind": "机制",
+   "text": "能够从施加时抵抗大部分负面效果。\n部分手牌可令我方效果抵抗。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "m303",
+   "name": "效果解除",
+   "kind": "机制",
+   "text": "可以将效果移除。\n若无特殊说明，绝大部分负面效果可以被移除。",
+   "source": "基础机制",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "e1",
+   "name": "若虫 / 若虫领域",
+   "kind": "机制",
+   "text": "同时持有「米沙」「布洛妮娅」「雪衣」时获得手牌「若虫」。打出「若虫」不视为本回合行动，获得持续三回合的「若虫领域」，每回合可选不同增益：第一回合 2层击破效率/2点击破伤害/3点持续伤害；第二回合 2点真伤/2点可挡真伤的护盾；第三回合 2次重铸/封印对方3张手牌。每局仅能获取一张。",
+   "source": "彩蛋",
+   "tags": [],
+   "roleCard": false,
+   "category": "机制"
+  },
+  {
+   "id": "DL305",
+   "name": "艾迪恩」、「阿斯娜」、「格拉克斯",
+   "kind": "DLC卡",
+   "text": "「旧辉新现」手牌（可能不会写）\n「米沙」、「加拉赫」、「星期日」、「知更鸟」、\n「开拓者」、「三月七」、「丹恒」、「姬子」、\n「瓦尔特」、「黑天鹅」、「黄泉」、「砂金」、\n「真理医生」、「花火」、「桑博」、「波提欧」、\n「流萤」、「翡翠」、「银枝」、「大丽花」、",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL306",
+   "name": "米哈伊尔",
+   "kind": "DLC卡",
+   "text": "打出后使我方获得一张手牌「钟表乐园」，并令我方获得增益效果「最初的梦想」。\n当卡组内同时配置手牌「米哈伊尔」、「拉扎丽娜」、「铁尔南」时，\n使每回合开始时我方都能获得手牌「钟表乐园」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL307",
+   "name": "钟表乐园",
+   "kind": "DLC卡",
+   "text": "我方手牌栏里存在「钟表乐园」时，自动打出这张手牌，且不占用一次打出机会。\n打出后对对方施加三层「迷梦」状态，且获得一张可抽取的随机召唤物手牌。\n「钟表乐园」可以抽取的召唤物手牌：",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL308",
+   "name": "最初的梦想",
+   "kind": "DLC卡",
+   "text": "打出手牌「米哈伊尔」后生效。\n增益效果、持续三回合。\n我方处于该效果时，每次打出手牌时立即获得一个额外回合。每回合生效一次。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL309",
+   "name": "钟表小子",
+   "kind": "DLC卡",
+   "text": "不可被打出。处于手牌栏时，我方每行动一次为「钟表小子」积攒一点记录点。当记录点达到12时，立即释放一次「滴答！醒梦时刻」",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL310",
+   "name": "滴答！醒梦时刻",
+   "kind": "DLC卡",
+   "text": "使手牌栏中还未打出的卡牌立即全部打出，且指定其中一张保留。若没有可打出手牌，则对对方施加6层「迷梦」。由该效果打出的手牌无法积攒「钟表小子」的记录点。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL311",
+   "name": "仓鼠球骑士",
+   "kind": "DLC卡",
+   "text": "打出后使我方造成的伤害增加2点，若对方持有「迷梦」，则使我方造成的伤害额外提高1点。\n持续2回合。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL312",
+   "name": "迷梦",
+   "kind": "DLC卡",
+   "text": "负面效果。\n持有该效果打出手牌时，使己方血量减一点。\n持续1回合，重复施加增加回合。\n（描述中，x层即持续x回合）",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL313",
+   "name": "拉扎丽娜",
+   "kind": "DLC卡",
+   "text": "打出后为对方施加负面效果「镜面反射」、为我方施加增益效果「记忆考察」。\n若打出时持有手牌「镜子小姐」，则立即自动打出「镜子小姐」，且不消耗一次行动机会。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL314",
+   "name": "镜面反射",
+   "kind": "DLC卡",
+   "text": "负面效果。\n持有该效果时，使受到的技能效果再次触发一次。\n可以被解除，持续回合三回合。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL315",
+   "name": "记忆考察",
+   "kind": "DLC卡",
+   "text": "增益效果。\n持有该效果时，记录我方接下来两个回合失去的生命值，两个回合后可选：\n-每有3点记录点，回复一点生命。\n-每有2点记录点。对对方造成一点伤害。\n-延长记录回合一回合。\n最多可为「记忆考察」延长3回合。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL316",
+   "name": "镜子小姐",
+   "kind": "DLC卡",
+   "text": "打出后不会被丢弃。我方每行动一次为「镜子小姐」积累一点「碎镜」。\n打出「镜子小姐」后，对对方造成2点伤害，且每有3点「碎镜」，对对方额外造成1点伤害。最多可增伤4点。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL317",
+   "name": "铁尔南",
+   "kind": "DLC卡",
+   "text": "打出后不会丢弃，并对对方释放一次「瞄准射杀」。\n当我方卡组编入铁尔南后，每次对对方释放「瞄准射杀」时，都有概率（1/4）立即对对方释放一次「瞄准射杀」。\n若打出时持有手牌「左轮先生」，则立即自动打出「左轮先生」，且不消耗一次行动机会。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL318",
+   "name": "瞄准射杀",
+   "kind": "DLC卡",
+   "text": "对被释放方造成2点伤害。每轮仅可释放四次「瞄准射杀」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL319",
+   "name": "左轮先生",
+   "kind": "DLC卡",
+   "text": "打出后立即对对方释放一次「瞄准射杀」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL320",
+   "name": "歌斐木",
+   "kind": "DLC卡",
+   "text": "打出后不会被丢弃，并使手牌「歌斐木」进入「谐音迭奏」状态。\n进入「谐音迭奏」状态4回合后，将其转化为「苦梦荆棘」状态。\n若「歌斐木」处于「谐音迭奏」状态下，我方持有的负面效果超过4个时，则直接将「谐音迭奏」转化为「苦梦荆棘」。\n每回合最多只能同时存在2张「歌斐木」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL321",
+   "name": "谐音迭奏",
+   "kind": "DLC卡",
+   "text": "处于该状态下的手牌「歌斐木」，每回合开始时为我方回复2点生命值，并净化1个负面效果。\n若我方生命值低于7点，则立即为我方回复4点生命值。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL322",
+   "name": "苦梦荆棘",
+   "kind": "DLC卡",
+   "text": "处于该状态下的手牌「歌斐木」，每回合开始时消耗我方3点生命值，对对方造成2点伤害。若我方生命值低于7点，则立即净化我方所有可解除负面效果。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL323",
+   "name": "木头老爷",
+   "kind": "DLC卡",
+   "text": "打出后使我方获得3点护盾。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL324",
+   "name": "梅芙恩",
+   "kind": "DLC卡",
+   "text": "打出后使我方进入「如音摇摆」状态。我方处于该状态下每造成3点伤害，都积累1层「鸢尾花」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL325",
+   "name": "如音摇摆",
+   "kind": "DLC卡",
+   "text": "处于该状态下的一方，每回合开始时立即获得一个额外回合与一层「迷梦」。该状态初始持续2回合。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL326",
+   "name": "鸢尾花",
+   "kind": "DLC卡",
+   "text": "可叠加。\n若层数超过3层且我方当前处于「如音摇摆」状态时，则可选消耗所有层数的「鸢尾花」，每有一层使「如音摇摆」状态持续回合延长一回合。\n若不处于上述状态，则可选消耗所有「鸢尾花」，每有3层对对方造成1点伤害。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL327",
+   "name": "哈努努",
+   "kind": "DLC卡",
+   "text": "打出后立即获得这张卡牌，并对对方造成3点伤害。积累1点「自由血」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL328",
+   "name": "自由血",
+   "kind": "DLC卡",
+   "text": "每回合可选消耗「自由血」点数。\n消耗「自由血」时，每有3点「自由血」使我方获得一张卡牌「哈努努」。\n我方持有「自由血」时，使每回合造成的第一次伤害提高1点。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL329",
+   "name": "哈努兄弟",
+   "kind": "DLC卡",
+   "text": "打出后不会被丢弃。处于卡牌栏时使我方每消耗2点生命积累1点「自由血」。\n打出「哈努兄弟」后，积累1点「自由血」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL330",
+   "name": "老奥帝",
+   "kind": "DLC卡",
+   "text": "无法被打出。\n处于手牌栏时，记录我方造成的伤害，每造成1点伤害积累1点「苜蓿币」。\n累计积累24点「苜蓿币」后，使我方进入「噱头新潮」状态。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL331",
+   "name": "噱头新潮",
+   "kind": "DLC卡",
+   "text": "持续1回合。\n进入该状态时，立即获得上一轮被打出的所有手牌。\n处于该状态下时，我方可以连续打出任意数量的手牌。\n退出该状态时，消耗我方5点生命值。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL332",
+   "name": "小叶子",
+   "kind": "DLC卡",
+   "text": "打出后使我方获得3点「苜蓿币」，并消耗我方1点生命值。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL333",
+   "name": "苏萨",
+   "kind": "DLC卡",
+   "text": "打出后使我方获得10点「劣糖浆瓶」。\n处于单数回合时，每消耗1点「劣糖浆瓶」可为我方回复1点生命值。\n处于双数回合时，每消耗1点「劣糖浆瓶」使我方减少1点生命值。\n累计减少7点「劣糖浆瓶」后，使场上双方获得一层「迷梦」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL334",
+   "name": "汽水先生",
+   "kind": "DLC卡",
+   "text": "打出后获得4点「劣糖浆瓶」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL335",
+   "name": "艾迪恩",
+   "kind": "DLC卡",
+   "text": "打出后使我方获得状态「投资大亨」。并获得5点「苜蓿币」。\n重复打出「艾迪恩」使获得「苜蓿币」点数从5点变为10点。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL336",
+   "name": "投资大亨",
+   "kind": "DLC卡",
+   "text": "处于该状态下时，每回合开始立即获得3点「苜蓿币」，\n可选：消耗任意点数「苜蓿币」，使下回合可获得失去点数0.5/1/2/3倍的「苜蓿币」。\n累计获得20点「苜蓿币」时，获得手牌「艾迪恩」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL337",
+   "name": "阿斯娜",
+   "kind": "DLC卡",
+   "text": "打出后对对方造成1点伤害，并使我方立即获得4层「鸢尾花」。\n若我方「鸢尾花」层数超过5层，则使对方立即获得3层「迷梦」。\n编入卡组时，若同时配置「阿斯娜」、「梅芙恩」、「知更鸟」，则使我方每回合开始时都能获得1层「鸢尾花」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL338",
+   "name": "音符小姐",
+   "kind": "DLC卡",
+   "text": "打出后对对方施加4层「迷梦」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL339",
+   "name": "格拉克斯",
+   "kind": "DLC卡",
+   "text": "打出后对对方造成2点伤害，并指定1张手牌获得状态「筑梦生」。\n重复释放后，若场上已存在「筑梦生」，则使存在的「筑梦生」状态延长1回合。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL340",
+   "name": "筑梦生",
+   "kind": "DLC卡",
+   "text": "处于该状态下时，使造成的伤害提高1点。\n处于该状态的手牌被打出时，对对方施加一层「迷梦」，并选定一张手牌继承该状态。\n持续3回合。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL341",
+   "name": "猫头鹰老师",
+   "kind": "DLC卡",
+   "text": "打出后，使我方下一次造成的伤害提高1点。若打出时手牌栏内存在「折纸小鸟」，则使「折纸小鸟」打出后造成的伤害额外提高1点。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL342",
+   "name": "折纸小鸟",
+   "kind": "DLC卡",
+   "text": "打出后使我方获得「湛蓝」/「赤红」/「黄金」/「妃色」/「草绿」中任意一种效果，并对对方造成1点伤害。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL343",
+   "name": "湛蓝",
+   "kind": "DLC卡",
+   "text": "使我方造成的伤害增加3点，持续一回合。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL344",
+   "name": "赤红",
+   "kind": "DLC卡",
+   "text": "使我方受到的伤害减少3点，持续一回合。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL345",
+   "name": "黄金",
+   "kind": "DLC卡",
+   "text": "使我方获得4点护盾。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL346",
+   "name": "妃色",
+   "kind": "DLC卡",
+   "text": "使我方下一次造成的伤害增加2点。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL347",
+   "name": "草绿",
+   "kind": "DLC卡",
+   "text": "使我方的生命值上限增加1点。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL348",
+   "name": "米沙",
+   "kind": "DLC卡",
+   "text": "打出后为我方施加「开拓进行时」效果。\n若打出时对方血量超过10点，则封印对方2张指定手牌。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL349",
+   "name": "开拓进行时",
+   "kind": "DLC卡",
+   "text": "施加后效果持续整场对局。\n每当我方打出一张「钟表乐园」所给予的召唤物卡牌，使我方下一次攻击造成的伤害增加1点，该效果可叠加，最多使我方下一次攻击造成的伤害增加10点。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL350",
+   "name": "加拉赫",
+   "kind": "DLC卡",
+   "text": "打出后可在「麦芽果汁」或「劣糖浆瓶」中选择其一获得10点。\n并使我方下次消耗一次「麦芽果汁」或「劣糖浆瓶」点数时为我方与对方施加一层「酩酊醉意」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL351",
+   "name": "麦芽果汁",
+   "kind": "DLC卡",
+   "text": "上限积累30点。每回合可选择消耗10点「麦芽果汁」，使我方接下来2回合造成的攻击加1",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL352",
+   "name": "酩酊醉意",
+   "kind": "DLC卡",
+   "text": "负面效果。持续三回合，持续回合内重复施加延长一回合存在时间。\n处于该状态下时，每打出一张卡牌，使持有方的血量减1，同时血量上限加1",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL353",
+   "name": "星期日",
+   "kind": "DLC卡",
+   "text": "打出后，选定一张非星期日的手牌成为「蒙福者」，并为我方施加一层增益效果「苦旅」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL354",
+   "name": "迷蒙福者",
+   "kind": "DLC卡",
+   "text": "处于该状态下的手牌，造成的伤害加1。若处于该状态的手牌为「知更鸟」，则使「知更鸟」进入「千音携唱」状态所需的「鸢尾花」减2。该状态持续3回合。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL355",
+   "name": "循此苦旅",
+   "kind": "DLC卡",
+   "text": "该效果持续7回合。持有该状态时，我方一回合内如果消耗了生命值，使下回合我方立即获得一个额外回合。当我方持有「苦旅」期间累计消耗了7点生命值，获得一张手牌「开拓者」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL356",
+   "name": "知更鸟",
+   "kind": "DLC卡",
+   "text": "打出后，不会被丢弃，并记录我方血量变化。\n我方每增加2点生命值/减少2点生命值，获得1层「鸢尾花」。\n当我方「鸢尾花」层数为7层时，使「知更鸟」进入「千音携唱」状态。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL357",
+   "name": "千音携唱",
+   "kind": "DLC卡",
+   "text": "「知更鸟」的专属状态。持续四回合。\n进入该状态后，使接下来我方每回合开始时立即对对方造成1点真实伤害。\n若「知更鸟」进入该状态时同时处于「迷蒙福者」状态，则使我方下一次造成的伤害＋2。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL358",
+   "name": "开拓者",
+   "kind": "DLC卡",
+   "text": "打出后对对方造成1点伤害，为我方施加3层护盾，并对对方的弱点额外造成2点伤害。\n当「开拓者」、「丹恒」、「三月七」、「姬子」、「瓦尔特」、「星期日」同时处于我方手牌栏时，可选立即消耗15点生命值、一次行动机会与手牌栏中所有手牌，使我方获得特殊状态「列车组应一致同向」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL359",
+   "name": "列车组应一致同向",
+   "kind": "DLC卡",
+   "text": "持有该状态后，获得手牌「帕姆」。处于该状态时，使「帕姆」造成的伤害提高6点。当我方生命值低于0点时，立即回复5点，该效果只生效一次。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL360",
+   "name": "帕姆",
+   "kind": "DLC卡",
+   "text": "打出后对对方施加30层「迷梦」，并对对方释放「驶向明天」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL361",
+   "name": "驶向明天",
+   "kind": "DLC卡",
+   "text": "对对方造成1点伤害。对方每持有2层「迷梦」，额外对对方造成1点伤害。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL362",
+   "name": "三月七",
+   "kind": "DLC卡",
+   "text": "打出后为我方施加5层护盾，并对对方造成1点伤害。当我方失去护盾时，获得一层增益效果「隐秘同行」，并对对方造成1点伤害。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL363",
+   "name": "隐秘同行",
+   "kind": "DLC卡",
+   "text": "获得该增益效果时，使我方立即回复2点生命值，并使我方下次消耗生命值时，立即对对方造成1点伤害，生效3次后失去该增益效果。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL364",
+   "name": "丹恒",
+   "kind": "DLC卡",
+   "text": "打出后对对方造成2点伤害，并使我方获得3层增益效果「自卵鳞蜕」。当我方获得额外回合时，立即能获得1层增益效果「自卵鳞蜕」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL365",
+   "name": "自卵鳞蜕",
+   "kind": "DLC卡",
+   "text": "持有该增益效果时，我方每对对方造成1点伤害时，回复1点生命。每消耗3层「鳞蜕」，获得一次重铸机会。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL366",
+   "name": "姬子",
+   "kind": "DLC卡",
+   "text": "打出后对对方造成1点伤害，并对对方的弱点额外造成2点伤害。我方对处于弱点击破的对方造成伤害时，立即使对方陷入负面状态「正被瞄准」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL367",
+   "name": "正被瞄准",
+   "kind": "DLC卡",
+   "text": "处于该负面状态时，使受到伤害提高1点。持续回合根据层数决定，该效果可叠加。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL368",
+   "name": "瓦尔特",
+   "kind": "DLC卡",
+   "text": "打出后进行技能判定：\n当骰点数量小于3时，使我方立即获得5次重铸机会。\n当骰点数量大于3且小于6时，对对方立即造成2点伤害，并使我方获得3层「伊甸之星」。\n当骰点数量等于6时，使我方立即获得10层「伊甸之星」。\n每回合开始时，可选择消耗2次重铸机会来获取并打出一张「瓦尔特」，该效果每回合只可触发一次。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL369",
+   "name": "伊甸之星",
+   "kind": "DLC卡",
+   "text": "我方持有「伊甸之星」时，可通过消耗「伊甸之星」层数来替代重铸次数。\n当我方获得13层「伊甸之星」时，消耗所有「伊甸之星」获得一层增益效果「至理构成」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL370",
+   "name": "至理构成",
+   "kind": "DLC卡",
+   "text": "打出手牌后消耗一层「至理构成」使该回合打出的所有手牌伤害加3，并使本回合打出的前三张手牌可额外行动一次。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL371",
+   "name": "黑天鹅",
+   "kind": "DLC卡",
+   "text": "打出后对对方施加3层「奥迹」，若对方持有「迷梦」，则对方每有2层「迷梦」再次获得一层「奥迹」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL372",
+   "name": "奥迹",
+   "kind": "DLC卡",
+   "text": "负面效果。每持有1层「奥迹」使持有方造成的任何伤害（除真实伤害）减1点。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL373",
+   "name": "黄泉",
+   "kind": "DLC卡",
+   "text": "打出后对对方造成1点伤害。若对方持有负面效果，立即清除对方所有负面效果，使清除的对应层数负面效果转化为对应层数「集真赤」，并对对方释放「残梦缭断」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL374",
+   "name": "残梦缭断",
+   "kind": "DLC卡",
+   "text": "对对方造成3点伤害，并消耗所有「集真赤」。每有1层「集真赤」对对方额外造成1点伤害。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL375",
+   "name": "砂金",
+   "kind": "DLC卡",
+   "text": "打出后使我方获得五层「坚垣筹码」，并使我方进入「豪丽对赌」状态。当我方苜蓿币点数低于5点时，立即对对方造成1点伤害，并随机获得1～7点苜蓿币。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL376",
+   "name": "豪丽对赌",
+   "kind": "DLC卡",
+   "text": "进入该状态后，可选效果其一：\n接下来每回合减少1点血量，获得3点苜蓿币。我方每减少5点血量，立即获得4点苜蓿币。但若我方回复血量超过7点，则立即扣除10点苜蓿币，并累计一次「败者罪账」。\n接下来每回合增加1点血量上限，获得2点苜蓿币。我方每回复6点生命值，获得6点苜蓿币。但若我方消耗超过7点生命值，则立即扣除8点苜蓿币，并积累一次「败者罪账」",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL377",
+   "name": "坚垣筹码",
+   "kind": "DLC卡",
+   "text": "被视为护盾。每受到一次伤害减少一层。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL378",
+   "name": "败者罪账",
+   "kind": "DLC卡",
+   "text": "积累三次该效果后，使我方减少1点生命值，并退出「豪丽对赌」状态。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL379",
+   "name": "真理医生",
+   "kind": "DLC卡",
+   "text": "打出后使我方获得8层「庸者谏言」。当我方累计消耗3层「庸者谏言」时，额外回复2点生命值。当我方失去所有「庸者谏言」时，立即对对方释放2次「动动脑子」，并获得8点苜蓿币。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL380",
+   "name": "庸者谏言",
+   "kind": "DLC卡",
+   "text": "持有该状态时，我方每消耗4点生命值，获得1层「庸者谏言」。每消耗一层「庸者谏言」，回复我方2点生命值。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL381",
+   "name": "动动脑子",
+   "kind": "DLC卡",
+   "text": "对对方造成2点伤害，并对对方施加1层「迷梦」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL382",
+   "name": "花火",
+   "kind": "DLC卡",
+   "text": "打出后对对方释放一次「火花燃放」，并使我方进入「愚者闹剧」状态。\n当「惊喜面具」的数量达到3/6/9/12时，使「愚者闹剧」状态延长1/2/3/4回合。\n打出后若手牌栏内存在「桑博」，则自动打出手牌「桑博」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL383",
+   "name": "惊喜面具",
+   "kind": "DLC卡",
+   "text": "我方每对对方施加2层迷梦或打出一张手牌，获得1层「惊喜面具」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL384",
+   "name": "火花燃放",
+   "kind": "DLC卡",
+   "text": "释放后进行技能判定。\n点数为1/2/3时，对对方造成3点伤害，并随机打出一张处于手牌栏内可打出的手牌。\n点数为4/5/6时，对对方施加6层「迷梦」，并随机打出一张处于手牌栏内可打出的手牌。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL385",
+   "name": "桑博",
+   "kind": "DLC卡",
+   "text": "无法被丢弃。\n打出后对对方施加3层「迷梦」。若我方持有状态「愚者闹剧」，则使「愚者闹剧」状态延长2回合。\n当对方持有的「迷梦」达到8层时，使对方所持有的全部层数「迷梦」立即转化为「哀转笑绝」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL386",
+   "name": "哀转笑绝",
+   "kind": "DLC卡",
+   "text": "持有该状态的一方行动时，立即消耗对应转化迷梦层数的血量。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL387",
+   "name": "愚者闹剧",
+   "kind": "DLC卡",
+   "text": "处于该状态时，我方每回合都会为对方施加2层「迷梦」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL388",
+   "name": "波提欧",
+   "kind": "DLC卡",
+   "text": "当我方编入卡组时存在该手牌时，赋予对方25点弱点。\n打出后对对方的弱点造成6点伤害。若打出后使对方进入了弱点击破状态，则立即对对方造成8点伤害。\n当我方持有「优势口袋」时，受到的伤害减少1点。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL389",
+   "name": "优势口袋",
+   "kind": "DLC卡",
+   "text": "我方每削弱对方3点弱点，获得一层「优势口袋」。\n每有一层「优势口袋」，使「波提欧」对对方的弱点造成额外1点伤害。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL390",
+   "name": "流萤",
+   "kind": "DLC卡",
+   "text": "当我方编入卡组时存在该手牌时，赋予对方25点弱点。\n打出后不会被丢弃，打出后获得5点「预燃趋势」，并对对方造成2点伤害。\n当我方任意手牌单次削弱对方弱点超过4点时，立即自动打出一次「流萤」。\n当「预燃趋势」点数达15点时，使「流萤」进入「完全燃烧」状态。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL391",
+   "name": "完全燃烧",
+   "kind": "DLC卡",
+   "text": "该状态持续5回合。\n处于该状态时，「流萤」被打出后不再获得「预燃趋势」，额外造成1点伤害，额外造成2点击破伤害，额外对对方的弱点造成5点伤害。若处于该状态下的「流萤」被打岀时对方处于弱点击破状态，则使本次攻击造成的击破伤害＋1。\n当「流萤」被打出后使对方进入弱点击破状态时，使「流萤」额外行动一次。\n当「流萤」被封印、偷取后，退出该状态。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "效果"
+  },
+  {
+   "id": "DL392",
+   "name": "预燃趋势",
+   "kind": "DLC卡",
+   "text": "我方每削弱对方一点弱点，获得一点「预燃趋势」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL393",
+   "name": "翡翠",
+   "kind": "DLC卡",
+   "text": "打出后使我方进入「欲望谈判」状态。我方每消耗3点生命值，立即对对方释放一次「食果自噬」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL394",
+   "name": "欲望谈判",
+   "kind": "DLC卡",
+   "text": "处于该状态时，我方每消耗1点生命值，都能获得1点「苜蓿币」。\n若我方单次消耗生命值超过9点，则使我方生命值上限提高1点。\n若我方单次消耗生命值超过15点，则使我方额外获得15点「苜蓿币」。\n若我方单次消耗生命值超过17点，则使我方接下来造成的伤害提高8点。\n若我方消耗10点以上「苜蓿币」，则使我方退出「欲望谈判」状态，并使我方失去2点生命值。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL395",
+   "name": "食果自噬",
+   "kind": "DLC卡",
+   "text": "释放后对对方造成2点伤害，并获得1点「苜蓿币」，每回合最多释放2次。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL396",
+   "name": "银枝",
+   "kind": "DLC卡",
+   "text": "打出后，对对方造成2点伤害。并使我方获得3层「授勋荣耀」。\n当我方持有的负面效果的总层数超过7层时，立即净化4层负面效果，并对对方释放一次「纯美赞歌」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL397",
+   "name": "授勋荣耀",
+   "kind": "DLC卡",
+   "text": "每持有一层该状态，可抵抗一次负面效果施加，且使我方生命值上限提高1点。我方每消耗4点生命值，获得一层「授勋荣耀」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL398",
+   "name": "纯美赞歌",
+   "kind": "DLC卡",
+   "text": "释放后对对方造成5点伤害。若我方生命值低于10点，则立即使我方获得两层「授勋荣耀」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL399",
+   "name": "大丽花",
+   "kind": "DLC卡",
+   "text": "当我方编入卡组时存在该手牌时，赋予对方25点弱点。\n打出后选择一张手牌获得效果「挟命舞伴」。当持有「挟命舞伴」效果的手牌单次削弱对方弱点超过4点时，立即对对方释放一次「枯灰翩飞」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL400",
+   "name": "挟命舞伴",
+   "kind": "DLC卡",
+   "text": "持有该状态的手牌，对对方的弱点造成的伤害提高2点。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL401",
+   "name": "枯灰翩飞",
+   "kind": "DLC卡",
+   "text": "释放后对对方造成1点伤害。并使对方下一次受到的击破伤害提高1点，该效果可叠加。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL402",
+   "name": "忘归人",
+   "kind": "DLC卡",
+   "text": "当我方编入卡组时存在该手牌时，赋予对方25点弱点。\n打出后使我方获得效果「狐歌祀祈」。当我方使对方进入弱点击破状态时，立即对对方释放一次「灼天九尾」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL403",
+   "name": "狐歌祀祈",
+   "kind": "DLC卡",
+   "text": "处于该状态时，我方造成的击破伤害提高3点，并使削弱对方弱点超过5点的手牌额外行动一次。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL404",
+   "name": "灼天九尾",
+   "kind": "DLC卡",
+   "text": "释放后对对方造成1点伤害，并使对方的弱点击破状态延长2回合。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL405",
+   "name": "芮克先生",
+   "kind": "DLC卡",
+   "text": "打出后对对方释放4次「闪影抓拍」，并对对方额外施加2层「迷梦」。\n当对方持有的「迷梦」层数超过10层，则使我方立即获得一个效果「终影重映」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL406",
+   "name": "闪影抓拍",
+   "kind": "DLC卡",
+   "text": "释放后对对方施加2/3/4/5层「迷梦」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL407",
+   "name": "终影重映",
+   "kind": "DLC卡",
+   "text": "持有该效果时，使我方下一次打出的手牌可以额外行动一次。该效果生效1次。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL408",
+   "name": "乱破",
+   "kind": "DLC卡",
+   "text": "当我方编入卡组时存在该手牌时，赋予对方25点弱点。\n打出后，不会被丢弃，并对对方造成3点伤害，且使「乱破」进入「爱死天流」状态。\n处于「爱死天流」状态下再次打出「乱破」后，刷新持续回合，并对对方释放一次「彩墨溅溢」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL409",
+   "name": "爱死天流",
+   "kind": "DLC卡",
+   "text": "处于该状态下的「乱破」，每回合对对方释放一次「彩墨溅溢」。且使「乱破」对对方弱点造成的伤害提高3点。\n持续5回合，回合结束后失去手牌「乱破」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL410",
+   "name": "彩墨溅溢",
+   "kind": "DLC卡",
+   "text": "释放后对对方造成1点伤害，并对对方的弱点额外造成5点伤害。若对对方释放「彩墨贱溢」后对方处于弱点击破状态，将「彩墨贱溢」造成的伤害转化为3点击破伤害。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL411",
+   "name": "托帕",
+   "kind": "DLC卡",
+   "text": "打出后，使我方获得召唤物手牌「账账」，并使我方获得效果「稳步投资」。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL412",
+   "name": "账账",
+   "kind": "DLC卡",
+   "text": "存在于手牌栏时，接下来每回合开始时「账账」自动对对方造成1点伤害，获得1点「苜蓿币」。若对方持有「苜蓿币」，则额外偷取对方1点「苜蓿币」点数。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL413",
+   "name": "稳步投资",
+   "kind": "DLC卡",
+   "text": "持续5回合。\n使我方每回合获得2点「苜蓿币」。我方每获得4点「苜蓿币」，额外获得1点「苜蓿币」。\n回合结束后，可选丢弃手牌「账账」，延长「稳步投资」效果5回合。",
+   "source": "DLC·往事乐园",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL414",
+   "name": "安柏",
+   "kind": "DLC卡",
+   "text": "打出后使我方获得2张召唤物手牌「兔兔伯爵」。",
+   "source": "DLC·四影谐光",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL415",
+   "name": "兔兔伯爵",
+   "kind": "DLC卡",
+   "text": "无法被打出，但视为「召唤物手牌」。每张「兔兔伯爵」能为我方承担3点伤害。若伤害超过所有「兔兔伯爵」所承受上限，则立即失去所有「兔兔伯爵」。每失去一张「兔兔伯爵」，对对方造成1点伤害。",
+   "source": "DLC·四影谐光",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL416",
+   "name": "凯亚",
+   "kind": "DLC卡",
+   "text": "打出后对对方释放1～2次「霜袭」。若「凯亚」对对方造成的伤害超过5点，则使凯亚额外行动一次。",
+   "source": "DLC·四影谐光",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL417",
+   "name": "霜袭",
+   "kind": "DLC卡",
+   "text": "释放后对对方造成2点伤害。",
+   "source": "DLC·四影谐光",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL418",
+   "name": "琪亚娜",
+   "kind": "DLC卡",
+   "text": "逆命的少女，逆飞的流星。花缀的战士，皎月的公主。\n---------------------------------------------------------------",
+   "source": "DLC·少女战记",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL419",
+   "name": "圣女祈祷",
+   "kind": "DLC卡",
+   "text": "打出后使我方获得一层增益状态「女武神守护」，并使我方接下来打出的一张手牌不会被丢弃。",
+   "source": "DLC·少女战记",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL420",
+   "name": "女武神守护",
+   "kind": "DLC卡",
+   "text": "持有该状态时，我方每消耗1点生命，回复我方2点生命。持续2回合。",
+   "source": "DLC·少女战记",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL421",
+   "name": "女武神·游侠",
+   "kind": "DLC卡",
+   "text": "打出后对对方释放一次「星云冲击」。",
+   "source": "DLC·少女战记",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL422",
+   "name": "欲望",
+   "kind": "DLC卡",
+   "text": "------------",
+   "source": "DLC·美德与罪",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL423",
+   "name": "暴食",
+   "kind": "DLC卡",
+   "text": "------------",
+   "source": "DLC·美德与罪",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL424",
+   "name": "嫉妒",
+   "kind": "DLC卡",
+   "text": "------------",
+   "source": "DLC·美德与罪",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL425",
+   "name": "贪婪",
+   "kind": "DLC卡",
+   "text": "基础罪罚",
+   "source": "DLC·美德与罪",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL426",
+   "name": "一切伊始，座上王冠",
+   "kind": "DLC卡",
+   "text": "进阶罪罚",
+   "source": "DLC·美德与罪",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL427",
+   "name": "胜利，若无根基，何取荣耀？",
+   "kind": "DLC卡",
+   "text": "最终罪罚",
+   "source": "DLC·美德与罪",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL428",
+   "name": "一切，皆贮存于树梢下果。",
+   "kind": "DLC卡",
+   "text": "------------",
+   "source": "DLC·美德与罪",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL429",
+   "name": "暴怒",
+   "kind": "DLC卡",
+   "text": "基础罪罚",
+   "source": "DLC·美德与罪",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL430",
+   "name": "那为冲锋而不管不顾的正义之卒",
+   "kind": "DLC卡",
+   "text": "进阶罪罚",
+   "source": "DLC·美德与罪",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL431",
+   "name": "那为守护而愤懑的坚石之墙",
+   "kind": "DLC卡",
+   "text": "最终罪罚",
+   "source": "DLC·美德与罪",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "DL432",
+   "name": "向着那裁决与施暴制暴的蓝炎之后",
+   "kind": "DLC卡",
+   "text": "------------",
+   "source": "DLC·美德与罪",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "dlcoy",
+   "name": "旧贸再约（星际和平公司）·玩法总览",
+   "kind": "DLC卡",
+   "text": "黄金史诗·银河漫游·旧贸再约\n\n（星际和平公司dlc）\n\n（旧贸再约那就是新约，新约那就是新约能天使）\n\n「信用点」\n\n**货币。「公司」独霸一方的时代到来后，其独特的「信用点」体系成为了银河间交易的硬通货。「谁的点多，谁就为王」，这种思想虽不值得倡议，但也已深入许多人心。**\n\n用来兑换各种物品的货币，也可以用来解锁什么。\n\n「业绩」\n\n**全局共通资源。可以用来比较各部门的经商成果，也可以用来比较一个人的能力大小......当然，方案都没写好，怎么会有业绩？这就要仰仗推演了------**\n\n每场对局我方使对方生命值低于1点后，我方需要比拼与对方的「业绩」点数，点数大则我方胜利，点数小则回复对方一定生命值，继续对战。当然，你也可以通过各种方式跳过本环节......\n\n一场「方案推演」结束后，「业绩」将按「形势变动」强度转化为对应「信用点」。\n\n「形势变动」\n\n**难度。所谓优秀的「公司」人就应有一个嗅得到当前形势的鼻子和耳听八方眼观六方的能力。越是严峻，越需谨慎；越是风险，越有商机。**\n\n每场「推演」开始时，可选「形势变动」等级。等级越高，「推演」中遇到的竞争对手越强大，赢家的收益就越高。该等级上限随「员工级别」增高而增高。",
+   "source": "DLC·旧贸再约",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "oy0",
+   "name": "斯科特",
+   "kind": "人才·★★",
+   "text": "二星人才。「市场开拓部」的小小员工，梦想是当一头桀骜不驯的孤狼......说实话，这副嘴脸和「市场开拓部」整个部门的风气真是相得益彰。由于其...「星际谐星」的身份，还有点儿难请，不过......这可难不倒聪明的你。势利眼，当然要靠以「利」服人了！\n「即时技能」\n打出后，使我方获得「嘲讽」状态，并使我方受到的伤害额外减少1点。\n「条件技能」\n若我方持有人才手牌低于5张，则使我方获得「孤狼」状态。\n「孤狼」\n据说是员工斯科特的毕生信念以及其家族精神......以这样的方式，恐怕他的笑点会比「信用点」还多吧。\n特殊状态。处于该状态时，我方造成的伤害提高3点。持续到对局结束。对局结束时若我方持有该状态，使累计「业绩」额外提高3点。",
+   "source": "DLC·旧贸再约",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "oy1",
+   "name": "艾丝妲",
+   "kind": "人才·★★★★",
+   "text": "三星人才。不得了，这位可是「黑塔」有名的大小姐！秉持着不努力学习就要回去继承家产的信念，以及吓人的财力......她绝对是你的得意帮手。不过...傍上这样的人物，不说方案，想必钱是一辈子都不愁吧。\n「即时技能」\n持有该人才手牌并进入战斗时，立即获得10点「业绩」，但每回合会消耗1点「业绩」。\n「条件技能」\n我方消耗「业绩」超过10点后，立即获得此前失去的所有「业绩」，并获得状态「星星的钥匙」，该效果每场战斗只可触发一次。\n「星星的钥匙」\n大多宇宙的学者都会陶醉于漫天繁星，但对于庸俗钱奴来讲，星星上没有美丽的科学，只有待开垦的一星资源。\n我方持有该状态时，使我方与对方比拼「业绩」时，我方点数额外增加10点。",
+   "source": "DLC·旧贸再约",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "oy2",
+   "name": "黑塔人偶",
+   "kind": "人才·★★★★★",
+   "text": "五星人才。举世瞩目的天才------你不禁想这是否有些大材小用。不过黑塔女士可不是时时在，这具人偶身体也不能帮你写方案......帮忙跑腿倒是一个不错的选择。以及黑塔女士的人气......想必能揽到不少人。\n「即时技能」\n打出后，使我方接下来获得的「业绩」都额外提高1点。每次进入商店时获得4次免费刷新人才名单的次数。\n「条件技能」\n我方每行动一次，自动对对方造成1点被视为追加攻击的伤害。",
+   "source": "DLC·旧贸再约",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "oy3",
+   "name": "大黑塔",
+   "kind": "人才·★★★★★★",
+   "text": "六星人才。举世瞩目的天才------并且是本人。这下是极好了，尽管叫「天才」写方案书这件事光是名字就滑稽至极，但她过人的智慧也是最最最重要的东西。只是要准备好防护装置------让你免受语言尖刀子的洗礼。\n「即时技能」\n打出后，使我方获得20点「预期业绩」，接下来四回合内，每对对方造成一次攻击，获得2点「预期业绩」。\n「条件技能」\n若我方获得的「业绩」少于10点，失去10点生命值，若我方获得的「业绩」多于10点，则使全部「预期业绩」转化为「业绩」，并使我方接下来1个「推演节点」内造成的每次伤害都提高3点。",
+   "source": "DLC·旧贸再约",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "oy4",
+   "name": "阿兰",
+   "kind": "人才·★★★",
+   "text": "三星人才。可靠的「黑塔」安保部大队长，也是大小姐艾丝妲的......侍从，兼管钱人。我想如果先拉拢到了艾丝妲，或许这位先生就会自己来了？多好的事，还省钱了。\n「即时技能」\n打出后获得10层「护盾」，每减少1点护盾，立即对对方造成1点伤害，该效果每触发3次，获得2点护盾。当在卡组中编入人才手牌「艾丝妲」时，自动获得一张「阿兰」。",
+   "source": "DLC·旧贸再约",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "oy5",
+   "name": "托帕",
+   "kind": "人才·★★★★★",
+   "text": "五星人才。「不良资产清算小组」的成员之一，代号「托帕」，也是「战略投资部」的主管之一。高高在上的宝石，是普通\"原石\"一辈子都望尘不及的闪亮。不过...相比起其他，「托帕」也已经算得上最好相处的一个了。\n「即时技能」\n打出后，使我方手牌栏中立即获得一张五星人才手牌「账账」，并使我方获得状态「望长放短」。\n「条件技能」\n我方每造成5点伤害，「托帕」与「账账」立即对对方造成一次「连携攻击」，\n「托帕」：对对方造成3点被视为追击的一次伤害。\n「账账」：释放其即时技能。",
+   "source": "DLC·旧贸再约",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "oy6",
+   "name": "账账",
+   "kind": "人才·★★★★★",
+   "text": "五星人才。瞎看什么看，这可是你的上司，态度放端正点！好吧，「账账」也的确是「托帕」的宠物，不过比起这个称呼，它可能更喜欢「工作伙伴」？\n「即时技能」\n对对方造成2点被视为追击的一次伤害。\n「条件技能」\n我方每造成一次追加攻击，获得一点「业绩」。\n「望长放短」\n成功的秘诀------托帕如是说。\n进入该状态时，失去5点「业绩」，接下来的对局中，我方每释放一次追加攻击，都能获得随机点数的「业绩」，直到从该途径获得了20点「业绩」为止。",
+   "source": "DLC·旧贸再约",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "oy7",
+   "name": "砂金",
+   "kind": "人才·★★★★★",
+   "text": "五星人才。「石心十人」之一，好赌的「砂金石」。显然，你需要在与他合作之前签一份保险，以及万分祈祷「好运」也可眷顾你的写方案灵感上。\n「即时技能」",
+   "source": "DLC·旧贸再约",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "oy8",
+   "name": "翡翠",
+   "kind": "人才·★★★★★",
+   "text": "五星人才。「石心十人」之一。翡翠女士比起方案报告书，还是更擅长为你提供一份合同------当然，是须得带上眼镜细细查看的那种，以防全部的家当和你说再见。",
+   "source": "DLC·旧贸再约",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "oy9",
+   "name": "真珠",
+   "kind": "人才·★★★★★",
+   "text": "五星人才。「不良资产清算小组」的成员之一。螺丝星公平的智械，在处理各项信息方面自然比人更快速，他们管这叫「大数据模型」。不过不管什么模型，你只想快点儿完成工作。",
+   "source": "DLC·旧贸再约",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  },
+  {
+   "id": "oy16",
+   "name": "钻石",
+   "kind": "人才·★★★★★★",
+   "text": "六星人才。天呐，是亮璨璨的「钻石」大人！不得不让人佩服你的职位、人脉------或者口才。也许你也可以位列于优秀人才名单上，说不定呢？但还是工作最重要！",
+   "source": "DLC·旧贸再约",
+   "tags": [],
+   "roleCard": false,
+   "category": "卡牌"
+  }
+ ],
+ "achievements": [
+  {
+   "name": "故事的开始",
+   "condition": "累计打出100次「开拓者·毁灭」，获得成就「故事的开始」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "炎枪、冲锋！",
+   "condition": "累计打出100次「开拓者·存护」，获得成就「炎枪、冲锋！」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "因你而在的回忆",
+   "condition": "累计打出100次「开拓者·记忆」，获得成就「因你而在的回忆」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "美丽冻人的时刻",
+   "condition": "累计打出100次「三月七」，获得成就「美丽冻人的时刻」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "秋天的第一百杯奶茶",
+   "condition": "累计打出100次「三月七·巡猎」，获得成就「秋天的第一百杯奶茶」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "潜龙勿用",
+   "condition": "累计打出100次「丹恒」，获得成就「潜龙勿用」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "银河漫游指南",
+   "condition": "累计打出100次「姬子」，获得成就「银河漫游指南」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "尝尝被重力撕碎的感受吧",
+   "condition": "累计打出100次「瓦尔特」，获得成就「尝尝被重力撕碎的感受吧」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "不如本人",
+   "condition": "累计打出100次「黑塔」，获得成就「不如本人」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "黑塔女士举世无双",
+   "condition": "累计打出100次「大黑塔」，获得成就「黑塔女士举世无双」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "真的是歼星舰",
+   "condition": "累计打出100次「艾丝妲」，获得成就「真的是歼星舰」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "佩佩饲养日记",
+   "condition": "累计打出100次「阿兰」，获得成就「佩佩饲养日记」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "粉笔头里的真理",
+   "condition": "累计打出100次「真理医生」，获得成就「粉笔头里的真理」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "人形造物主",
+   "condition": "累计打出100次「阮·梅」，获得成就「人形造物主」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "贝城守护者",
+   "condition": "累计打出100次「布洛妮娅」，获得成就「贝城守护者」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "刀光剑影见蝴蝶",
+   "condition": "累计打出100次「希儿」，获得成就「刀光剑影见蝴蝶」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "诚信为美德",
+   "condition": "累计打出100次「桑博」，获得成就「诚信为美德」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "鼹鼠党，出发！",
+   "condition": "累计打出100次「虎克」，获得成就「鼹鼠党，出发！」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "用心温暖冰冷机器",
+   "condition": "累计打出100次「克拉拉」，获得成就「用心温暖冰冷机器」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "以存护的意志",
+   "condition": "累计打出100次「杰帕德」，获得成就「以存护的意志」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "挑战野外生存100天",
+   "condition": "累计打出100次「玲可」，获得成就「挑战野外生存100天」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "佩～拉～姐～姐～",
+   "condition": "累计打出100次「佩拉」，获得成就「佩～拉～姐～姐～」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "闭目将军的神策之法",
+   "condition": "累计打出100次「景元」，获得成就「闭目将军的神策之法」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "告诉我你的名字",
+   "condition": "累计打出100次「神君」，获得成就「告诉我你的名字」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "万剑，天来！",
+   "condition": "累计打出100次「彦卿」，获得成就「万剑，天来！」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "人有五名......",
+   "condition": "累计打出100次「刃」，获得成就「人有五名......」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "冷面小青龙",
+   "condition": "累计打出100次「丹恒·饮月」，获得成就「冷面小青龙」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "如果，你也是龙......",
+   "condition": "累计打出100次「白露」，获得成就「如果，你也是龙......」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "主播咬个打火机看看？",
+   "condition": "累计打出100次「桂乃芬」，获得成就「主播咬个打火机看看？」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "力大砖飞！",
+   "condition": "累计打出100次「云璃」，获得成就「力大砖飞！」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "偃偶少女不会说谎",
+   "condition": "累计打出100次「雪衣」，获得成就「偃偶少女不会说谎」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "十王司把人逼成鬼",
+   "condition": "累计打出100次「寒鸦」，获得成就「十王司把人逼成鬼」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "以存狐之智",
+   "condition": "累计打出100次「停云」，获得成就「以存狐之智」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "这就是回家的路",
+   "condition": "累计打出100次「忘归人」，获得成就「这就是回家的路」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "大捷！",
+   "condition": "累计打出100次「飞霄」，获得成就「大捷！」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "睡椒小狐",
+   "condition": "累计打出100次「椒丘」，获得成就「睡椒小狐」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "又一场雨",
+   "condition": "累计打出100次「黄泉」，获得成就「又一场雨」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "乐园游梦记",
+   "condition": "累计打出100次「黑天鹅」，获得成就「乐园游梦记」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "童年",
+   "condition": "累计打出100次「知更鸟」，获得成就「童年」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "在人间",
+   "condition": "累计打出100次「星期日」，获得成就「在人间」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "忍侠参上",
+   "condition": "累计打出100次「乱破」，获得成就「忍侠参上」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "踏浪扶枪",
+   "condition": "累计打出100次「波提欧」，获得成就「踏浪扶枪」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "纯美式夸人技巧",
+   "condition": "累计打出100次「银枝」，获得成就「纯美式夸人技巧」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "天眼，开！",
+   "condition": "累计打出100次「符玄」，获得成就「天眼，开！」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "论演员的自我修养",
+   "condition": "累计打出100次「花火」，获得成就「论演员的自我修养」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "趋光性",
+   "condition": "累计打出100次「流萤」，获得成就「趋光性」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "下层区拳击小子",
+   "condition": "累计打出100次「卢卡」，获得成就「下层区拳击小子」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "这是一场豪赌...",
+   "condition": "累计打出100次「青雀」，获得成就「这是一场豪赌...」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "未成年人禁止饮酒",
+   "condition": "累计打出100次「加拉赫」，获得成就「未成年人禁止饮酒」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "钟表房的小小美梦",
+   "condition": "累计打出100次「米沙」，获得成就「钟表房的小小美梦」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "隔岸棺椁",
+   "condition": "累计打出100次「罗刹」，获得成就「隔岸棺椁」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "门径快递，使命必达",
+   "condition": "累计打出100次「缇宝」，获得成就「门径快递，使命必达」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "死与新生",
+   "condition": "累计打出100次「遐蝶」，获得成就「死与新生」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "阳光彩虹小白马",
+   "condition": "累计打出100次「风堇」，获得成就「阳光彩虹小白马」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "海妖公主的独唱",
+   "condition": "累计打出100次「海瑟音」，获得成就「海妖公主的独唱」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "金织展览秀",
+   "condition": "累计打出100次「阿格莱雅」，获得成就「金织展览秀」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "莫过于朝闻道",
+   "condition": "累计打出100次「那刻夏」，获得成就「莫过于朝闻道」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "王储已还乡",
+   "condition": "累计打出100次「万敌」，获得成就「王储已还乡」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "诚信买卖第一人",
+   "condition": "累计打出100次「赛飞儿」，获得成就「诚信买卖第一人」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "此身所背负的一切",
+   "condition": "累计打出100次「白厄」，获得成就「此身所背负的一切」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "燃冕执棋",
+   "condition": "累计打出100次「刻律德菈」，获得成就「燃冕执棋」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "沉眠于遗忘浪潮",
+   "condition": "累计打出100次「长夜月」，获得成就「沉眠于遗忘浪潮」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "守望大地，存护开拓",
+   "condition": "累计打出100次「丹恒·腾荒」，获得成就「守望大地，存护开拓」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "因我们而存在的浪漫故事",
+   "condition": "累计打出100次「昔涟」，获得成就「因我们而存在的浪漫故事」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "鲁伯特三世？",
+   "condition": "累计打出100次「螺丝咕姆」，获得成就「鲁伯特三世？」",
+   "series": "银河漫游·常驻"
+  },
+  {
+   "name": "绀海组",
+   "condition": "同一个回合内打出手牌「希儿」和「布洛妮娅」，获得成就「绀海组」",
+   "series": "银河漫游·隐藏"
+  },
+  {
+   "name": "遥远天外的祝福",
+   "condition": "打出手牌「若虫」时，获得成就「遥远天外的祝福」",
+   "series": "彩蛋"
+  },
+  {
+   "name": "汝将碎作千片",
+   "condition": "累计打出100次「门径」，获得成就「汝将碎作千片」",
+   "series": "本体"
+  },
+  {
+   "name": "吾即是「凯撒」",
+   "condition": "累计打出100次「律法」，获得成就「吾即是「凯撒」」",
+   "series": "本体"
+  },
+  {
+   "name": "来自海洋的欢宴",
+   "condition": "累计打出100次「海洋」，获得成就「来自海洋的欢宴」",
+   "series": "本体"
+  },
+  {
+   "name": "磐岩生于大地",
+   "condition": "累计打出100次「大地」，获得成就「磐岩生于大地」",
+   "series": "本体"
+  },
+  {
+   "name": "人性尽失的结局",
+   "condition": "累计打出100次「浪漫」，获得成就「人性尽失的结局」",
+   "series": "本体"
+  },
+  {
+   "name": "诡计神力，厉害吧？",
+   "condition": "累计打出100次「诡计」，获得成就「诡计神力，厉害吧？」",
+   "series": "本体"
+  },
+  {
+   "name": "浴血代冠！",
+   "condition": "累计打出100次「纷争」，获得成就「浴血代冠！」",
+   "series": "本体"
+  },
+  {
+   "name": "Anaxagoras",
+   "condition": "累计打出100次「理性」，获得成就「Anaxagoras」",
+   "series": "本体"
+  },
+  {
+   "name": "西风尽头，终将重逢",
+   "condition": "累计打出100次「死亡」，获得成就「西风尽头，终将重逢」",
+   "series": "本体"
+  },
+  {
+   "name": "欧洛尼斯的回忆",
+   "condition": "累计打出100次「岁月」，获得成就「欧洛尼斯的回忆」",
+   "series": "本体"
+  },
+  {
+   "name": "缝补晨昏之人",
+   "condition": "累计打出100次「天空」，获得成就「缝补晨昏之人」",
+   "series": "本体"
+  },
+  {
+   "name": "直至灰白的黎明显著",
+   "condition": "累计打出100次「负世」，获得成就「直至灰白的黎明显著」",
+   "series": "本体"
+  },
+  {
+   "name": "真·黄金史诗",
+   "condition": "累计游玩12次「原·泰坦队」，获得成就「真·黄金史诗」",
+   "series": "本体"
+  },
+  {
+   "name": "雅缇真超模",
+   "condition": "累计游玩12次「多动·泰坦队」，获得成就「雅缇真超模」",
+   "series": "本体"
+  },
+  {
+   "name": "怎么死不掉？",
+   "condition": "累计游玩12次「dot·泰坦队」，获得成就「怎么死不掉？」",
+   "series": "本体"
+  },
+  {
+   "name": "队如其名",
+   "condition": "累计游玩12次「长生·泰坦队」，获得成就「队如其名」",
+   "series": "本体"
+  },
+  {
+   "name": "论「新生」的一万种用法",
+   "condition": "累计游玩12次「烧血·泰坦队」，获得成就「论「新生」的一万种用法」",
+   "series": "本体"
+  },
+  {
+   "name": "蝶恋花",
+   "condition": "当我方同一回合打出「理性」和「浪漫」时，获得成就「蝶恋花」",
+   "series": "本体"
+  },
+  {
+   "name": "跨越千年的救赎",
+   "condition": "当我方使用「死亡」卡牌机制获得「死亡」时，获得成就「跨越千年的救赎」",
+   "series": "本体"
+  },
+  {
+   "name": "为了从梦中醒来的明天",
+   "condition": "累计打出100次「开拓者·同谐」，获得成就「为了从梦中醒来的明天」",
+   "series": "待审"
+  },
+  {
+   "name": "如我所书",
+   "condition": "累计打出100次「开拓者·记忆」，获得成就「如我所书」",
+   "series": "待审"
+  },
+  {
+   "name": "她已启程向群星",
+   "condition": "累计打出100次「姬子·启行」，获得成就「她已启程向群星」",
+   "series": "待审"
+  },
+  {
+   "name": "摇滚至上",
+   "condition": "累计打出100次「希露瓦」，获得成就「摇滚至上」",
+   "series": "待审"
+  },
+  {
+   "name": "蚀剑幽寒",
+   "condition": "累计打出100次「镜流」，获得成就「蚀剑幽寒」",
+   "series": "待审"
+  },
+  {
+   "name": "锁灵捉鬼惊魂夜",
+   "condition": "累计打出100次「藿藿」，获得成就「锁灵捉鬼惊魂夜」",
+   "series": "待审"
+  },
+  {
+   "name": "烟缭燃犀",
+   "condition": "累计打出100次「灵砂」，获得成就「烟缭燃犀」",
+   "series": "待审"
+  },
+  {
+   "name": "第100次驶向天空",
+   "condition": "累计打出100次「驭空」，获得成就「第100次驶向天空」",
+   "series": "待审"
+  },
+  {
+   "name": "命运的眷顾",
+   "condition": "累计打出100次「砂金」，获得成就「命运的眷顾」",
+   "series": "待审"
+  },
+  {
+   "name": "以典押博取希望",
+   "condition": "累计打出100次「翡翠」，获得成就「以典押博取希望」",
+   "series": "待审"
+  },
+  {
+   "name": "仗剑轩辕游四方",
+   "condition": "累计打出100次「素裳」，获得成就「仗剑轩辕游四方」",
+   "series": "待审"
+  }
+ ],
+ "archetypes": [
+  {
+   "no": "1",
+   "name": "烧血流",
+   "cards": "3纷争3死亡1岁月1天空",
+   "mechanic": "新生：当我方主动消耗血量累计三点时，恢复1-3点血量（石头剪刀布，石头1剪刀2布3），并触发判定获得，纷争/死亡/岁月（投骰子，123纷争45死亡6岁月）",
+   "variant": "「纷争」消耗两点血量，造成三点伤害"
+  },
+  {
+   "no": "2",
+   "name": "多动症",
+   "cards": "3浪漫2天空2门径1律法",
+   "mechanic": "再现：我方累计行动三次时，下次造成的伤害加一，并额外行动一次（此行动不计入再现）",
+   "variant": ""
+  },
+  {
+   "no": "3",
+   "name": "dot队（伪）",
+   "cards": "2海洋2律法2理性2天空",
+   "mechanic": "荣光：造成持续伤害时恢复一点生命，对方累计受到三点持续伤害时，额外受到一点持续伤害（此伤害计入荣光）",
+   "variant": "「理性」造成一点伤害，使敌方获得3陷阵/3追击/3收割（投骰子，12陷阵34追击56收割）"
+  },
+  {
+   "no": "4",
+   "name": "贪生怕死",
+   "cards": "3天空3大地2负世",
+   "mechanic": "生长：去除血量上限，每获得6点（血量+护盾）恢复2点血量（此恢复不计入生长）",
+   "variant": "「负世」消耗血量，根据消耗量造成等量的伤害（上限为5）"
+  }
+ ],
+ "tips": [
+  {
+   "name": "缇安",
+   "aliases": [
+    "缇安",
+    "缇宝",
+    "缇宁",
+    "缇里西庇俄丝"
+   ],
+   "text": "幼童奔行于世间。流通信件，揭闭门扉，传颂神谕。\n她们自踏上这段苦旅，便无畏死亡。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "万敌",
+   "aliases": [
+    "万敌",
+    "迈德漠斯"
+   ],
+   "text": "悬锋孤王使旗剑指天边，那并非艾格勒的神躯，而是天外的黑潮。\n即便投入冥河的怀抱，悬锋的王也绝不屈服。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "风堇",
+   "aliases": [
+    "风堇",
+    "雅辛忒丝"
+   ],
+   "text": "医师将花朵捧在手心，雨露犹在滴落，而柔和的虹光显现。\n她以凡人的身躯为天空注脚，愿世上的每一个人得到幸福。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "白厄",
+   "aliases": [
+    "白厄",
+    "卡厄斯兰那"
+   ],
+   "text": "少年与家乡的每一寸土地立誓，他带着回忆离开；\n青年与脚下每一寸残垣立誓，他将背负黎明而归。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "阿格莱雅",
+   "aliases": [
+    "阿格莱雅"
+   ],
+   "text": "织者曾拥有黄金丝绸般的宝物，她却执刀割下，用其织就明天。\n宝石般的双目也做了这锦绸的点缀。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "赛飞儿",
+   "aliases": [
+    "赛飞儿",
+    "赛法利娅"
+   ],
+   "text": "窃贼捷足飞越每一个永夜，诡计为她的掌中之物。\n即便是可耻的谎言，也能将黎明背负。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "那刻夏",
+   "aliases": [
+    "那刻夏",
+    "阿那克萨戈拉斯"
+   ],
+   "text": "渎神、渎世、渎己的狂学者，他将生命与才智付之一炬，只为分真理一羹。\n若在真理面前退缩，又何以窥见其一角？",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "遐蝶",
+   "aliases": [
+    "遐蝶",
+    "玻吕茜亚"
+   ],
+   "text": "死亡的双子紧扣双掌，生灭自其中流动。\n誓言跨越千年一世，此后永不分离。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "刻律德菈",
+   "aliases": [
+    "刻律德菈"
+   ],
+   "text": "女皇统领千军，律法捆系万民。\n她的雄心直达天上之星，却失落于无人处。\n涛声滚滚，她于尽头完成了「征服」。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "海瑟音",
+   "aliases": [
+    "海瑟音",
+    "海列屈拉"
+   ],
+   "text": "剑旗手起刃落，她的战姿如游翩的鱼儿，却令对手深惧之如杀神。\n欢唱吧，葬国的海妖，你请记住：莫要酣醉在虚无的浪潮。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "真理医生",
+   "aliases": [
+    "真理医生",
+    "维里塔斯·拉帝奥"
+   ],
+   "text": "世上庸人皆是受困洞穴的囚徒，天才不会在踏出那一步后折返。但他却做了那智慧的贤人。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "银枝",
+   "aliases": [
+    "银枝"
+   ],
+   "text": "骑士在一次次的尘埃中磨练自己，而他的银甲长枪从未因此生锈过------因为他的精神如此闪耀。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "布洛妮娅·兰德",
+   "aliases": [
+    "布洛妮娅·兰德"
+   ],
+   "text": "风雪阻挡了一切，但人们依旧会筑起最后的堡垒；绝望统治了一切，但希望依旧在你我心中，不分任何。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "青雀",
+   "aliases": [
+    "青雀"
+   ],
+   "text": "妙慧应算运，却反此偷闲。浮生能几何？享乐最乘早。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "白珩",
+   "aliases": [
+    "白珩"
+   ],
+   "text": "最是适龄风光时，寿孽未来战先逝。悲兮苦叹佳人去，过往云烟不复来。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "砂金",
+   "aliases": [
+    "砂金",
+    "卡卡瓦夏"
+   ],
+   "text": "一个优秀的赌徒应将所有押上牌桌，男人一向赌上生命，却将家人怀抱心底。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "黄泉",
+   "aliases": [
+    "黄泉",
+    "雷电忘川守芽衣"
+   ],
+   "text": "她的眼中没有绚丽流光溢彩，只余黑、白与红。\n故乡是否还会在遥远的梦中浮现呢？她不知道，只是开启下一段追逐虚无的漫旅。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "丹恒",
+   "aliases": [
+    "丹恒"
+   ],
+   "text": "青年背负太多，持明转世轮回罪孽应消，却因贪婪与罪恶而无回故乡。但他已寻得归处。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "飞霄",
+   "aliases": [
+    "飞霄",
+    "萨兰"
+   ],
+   "text": "脉淌敌兽血，月狂永不止。肆笑嗤以乐，无虑无悔敌。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "符玄",
+   "aliases": [
+    "符玄"
+   ],
+   "text": "星移斗转，察于眼内。规坎避否，佑民护安。大衍穷观，究其何多？浩瀚宙宇，方待拓土。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "藿藿",
+   "aliases": [
+    "藿藿",
+    "尾巴"
+   ],
+   "text": "失尾而获伴，身弱犹济人。星火流弥灯，燃光携同路。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "黑塔",
+   "aliases": [
+    "黑塔",
+    "大黑塔"
+   ],
+   "text": "发问是比求解更为艰难之事。天才觐见众识之尊，得到的从来不是答案，而是又一个问题。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "景元",
+   "aliases": [
+    "景元"
+   ],
+   "text": "深筹细谋者，以天地为秤，士、将为棋。更有其中佼佼者，以银河为局，己、祸为棋。如是，不愧为神策将军，前古人鲜而后来者稀。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "姬子",
+   "aliases": [
+    "姬子"
+   ],
+   "text": "浩瀚宇宙中每一场邂逅皆是命运的浪漫，而少女在见到那划破星空的列车后，属于她的浪漫便已出现。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "卡芙卡",
+   "aliases": [
+    "卡芙卡"
+   ],
+   "text": "蛛网脆弱有如锥冰，但每一个盘踞此上的捕猎者皆会挣脱不得。因为那不过是真正猎手的粉饰伪装。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "流萤",
+   "aliases": [
+    "流萤",
+    "萨姆",
+    "AR-26710"
+   ],
+   "text": "倘若生来便是一场短暂的飞萤扑火，那便要在有限的时光中活出如星辰灿烂的人生。焚烧吧，直到死亡。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "黑天鹅",
+   "aliases": [
+    "黑天鹅"
+   ],
+   "text": "万事常变，而流光的记忆永存。女人穿梭于遍处，作为迷宫的领路人------嘘，别害怕。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "银狼",
+   "aliases": [
+    "银狼"
+   ],
+   "text": "少女将银河视为一场巨大的游戏，自己则是万万亿个玩家中随心所欲的一个。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "米沙",
+   "aliases": [
+    "米沙",
+    "拉格沃克·夏尔·米哈伊尔"
+   ],
+   "text": "他曾久眠于一位传奇的长梦中，直到那轰长的鸣笛声响起，催着他醒来、告诉他:新生来临了。\n于是...一位老人拾起了他的旧梦。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "星期日",
+   "aliases": [
+    "星期日"
+   ],
+   "text": "鸟儿坐落于荆棘囚笼，目光聚焦于他。无人为他拷上枷锁，但秩序的规训令众人皆为囚徒。\n但不必担心，鸟儿迎来了他的新生。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "知更鸟",
+   "aliases": [
+    "知更鸟"
+   ],
+   "text": "鸟儿身披众星的光彩，她的歌声从来温暖宜人，像和煦的春光。\n因为她饱受太阳的拂照。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "盗火行者",
+   "aliases": [
+    "盗火行者",
+    "卡厄斯兰那"
+   ],
+   "text": "身着灰烬的剑士守望每一个黎明到来，烈火将其铸造成一把无情的巨剑。\n直到下一位西西弗斯刺破胸膛，他终于得以喘息片刻。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "刃",
+   "aliases": [
+    "刃",
+    "应星"
+   ],
+   "text": "对于过去的他，短寿既是宿命，也是限制。但对于现在的他，这反而是一个奢求。\n面对已死的过往，遗忘或是烙印，于此抉择。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "镜流",
+   "aliases": [
+    "镜流"
+   ],
+   "text": "凝水三尺七，霜刃技无罅。寒川泻飞光，斩星亦可成。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "开拓者「星」",
+   "aliases": [
+    "开拓者「星」"
+   ],
+   "text": "你从遗忘中醒来，遇见了一群又一群可靠的伙伴，经历了一段又一段奇妙的旅程。\n也许有时你会感到迷茫，但请不要停滞不前......因为，开拓的信念会领你前行。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "开拓者「穹」",
+   "aliases": [
+    "开拓者「穹」"
+   ],
+   "text": "你从遗忘中醒来，遇见了一群又一群可靠的伙伴，经历了一段又一段奇妙的旅程。\n也许有时你会感到迷茫，但请不要停滞不前......因为，开拓的信念会领你前行。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "三月七",
+   "aliases": [
+    "三月七"
+   ],
+   "text": "少女的过去是一片空白，犹如一张素净的白纸。而后一群热情、善良的人用他们的颜色晕染了她，使得少女的现在流光溢彩。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "瓦尔特·杨",
+   "aliases": [
+    "瓦尔特·杨",
+    "约阿希姆·诺基安维塔宁"
+   ],
+   "text": "老成的男人从来怀念他的故里，众人不知道那是怎样的一个世界。但却能在他的口中窥视一二：\n那颗星球上的沙漠曾是海洋，濒死的鸟儿也会展翅高飞。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "椒丘",
+   "aliases": [
+    "椒丘"
+   ],
+   "text": "连绵战乱、死伤无数。男人身作军帐下医，却无疗纷乱之方。\n无言笑下，究源何物？",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "长夜月",
+   "aliases": [
+    "长夜月"
+   ],
+   "text": "少女的色彩如此鲜丽。她紧挨着面镜子忧愁着，镜中的她却笑着，犹如一抹深烈的黑、而七彩被卷入遗忘的浪潮。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "花火",
+   "aliases": [
+    "花火"
+   ],
+   "text": "愚者游行世间，她自称永远以真心示人。\n每个人都想要揭开她脸上厚厚的面具，而愚者嘲笑：何必如此认真呢？",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "罗刹",
+   "aliases": [
+    "罗刹"
+   ],
+   "text": "世上每个人皆有他的秘密，他也不例外。只是，究竟你层层阴谋与假象下藏着何物？男人并不作回答。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "忘归人",
+   "aliases": [
+    "忘归人",
+    "停云"
+   ],
+   "text": "经受毁灭烙印而奇迹生还者，无不是幸上至幸。\n即便是巨秤中一枚小棋子，她也誓要为联盟献力。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "希儿",
+   "aliases": [
+    "希儿"
+   ],
+   "text": "下层区的暖饱向来惜珍，在看不到阳光的年代，少女必须学会忍受伤痛。\n擦干眼泪，然后向命运举起镰刀。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "云璃",
+   "aliases": [
+    "云璃"
+   ],
+   "text": "少女稚气未脱，却早已明得了些事是绝不可犯的。身旁的重剑从来是她的好伙伴，即便沉默，也是陪伴。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "丹恒·饮月",
+   "aliases": [
+    "丹恒·饮月"
+   ],
+   "text": "森森渊境，青龙红鳞。自孽泥生，莲未染其污。\n不朽的龙裔，若你背负罪孽于一身，莫忘了，会有人与你并肩同行。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "昔涟",
+   "aliases": [
+    "昔涟"
+   ],
+   "text": "又一场诗旅，又一次记录。因「爱」诞生的孩子，用手中之笔记录伊始至终焉，从未停歇，终章序章如莫比乌斯带般交替。那么...酣睡在黄昏的记忆啊，我呼唤你名------翁法罗斯。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "丹恒·腾荒",
+   "aliases": [
+    "丹恒·腾荒"
+   ],
+   "text": "大地亘古不朽，掣龙伏地仰望天空。那是腾飞的荒龙所在------护卫开拓之人所在。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "阮·梅",
+   "aliases": [
+    "阮·梅"
+   ],
+   "text": "她所拥有的一生与「生命」一词息息相关，宛如排列生物组合的基因链条。\\\n「至高的存在」是终身的课题，只是------于平等而言，一个人没有赐予生物呼吸的权力。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "翡翠",
+   "aliases": [
+    "翡翠"
+   ],
+   "text": "生命总会一次又一次堕入欲望的深渊，盲闻攀附在树上之蛇的花言巧语，再亲自吞下罪恶的果实------而其名为，等价交换。",
+   "series": "加载动画tips"
+  },
+  {
+   "name": "三月七·巡猎",
+   "aliases": [
+    "三月七·巡猎"
+   ],
+   "text": "同一棵树下，两柄剑，三个人，饮四杯「仙人快乐茶」，谈五方六面之人、七位将军英姿、八面玲珑的狐人、九死一生的战士，十全十美一天。",
+   "series": "加载动画tips"
+  }
+ ]
+};
+
+/* ============ 状态 ============ */
+const STATE = { tab:'all', kind:'', source:'', sub:'', query:'' };
+
+/* 统一记录：把 items / achievements / archetypes / tips 拍平 */
+const ALL = [];
+// 四类：卡牌 / 机制 / 效果 / 其他（来自数据 category 字段，用户校准判例优先）
+const CAT2GROUP = {'卡牌':'card','机制':'mechanic','效果':'effect','其他':'other'};
+DATA.items.forEach(it => ALL.push({
+  uid:'i_'+it.id, type:'item', group:CAT2GROUP[it.category]||'other', category:it.category,
+  name:it.name, kind:it.kind, source:it.source, roleCard:!!it.roleCard,
+  text:it.text, tags:it.tags||[], series:'', raw:it
+}));
+DATA.achievements.forEach((a,i) => ALL.push({
+  uid:'a_'+i, type:'achievement', name:a.name, kind:'成就', source:a.series||'其他',
+  text:a.condition, tags:[], series:a.series, raw:a
+}));
+DATA.archetypes.forEach((a,i) => ALL.push({
+  uid:'r_'+i, type:'archetype', name:a.name, kind:'流派', source:'流派',
+  text:[a.cards, a.mechanic, a.variant].filter(Boolean).join(' ；'), tags:[], series:'', raw:a
+}));
+DATA.tips.forEach((t,i) => ALL.push({
+  uid:'t_'+i, type:'tip', name:t.name, kind:'角色文案', source:'加载动画tips',
+  text:t.text, tags:t.aliases||[], series:'', raw:t
+}));
+
+/* 名字 -> 记录，用于「」关联跳转 */
+const BY_NAME = new Map();
+ALL.forEach(r => { if(!BY_NAME.has(r.name)) BY_NAME.set(r.name, r); });
+
+/* 可关联词条索引（卡牌 + 机制），用于详情内嵌关联预览 */
+const REF_BY_NAME = new Map();
+ALL.filter(r=>r.type==='item').forEach(r=>{
+  if(!REF_BY_NAME.has(r.name)) REF_BY_NAME.set(r.name, r);
+});
+function relatedRefs(text, selfName){
+  const out=[], seen=new Set();
+  for(const m of String(text||'').matchAll(/「([^」]+)」/g)){
+    const name=m[1];
+    if(seen.has(name) || name===selfName) continue;
+    const rec=REF_BY_NAME.get(name);
+    if(rec){ seen.add(name); out.push(rec); }
+  }
+  return out;
+}
+
+/* ============ 分类 ============ */
+const TABS = [
+  {key:'all',   label:'全部'},
+  {key:'card',  label:'卡牌'},
+  {key:'mechanic', label:'机制'},
+  {key:'effect', label:'效果'},
+  {key:'other',  label:'其他'},
+  {key:'achievement', label:'成就'},
+  {key:'archetype',   label:'流派'},
+  {key:'tip',   label:'角色文案'},
+];
+
+// 卡牌下的小分类：角色卡 / 普通卡牌
+function subMatch(r, sub){
+  sub = sub || STATE.sub;
+  if(!sub) return true;
+  if(r.type!=='item' || r.group!=='card') return false;
+  return sub==='role' ? !!r.roleCard : !r.roleCard;
+}
+function tabMatch(r, key){
+  key = key || STATE.tab;
+  if(key==='all') return true;
+  if(key==='card'||key==='mechanic'||key==='effect'||key==='other')
+    return r.type==='item' && r.group===key;
+  return r.type===key;
+}
+
+/* 各 tab 下的 kind 筛选值 */
+function kindsForTab(){
+  const set = new Set();
+  ALL.filter(tabMatch).forEach(r => { if(r.kind) set.add(r.kind); });
+  return [...set].sort((a,b)=>a.localeCompare(b,'zh'));
+}
+function sourcesForTab(){
+  const set = new Set();
+  ALL.filter(tabMatch).forEach(r => { if(r.source) set.add(r.source); });
+  return [...set].sort((a,b)=>a.localeCompare(b,'zh'));
+}
+
+/* ============ 搜索 ============ */
+function norm(s){ return (s||'').toLowerCase().replace(/\s+/g,''); }
+function matchQuery(r, q){
+  if(!q) return true;
+  const nq = norm(q);
+  const hay = norm(r.name+' '+r.text+' '+r.tags.join(' ')+' '+r.source+' '+r.series);
+  // 所有词都要命中（AND），提升多词检索精度
+  return nq.split(/\s+/).every(w => hay.includes(w)) && hay.includes(nq);
+}
+
+function getResults(){
+  return ALL.filter(r =>
+    tabMatch(r) &&
+    subMatch(r) &&
+    (!STATE.kind   || r.kind===STATE.kind) &&
+    (!STATE.source || r.source===STATE.source) &&
+    matchQuery(r, STATE.query)
+  );
+}
+
+/* ============ 渲染 ============ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function hl(text){
+  let t = esc(text);
+  if(!STATE.query) return t;
+  const q = esc(STATE.query).trim();
+  if(!q) return t;
+  try{
+    const re = new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');
+    return t.replace(re,'<mark>$1</mark>');
+  }catch(e){ return t; }
+}
+function excerpt(t, n=110){ t=String(t||''); return t.length>n ? t.slice(0,n)+'…' : t; }
+function badge(cls,txt){ return txt ? `<span class="badge ${cls}">${esc(txt)}</span>` : ''; }
+
+function renderTabs(){
+  $('#tabs').innerHTML = TABS.map(t=>{
+    const n = ALL.filter(r=> tabMatch(r, t.key)).length;
+    return `<button class="tab ${STATE.tab===t.key?'active':''}" data-tab="${t.key}">${t.label}<span class="n">${n}</span></button>`;
+  }).join('');
+  $('#tabs').querySelectorAll('.tab').forEach(b=>{
+    b.onclick=()=>{ STATE.tab=b.dataset.tab; STATE.kind=''; STATE.source=''; STATE.sub=''; renderAll(); };
+  });
+}
+
+function renderFilters(){
+  const ks = kindsForTab(), ss = sourcesForTab();
+  let html = '';
+  // 卡牌 tab：角色卡作为小分类（子分类）
+  if(STATE.tab==='card'){
+    const subs = [['','不限'],['role','角色卡'],['normal','普通卡牌']];
+    html += `<span class="filter-label">小分类</span><div class="chips">`+
+      subs.map(([k,label])=>`<button class="chip ${STATE.sub===k?'active':''}" data-sub="${k}">${label}</button>`).join('')+`</div>`;
+  }
+  if(ks.length>1){
+    html += `<span class="filter-label">类型</span><div class="chips">`+
+      ['' ,...ks].map(k=>`<button class="chip ${STATE.kind===k?'active':''}" data-kind="${esc(k)}">${k||'不限'}</button>`).join('')+`</div>`;
+  }
+  if(ss.length>1){
+    html += `<span class="filter-label">来源</span><div class="chips">`+
+      ['',...ss].map(s=>`<button class="chip ${STATE.source===s?'active':''}" data-source="${esc(s)}">${s||'不限'}</button>`).join('')+`</div>`;
+  }
+  $('#filters').innerHTML = html;
+  $('#filters').querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{ STATE.sub=b.dataset.sub; renderFilters(); renderGrid(); });
+  $('#filters').querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{ STATE.kind=b.dataset.kind; renderFilters(); renderGrid(); });
+  $('#filters').querySelectorAll('[data-source]').forEach(b=>b.onclick=()=>{ STATE.source=b.dataset.source; renderFilters(); renderGrid(); });
+}
+
+function cardHTML(r){
+  // 成就的来源就是系列，避免重复徽章
+  const srcBadge = (r.type==='achievement' && r.series===r.source)
+    ? badge('series', r.series)
+    : (r.series ? badge('series', r.series)+badge('src', r.source) : badge('src', r.source));
+  return `<article class="item" data-uid="${esc(r.uid)}">
+      <h3>${hl(r.name)}</h3>
+      <div class="excerpt">${hl(excerpt(r.text.replace(/\n/g,' ')))}</div>
+      <div class="meta">${r.type==='item'?badge('cat-'+r.group, r.category):badge('kind', r.kind)}${r.roleCard?badge('role','角色卡'):''}${srcBadge}</div>
+    </article>`;
+}
+function bindCards(root){
+  root.querySelectorAll('.item').forEach(el=>{ el.onclick=()=>openDetail(el.dataset.uid); });
+}
+function renderGrid(){
+  const rows = getResults();
+  $('#empty').style.display = rows.length? 'none':'block';
+  const grid = $('#grid');
+
+  // 分组展示：成就按来源；卡牌按 角色卡 / 普通卡牌 小分类
+  let groupMode = null;
+  if(STATE.tab==='achievement' && !STATE.query) groupMode='ach';
+  if(STATE.tab==='card' && !STATE.query && !STATE.sub) groupMode='card';
+  if(groupMode==='ach'){
+    const groups = new Map();
+    rows.forEach(r=>{ const k=r.source||'其他'; if(!groups.has(k)) groups.set(k,[]); groups.get(k).push(r); });
+    grid.innerHTML = [...groups.entries()].map(([name,list])=>`
+      <section class="group">
+        <h3 class="group-title">${esc(name)}<span class="group-count">${list.length}</span></h3>
+        <div class="grid">${list.map(cardHTML).join('')}</div>
+      </section>`).join('');
+  } else if(groupMode==='card'){
+    const groups = new Map();
+    rows.forEach(r=>{ const k=r.roleCard?'角色卡':'普通卡牌'; if(!groups.has(k)) groups.set(k,[]); groups.get(k).push(r); });
+    const order=['角色卡','普通卡牌'].filter(k=>groups.has(k));
+    grid.innerHTML = order.map(name=>`
+      <section class="group">
+        <h3 class="group-title">${esc(name)}<span class="group-count">${groups.get(name).length}</span></h3>
+        <div class="grid">${groups.get(name).map(cardHTML).join('')}</div>
+      </section>`).join('');
+  } else {
+    grid.innerHTML = `<div class="grid">${rows.map(cardHTML).join('')}</div>`;
+  }
+  bindCards(grid);
+
+  const label = STATE.query ? `搜索「${esc(STATE.query)}」 · ${rows.length} 条结果`
+                            : `${rows.length} 条条目`;
+  $('#sectionTitle').textContent = label;
+}
+
+function renderStat(){
+  $('#stat').textContent = `共 ${DATA.items.length} 条目 · ${DATA.achievements.length} 成就 · ${DATA.archetypes.length} 流派 · ${DATA.tips.length} 文案 · 生成于 ${DATA.generated}`;
+}
+function renderAll(){ renderTabs(); renderFilters(); renderGrid(); renderStat(); }
+
+/* ============ 详情 ============ */
+function linkify(text){
+  // 把「XXX」中能在库里找到的，变成可点击
+  let t = esc(text);
+  return t.replace(/「([^」]+)」/g, (m, name)=>{
+    if(BY_NAME.has(name)) return `<span class="kw" data-goto="${esc(name)}">「${esc(name)}」</span>`;
+    return m;
+  });
+}
+function openDetail(uid){
+  const r = ALL.find(x=>x.uid===uid); if(!r) return;
+  $('#dTitle').textContent = r.name;
+  $('#dBadges').innerHTML = (r.type==='item'?badge('cat-'+r.group, r.category):badge('kind',r.kind)) + (r.roleCard?badge('role','角色卡'):'') + (r.series?badge('series',r.series):'') + badge('src',r.source);
+
+  let body = '';
+  if(r.type==='archetype'){
+    const a = r.raw;
+    body += `<div class="arche-grid"><div class="arche-card">
+      <h3>${esc(a.name)}</h3>
+      <div class="arche-row"><b>手牌</b>${esc(a.cards)}</div>
+      <div class="arche-row"><b>特殊机制</b>${linkify(a.mechanic)}</div>
+      ${a.variant?`<div class="arche-row"><b>卡牌变动</b>${linkify(a.variant)}</div>`:''}
+    </div></div>`;
+  } else {
+    body += `<div class="body-text">${r.type==='tip' ? esc(r.text) : linkify(r.text)}</div>`;
+  }
+  // 正文里提到的卡牌 / 机制 → 内嵌关联预览框（点框跳到完整条目）
+  if(r.type!=='tip'){
+    const refs = relatedRefs(r.text, r.name);
+    if(refs.length){
+      const MAX=10, shown=refs.slice(0,MAX), more=refs.length-shown.length;
+      body += `<div class="sec"><h4>关联词条 · ${refs.length}</h4>` + shown.map(m=>`
+        <div class="mech-preview" data-goto="${esc(m.name)}" title="点击查看完整条目">
+          <div class="mp-head"><span class="mp-title">${esc(m.name)}</span><span class="mp-badge mp-${m.group}">${esc(m.category||m.kind)}</span><span class="mp-open">查看完整条目 →</span></div>
+          <div class="mp-text">${esc(m.text)}</div>
+        </div>`).join('') + (more?`<div class="mp-more">…另有 ${more} 个关联词条</div>`:'') + `</div>`;
+    }
+  }
+  if(r.type==='tip' && r.tags && r.tags.length){
+    body += `<div class="sec"><h4>别名 / 称呼</h4>`+
+      r.tags.map(t=>`<span class="tag-link" data-tag="${esc(t)}">${esc(t)}</span>`).join('')+`</div>`;
+  } else if(r.tags && r.tags.length){
+    body += `<div class="sec"><h4>关联标签</h4>`+
+      r.tags.map(t=>`<span class="tag-link" data-tag="${esc(t)}"># ${esc(t)}</span>`).join('')+`</div>`;
+  }
+  if(r.type==='achievement'){
+    body += `<div class="sec"><h4>所属系列</h4><span class="badge series">${esc(r.series)}</span></div>`;
+  }
+  body += `<div class="hint"><span class="kbd">Esc</span> 关闭 · 点击带下划线的「词条」可跳转到对应条目 · 角色文案收录岁花写的拍一拍</div>`;
+  $('#dBody').innerHTML = body;
+
+  $('#dBody').querySelectorAll('[data-goto]').forEach(el=>{
+    el.onclick=()=>{
+      const target = BY_NAME.get(el.dataset.goto);
+      if(!target) return;
+      const viaPreview = el.classList.contains('mech-preview');
+      closeDetail();
+      if(viaPreview){ STATE.tab=target.group; STATE.sub=target.roleCard?'role':''; STATE.kind=''; STATE.source=''; renderAll(); }
+      setTimeout(()=>openDetail(target.uid), 120);
+    };
+  });
+  $('#dBody').querySelectorAll('[data-tag]').forEach(el=>{
+    el.onclick=()=>{ closeDetail(); STATE.query=el.dataset.tag; $('#search').value=STATE.query; $('#clear').classList.add('show'); STATE.tab='all'; STATE.kind=''; STATE.source=''; STATE.sub=''; renderAll(); };
+  });
+
+  $('#overlay').classList.add('show');
+  $('#drawer').classList.add('show');
+}
+function closeDetail(){
+  $('#overlay').classList.remove('show');
+  $('#drawer').classList.remove('show');
+}
+
+/* ============ 事件 ============ */
+let timer=null;
+$('#search').addEventListener('input', e=>{
+  const v=e.target.value;
+  $('#clear').classList.toggle('show', !!v);
+  clearTimeout(timer);
+  timer=setTimeout(()=>{ STATE.query=v.trim(); renderGrid(); },120);
+});
+$('#clear').onclick=()=>{ $('#search').value=''; STATE.query=''; $('#clear').classList.remove('show'); renderGrid(); $('#search').focus(); };
+$('#close').onclick=closeDetail;
+$('#overlay').onclick=closeDetail;
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){ closeDetail(); }
+  if(e.key==='/' && document.activeElement!==$('#search')){ e.preventDefault(); $('#search').focus(); }
+});
+
+renderAll();
+</script>
+</body>
+</html>
