@@ -4060,7 +4060,7 @@ const DATA = {
    "name": "✝超级可爱天使火花酱参上☆✝升天✝",
    "base": "✝超级可爱天使火花酱参上☆✝升天✝",
    "kind": "机制",
-   "text": "打出「火花」且点数为15～19点时，由「初次配信，请多指教」转变而成。\n释放后，对对方造成2点伤害，并使「火花」立刻再次施放一狼人杀次「初次配信，请多指教」。",
+   "text": "打出「火花」且点数为15～19点时，由「初次配信，请多指教」转变而成。\n释放后，对对方造成2点伤害，并使「火花」立刻再次施放一次「初次配信，请多指教」。",
    "source": "银河漫游图鉴",
    "tags": [],
    "roleCard": false,
@@ -4348,7 +4348,7 @@ const DATA = {
    "name": "算无遗珠",
    "base": "算无遗珠",
    "kind": "机制",
-   "text": "处于该状态的我方，每释放一次行动技或技能判定（被视为行动技的技能判定不作二次计数），获得一层「羽符」。\n狼人杀",
+   "text": "处于该状态的我方，每释放一次行动技或技能判定（被视为行动技的技能判定不作二次计数），获得一层「羽符」。",
    "source": "银河漫游图鉴",
    "tags": [],
    "roleCard": false,
@@ -8073,11 +8073,22 @@ const REF_BY_NAME = new Map();
 ALL.filter(r=>r.type==='item').forEach(r=>{
   if(!REF_BY_NAME.has(r.name)) REF_BY_NAME.set(r.name, r);
 });
-function relatedRefs(text, selfName){
+function relatedRefs(r){
   const out=[], seen=new Set();
-  for(const m of String(text||'').matchAll(/「([^」]+)」/g)){
+  // 优先用狼人杀仓库双链基准（item.refs 由构建脚本注入）
+  const explicit = r.raw && r.raw.refs && r.raw.refs.length ? r.raw.refs : null;
+  if(explicit){
+    for(const name of explicit){
+      if(seen.has(name) || name===r.name) continue;
+      const rec=REF_BY_NAME.get(name);
+      if(rec){ seen.add(name); out.push(rec); }
+    }
+    return out;
+  }
+  // 回退：正文里用「」括起的词条名自动提取
+  for(const m of String(r.text||'').matchAll(/「([^」]+)」/g)){
     const name=m[1];
-    if(seen.has(name) || name===selfName) continue;
+    if(seen.has(name) || name===r.name) continue;
     const rec=REF_BY_NAME.get(name);
     if(rec){ seen.add(name); out.push(rec); }
   }
@@ -8275,7 +8286,7 @@ function openDetail(uid){
   }
   // 正文里提到的卡牌 / 机制 → 内嵌关联预览框（点框跳到完整条目）
   if(r.type!=='tip'){
-    const refs = relatedRefs(r.text, r.name);
+    const refs = relatedRefs(r);
     if(refs.length){
       const MAX=10, shown=refs.slice(0,MAX), more=refs.length-shown.length;
       body += `<div class="sec"><h4>关联词条 · ${refs.length}</h4>` + shown.map(m=>`
