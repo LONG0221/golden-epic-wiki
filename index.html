@@ -258,7 +258,7 @@ mark{background:rgba(232,196,122,.22);color:var(--gold);border-radius:3px;paddin
 <script>
 /* ============ 数据（生成时内嵌） ============ */
 const DATA = {
- "generated": "2026-12-29 13:56",
+ "generated": "2026-12-29 14:00",
  "items": [
   {
    "id": "g0",
@@ -8088,24 +8088,29 @@ const STATE = { tab:'all', kind:'', source:'', sub:'', query:'' };
 
 /* 统一记录：把 items / achievements / archetypes / tips 拍平 */
 const ALL = [];
+// 主人上传的全部内容默认署名「褞铃音」；协作录入条目自带 author，优先使用
+const OWNER_NAME = '褞铃音';
 // 四类：卡牌 / 机制 / 效果 / 其他（来自数据 category 字段，用户校准判例优先）
 const CAT2GROUP = {'卡牌':'card','机制':'mechanic','效果':'effect','其他':'other'};
 DATA.items.forEach(it => ALL.push({
   uid:'i_'+it.id, type:'item', group:CAT2GROUP[it.category]||'other', category:it.category,
   name:it.name, kind:it.kind, source:it.source, roleCard:!!it.roleCard,
-  author:it.author||'', isOwner:!!it.is_owner,
+  author:it.author||OWNER_NAME,
   text:it.text, tags:it.tags||[], series:'', raw:it
 }));
 DATA.achievements.forEach((a,i) => ALL.push({
   uid:'a_'+i, type:'achievement', name:a.name, kind:'成就', source:a.series||'其他',
+  author:OWNER_NAME,
   text:a.condition, tags:[], series:a.series, raw:a
 }));
 DATA.archetypes.forEach((a,i) => ALL.push({
   uid:'r_'+i, type:'archetype', name:a.name, kind:'流派', source:'流派',
+  author:OWNER_NAME,
   text:[a.cards, a.mechanic, a.variant].filter(Boolean).join(' ；'), tags:[], series:'', raw:a
 }));
 DATA.tips.forEach((t,i) => ALL.push({
   uid:'t_'+i, type:'tip', name:t.name, kind:'角色文案', source:'加载动画tips',
+  author:OWNER_NAME,
   text:t.text, tags:t.aliases||[], series:'', raw:t
 }));
 
