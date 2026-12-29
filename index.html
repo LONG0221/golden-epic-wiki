@@ -8226,7 +8226,7 @@ function renderTabs(){
     return `<button class="tab ${STATE.tab===t.key?'active':''}" data-tab="${t.key}">${t.label}<span class="n">${n}</span></button>`;
   }).join('');
   $('#tabs').querySelectorAll('.tab').forEach(b=>{
-    b.onclick=()=>{ STATE.tab=b.dataset.tab; STATE.kind=''; STATE.source=''; STATE.sub=''; renderAll(); };
+    b.onclick=()=>{ STATE.tab=b.dataset.tab; STATE.kind=''; STATE.source=''; STATE.sub=''; STATE.cat=''; renderAll(); };
   });
 }
 
@@ -8247,10 +8247,15 @@ function renderFilters(){
     html += `<span class="filter-label">来源</span><div class="chips">`+
       ['',...ss].map(s=>`<button class="chip ${STATE.source===s?'active':''}" data-source="${esc(s)}">${s||'不限'}</button>`).join('')+`</div>`;
   }
+  if(cs.length){
+    html += `<span class="filter-label">自定义分类</span><div class="chips">`+
+      ['',...cs].map(c=>`<button class="chip ${STATE.cat===c?'active':''}" data-cat="${esc(c)}">${c||'不限'}</button>`).join('')+`</div>`;
+  }
   $('#filters').innerHTML = html;
   $('#filters').querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{ STATE.sub=b.dataset.sub; renderFilters(); renderGrid(); });
   $('#filters').querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{ STATE.kind=b.dataset.kind; renderFilters(); renderGrid(); });
   $('#filters').querySelectorAll('[data-source]').forEach(b=>b.onclick=()=>{ STATE.source=b.dataset.source; renderFilters(); renderGrid(); });
+  $('#filters').querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{ STATE.cat=b.dataset.cat; renderFilters(); renderGrid(); });
 }
 
 function cardHTML(r){
@@ -8380,7 +8385,7 @@ function openDetail(uid){
     };
   });
   $('#dBody').querySelectorAll('[data-tag]').forEach(el=>{
-    el.onclick=()=>{ closeDetail(); STATE.query=el.dataset.tag; $('#search').value=STATE.query; $('#clear').classList.add('show'); STATE.tab='all'; STATE.kind=''; STATE.source=''; STATE.sub=''; renderAll(); };
+    el.onclick=()=>{ closeDetail(); STATE.query=el.dataset.tag; $('#search').value=STATE.query; $('#clear').classList.add('show'); STATE.tab='all'; STATE.kind=''; STATE.source=''; STATE.sub=''; STATE.cat=''; renderAll(); };
   });
 
   $('#overlay').classList.add('show');
