@@ -252,7 +252,7 @@ mark{background:rgba(232,196,122,.22);color:var(--gold);border-radius:3px;paddin
 <script>
 /* ============ 数据（生成时内嵌） ============ */
 const DATA = {
- "generated": "2026-12-29 14:43",
+ "generated": "2026-12-29 14:45",
  "items": [
   {
    "id": "g0",
@@ -8314,13 +8314,9 @@ function renderStat(){
 function renderAll(){ renderTabs(); renderFilters(); renderGrid(); renderStat(); }
 
 /* ============ 详情 ============ */
-const ISSUE_URL = 'https://github.com/LONG0221/golden-epic-wiki/issues/new?template=correction.md';
+const GUEST_EDITOR_URL = 'https://golden-epic-editor.app.workbuddy.host/?sharecode=O5AC4OAROG&mode=guest';
 function correctionUrl(name){
-  const title = '勘误：' + name;
-  const body = '**词条名**：' + name +
-    '\n\n**修改类型**（圈出一个）：内容有误 / 关联词条不对或缺失 / 分类不对 / 新增词条 / 其他' +
-    '\n\n**建议改成什么**（可直接贴原文）：\n\n\n**依据 / 出处**（源文档名、章节或图片）：\n';
-  return ISSUE_URL + '&title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+  return GUEST_EDITOR_URL + '&entry=' + encodeURIComponent(name || '');
 }
 function linkify(text){
   // 把「XXX」中能在库里找到的，变成可点击
