@@ -8177,6 +8177,11 @@ function sourcesForTab(){
   ALL.filter(tabMatch).forEach(r => { if(r.source) set.add(r.source); });
   return [...set].sort((a,b)=>a.localeCompare(b,'zh'));
 }
+function customCatsForTab(){
+  const set = new Set();
+  ALL.filter(tabMatch).forEach(r => { if(r.type==='item' && r.category && !CAT2GROUP[r.category]) set.add(r.category); });
+  return [...set].sort((a,b)=>a.localeCompare(b,'zh'));
+}
 
 /* ============ 搜索 ============ */
 function norm(s){ return (s||'').toLowerCase().replace(/\s+/g,''); }
@@ -8194,6 +8199,7 @@ function getResults(){
     subMatch(r) &&
     (!STATE.kind   || r.kind===STATE.kind) &&
     (!STATE.source || r.source===STATE.source) &&
+    (!STATE.cat    || r.category===STATE.cat) &&
     matchQuery(r, STATE.query)
   );
 }
@@ -8225,7 +8231,7 @@ function renderTabs(){
 }
 
 function renderFilters(){
-  const ks = kindsForTab(), ss = sourcesForTab();
+  const ks = kindsForTab(), ss = sourcesForTab(), cs = customCatsForTab();
   let html = '';
   // 卡牌 tab：角色卡作为小分类（子分类）
   if(STATE.tab==='card'){
