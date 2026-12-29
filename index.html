@@ -100,7 +100,11 @@ a{color:var(--accent);text-decoration:none}
 
 .item{
   background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);
-  padding:14px 15px;cursor:pointer;transition:.15s;position:relative;overflow:hidden;
+  padding:14px 15px 24px;cursor:pointer;transition:.15s;position:relative;overflow:hidden;
+}
+.item .uploader{
+  position:absolute;right:12px;bottom:7px;font-size:10.5px;line-height:1.2;
+  color:var(--fg3);opacity:.72;pointer-events:none;white-space:nowrap;
 }
 .item:hover{border-color:var(--gold2);background:var(--bg3);transform:translateY(-1px)}
 .item:active{transform:translateY(0)}
@@ -252,7 +256,7 @@ mark{background:rgba(232,196,122,.22);color:var(--gold);border-radius:3px;paddin
 <script>
 /* ============ 数据（生成时内嵌） ============ */
 const DATA = {
- "generated": "2026-12-29 16:14",
+ "generated": "2026-12-29 17:30",
  "items": [
   {
    "id": "g0",
@@ -8267,6 +8271,7 @@ function cardHTML(r){
       <h3>${hl(r.name)}</h3>
       <div class="excerpt">${hl(excerpt(r.text.replace(/\n/g,' ')))}</div>
       <div class="meta">${r.type==='item'?badge('cat-'+r.group, r.category):badge('kind', r.kind)}${r.roleCard?badge('role','角色卡'):''}${srcBadge}</div>
+      <span class="uploader">${esc(r.author || OWNER_NAME)}</span>
     </article>`;
 }
 function bindCards(root){
