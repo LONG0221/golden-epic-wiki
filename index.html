@@ -265,7 +265,7 @@ mark{background:rgba(232,196,122,.22);color:var(--gold);border-radius:3px;paddin
 <script>
 /* ============ 数据（生成时内嵌） ============ */
 const DATA = {
- "generated": "2027-01-02 00:47",
+ "generated": "2027-01-02 00:52",
  "mubu_tree": [
   {
    "name": "卡牌",
@@ -11582,7 +11582,7 @@ const TABS = [
 const LEGACY_SEC = {'card':'卡牌','mechanic':'机制','effect':'效果','other':'其他',
   'achievement':'成就','archetype':'推荐牌组/流派','tip':'角色文案'};
 function sectionName(key){
-  key = key || STATE.tab;
+  key = typeof key === 'string' ? key : STATE.tab;
   if(key==='all') return '';
   if(key.startsWith('sec:')) return key.slice(4);
   return LEGACY_SEC[key] || '';
