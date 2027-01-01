@@ -11607,7 +11607,7 @@ function subMatch(r, sub){
   return sub==='role' ? !!r.roleCard : !r.roleCard;
 }
 function tabMatch(r, key){
-  key = key || STATE.tab;
+  key = typeof key === 'string' ? key : STATE.tab;
   if(key==='all') return true;
   const sec = sectionName(key);
   return sec ? (r.mubu && r.mubu[0]===sec) : false;
