@@ -213,10 +213,13 @@ mark{background:rgba(232,196,122,.22);color:var(--gold);border-radius:3px;paddin
 }
 @media (max-width:640px){
   .grid{grid-template-columns:1fr}
-  .top{padding:12px 14px 8px}
+  .top{padding:10px 14px 8px}
   .tabs,.filters,.main{padding-left:14px;padding-right:14px}
   .drawer-head,.drawer-body{padding-left:18px;padding-right:18px}
   .brand .stat{margin-left:0;width:100%}
+  .brand .sub{display:none}
+  .mp-expand{padding:12px 10px;font-size:13px}
+  .mp-open{font-size:11px}
 }
 </style>
 </head>
@@ -8483,7 +8486,7 @@ function openDetail(uid){
   $('#dBadges').innerHTML = (r.type==='item'?badge('cat-'+r.group, r.category):badge('kind',r.kind)) + (r.roleCard?badge('role','角色卡'):'') + (r.series?badge('series',r.series):'') + badge('src',r.source);
   $('#dUpload').textContent = r.author ? `该词条由${r.author}上传` : '';
 
-  let body = '';
+  let body = '', refsShownHTML = '', refsFullHTML = '', refsMore = 0;
   if(r.type==='archetype'){
     const a = r.raw;
     body += `<div class="arche-grid"><div class="arche-card">
@@ -8499,12 +8502,19 @@ function openDetail(uid){
   if(r.type!=='tip'){
     const refs = relatedRefs(r);
     if(refs.length){
-      const MAX=10, shown=refs.slice(0,MAX), more=refs.length-shown.length;
-      body += `<div class="sec"><h4>关联词条 · ${refs.length}</h4>` + shown.map(m=>`
+      const MAX=10, shown=refs.slice(0,MAX);
+      refsMore = refs.length - shown.length;
+      const previewHTML = m => `
         <div class="mech-preview" data-goto="${esc(m.name)}" title="点击查看完整条目">
           <div class="mp-head"><span class="mp-title">${esc(m.name)}</span><span class="mp-badge mp-${m.group}">${esc(m.category||m.kind)}</span><span class="mp-open">查看完整条目 →</span></div>
           <div class="mp-text">${esc(m.text)}</div>
-        </div>`).join('') + (more?`<div class="mp-more">…另有 ${more} 个关联词条</div>`:'') + `</div>`;
+        </div>`;
+      refsShownHTML = shown.map(previewHTML).join('');
+      refsFullHTML = refs.map(previewHTML).join('');
+      body += `<div class="sec"><h4>关联词条 · ${refs.length}</h4>
+        <div id="refsList">${refsShownHTML}</div>
+        ${refsMore ? `<button type="button" class="mp-expand" id="refsExpand" data-expanded="0">展开查看剩余 ${refsMore} 个关联词条 ▾</button>` : ''}
+      </div>`;
     }
   }
   if(r.type==='tip' && r.tags && r.tags.length){
@@ -8521,16 +8531,29 @@ function openDetail(uid){
   body += `<div class="hint"><span class="kbd">Esc</span> 关闭 · 点击带下划线的「词条」可跳转到对应条目 · 角色文案收录岁花写的拍一拍</div>`;
   $('#dBody').innerHTML = body;
 
-  $('#dBody').querySelectorAll('[data-goto]').forEach(el=>{
-    el.onclick=()=>{
-      const target = BY_NAME.get(el.dataset.goto);
-      if(!target) return;
-      const viaPreview = el.classList.contains('mech-preview');
-      closeDetail();
-      if(viaPreview){ STATE.tab=target.group; STATE.sub=target.roleCard?'role':''; STATE.kind=''; STATE.source=''; STATE.cat=''; renderAll(); }
-      setTimeout(()=>openDetail(target.uid), 120);
+  function bindGoto(){
+    $('#dBody').querySelectorAll('[data-goto]').forEach(el=>{
+      el.onclick=()=>{
+        const target = BY_NAME.get(el.dataset.goto);
+        if(!target) return;
+        const viaPreview = el.classList.contains('mech-preview');
+        closeDetail();
+        if(viaPreview){ STATE.tab=target.group; STATE.sub=target.roleCard?'role':''; STATE.kind=''; STATE.source=''; STATE.cat=''; renderAll(); }
+        setTimeout(()=>openDetail(target.uid), 120);
+      };
+    });
+  }
+  bindGoto();
+  const expBtn = $('#refsExpand');
+  if(expBtn){
+    expBtn.onclick = () => {
+      const expanded = expBtn.dataset.expanded === '1';
+      $('#refsList').innerHTML = expanded ? refsShownHTML : refsFullHTML;
+      expBtn.dataset.expanded = expanded ? '0' : '1';
+      expBtn.textContent = expanded ? `展开查看剩余 ${refsMore} 个关联词条 ▾` : '收起关联词条 ▴';
+      bindGoto();
     };
-  });
+  }
   $('#dBody').querySelectorAll('[data-tag]').forEach(el=>{
     el.onclick=()=>{ closeDetail(); STATE.query=el.dataset.tag; $('#search').value=STATE.query; $('#clear').classList.add('show'); STATE.tab='all'; STATE.kind=''; STATE.source=''; STATE.sub=''; STATE.cat=''; renderAll(); };
   });
