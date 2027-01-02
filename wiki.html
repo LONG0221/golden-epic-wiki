@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黄金史诗·资料 Wiki</title>
+<style>
+:root{
+  --bg:#0e1016; --bg2:#161a24; --bg3:#1e2430; --line:#2a3140;
+  --fg:#e8eaf0; --fg2:#a7b0c0; --fg3:#6f7a8d;
+  --gold:#e8c47a; --gold2:#c9a24d; --accent:#7aa2ff;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--fg);
+  font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+  font-size:14px; line-height:1.65; min-height:100vh;
+}
+a{color:var(--accent);text-decoration:none}
+.top{
+  position:sticky;top:0;z-index:50;
+  background:linear-gradient(180deg,#12151d 0%,#0e1016 100%);
+  border-bottom:1px solid var(--line);
+  padding:14px 20px 10px;
+}
+.top-in{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand h1{font-size:19px;margin:0;letter-spacing:.5px;color:var(--gold);font-weight:700}
+.brand .sub{font-size:12px;color:var(--fg3)}
+.brand .stat{margin-left:auto;font-size:12px;color:var(--fg3)}
+.back{
+  display:inline-flex;align-items:center;gap:4px;flex-shrink:0;
+  background:var(--bg3);border:1px solid var(--line);color:var(--fg2);
+  border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer;white-space:nowrap;
+  transition:.15s;
+}
+.back:hover{color:var(--gold);border-color:var(--gold2)}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{
+  background:var(--bg3);border:1px solid var(--line);color:var(--fg2);
+  border-radius:8px;padding:4px 11px;font-size:12px;white-space:nowrap;
+}
+.nav a:hover{color:var(--gold);border-color:var(--gold2)}
+.search-wrap{position:relative}
+.search{
+  width:100%;background:var(--bg3);border:1px solid var(--line);color:var(--fg);
+  border-radius:10px;padding:11px 42px 11px 14px;font-size:14px;outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+.search:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(200,162,77,.12)}
+.search::placeholder{color:var(--fg3)}
+.clear{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  background:none;border:none;color:var(--fg3);cursor:pointer;font-size:18px;line-height:1;
+  display:none;padding:4px 8px;border-radius:6px;
+}
+.clear.show{display:block}
+.clear:hover{color:var(--fg);background:var(--bg)}
+.tabs{max-width:1180px;margin:0 auto;padding:12px 20px 0;display:flex;gap:6px;flex-wrap:wrap}
+.tab{
+  background:transparent;border:1px solid transparent;color:var(--fg2);
+  padding:6px 13px;border-radius:8px;cursor:pointer;font-size:13px;transition:.15s;
+}
+.tab:hover{color:var(--fg);background:var(--bg2)}
+.tab.active{color:var(--gold);background:rgba(232,196,122,.1);border-color:rgba(232,196,122,.3)}
+.tab .n{font-size:11px;color:var(--fg3);margin-left:4px}
+.tab.active .n{color:var(--gold2)}
+.filters{max-width:1180px;margin:0 auto;padding:10px 20px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{
+  background:var(--bg2);border:1px solid var(--line);color:var(--fg2);
+  padding:5px 11px;border-radius:20px;cursor:pointer;font-size:12px;transition:.15s;
+}
+.chip:hover{color:var(--fg);border-color:var(--fg3)}
+.chip.active{background:rgba(232,196,122,.14);border-color:var(--gold2);color:var(--gold)}
+.filter-label{font-size:12px;color:var(--fg3);white-space:nowrap}
+.main{max-width:1180px;margin:0 auto;padding:16px 20px 60px}
+.section-title{font-size:13px;color:var(--fg3);margin:0 0 14px;font-weight:500}
+.empty-box{
+  background:var(--bg2);border:1px dashed var(--line);border-radius:12px;
+  padding:48px 24px;text-align:center;color:var(--fg2);
+}
+.empty-box .big{font-size:32px;color:var(--gold2);opacity:.6;margin-bottom:10px}
+.empty-box h2{font-size:16px;color:var(--gold);margin:0 0 8px;font-weight:600}
+.empty-box p{font-size:12.5px;color:var(--fg3);margin:0 0 18px}
+.plan{
+  display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:760px;margin:0 auto;
+}
+.plan span{
+  background:var(--bg3);border:1px solid var(--line);border-radius:6px;
+  padding:3px 9px;font-size:11.5px;color:var(--fg2);
+}
+.foot{max-width:1180px;margin:0 auto;padding:0 20px 40px;font-size:12px;color:var(--fg3);text-align:center}
+.foot a{color:var(--gold)}
+@media (max-width:640px){
+  .top{padding:10px 14px 8px}
+  .tabs,.filters,.main{padding-left:14px;padding-right:14px}
+  .brand .stat{margin-left:0;width:100%}
+  .brand .sub{display:none}
+  .chip{padding:7px 12px}
+  .empty-box{padding:34px 14px}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <div class="brand">
+      <button class="back" id="back" type="button">← 返回</button>
+      <h1 id="packTitle">黄金史诗·资料 Wiki</h1>
+      <span class="sub" id="packPath"></span>
+      <span class="stat" id="stat">词条待录入</span>
+    </div>
+    <div class="nav">
+      <a href="https://golden-epic-editor.app.workbuddy.host/review.html?sharecode=O5AC4OAROG" target="_blank" rel="noopener">提交修改 / 勘误</a>
+    </div>
+    <div class="search-wrap">
+      <input id="search" class="search" type="text" autocomplete="off" placeholder="搜索卡牌、机制、成就、角色…  按 / 聚焦" >
+      <button id="clear" class="clear" title="清空">×</button>
+    </div>
+  </div>
+</div>
+
+<nav class="tabs" id="tabs"></nav>
+<div class="filters" id="filters"></div>
+
+<main class="main">
+  <p class="section-title" id="sectionTitle"></p>
+  <div id="grid"></div>
+</main>
+
+<p class="foot">页面框架已搭好 · 词条待录入</p>
+
+<script>
+/* 幕布《黄金史诗分类》大纲（与 .wiki_build.py 同一份模板） */
+const OUTLINE = `# 黄金史诗分类
+卡牌
+- 黄金史诗·本体
+- 黄金史诗·银河漫游
+  - 阵营
+    - 「黑塔」空间站
+    - 贝洛伯格
+    - 仙舟
+    - 匹诺康尼
+    - 星穹列车
+    - 星核猎手
+    - 星际和平公司
+    - 巡海游侠
+    - 酒馆
+    - 流光忆庭
+    - 天才俱乐部
+    - 黄金裔
+    - 圣杯战争
+    - 星间旅人
+- 黄金史诗·银河漫游DLC
+  - 黄金史诗·银河漫游·旧贸再约
+  - 黄金史诗·银河漫游·美德与罪
+  - 黄金史诗·银河漫游·少女战记
+  - 黄金史诗·银河漫游·四影谐光
+  - 黄金史诗·银河漫游·往事乐园
+  - 黄金史诗·银河漫游·智库研循
+
+效果
+- 黄金史诗·本体
+- 黄金史诗·银河漫游
+- 黄金史诗·银河漫游DLC
+  - 黄金史诗·银河漫游·旧贸再约
+  - 黄金史诗·银河漫游·美德与罪
+  - 黄金史诗·银河漫游·少女战记
+  - 黄金史诗·银河漫游·四影谐光
+  - 黄金史诗·银河漫游·往事乐园
+  - 黄金史诗·银河漫游·智库研循
+
+机制
+- 通用机制
+- 专属机制
+  - 黄金史诗·银河漫游
+  - 黄金史诗·银河漫游DLC
+    - 黄金史诗·银河漫游·旧贸再约
+    - 黄金史诗·银河漫游·美德与罪
+    - 黄金史诗·银河漫游·少女战记
+    - 黄金史诗·银河漫游·四影谐光
+    - 黄金史诗·银河漫游·往事乐园
+    - 黄金史诗·银河漫游·智库研循
+
+角色文案
+
+推荐牌组/流派
+- 推荐牌组
+  - 黄金史诗·银河漫游
+  - 黄金史诗·银河漫游DLC
+    - 黄金史诗·银河漫游·旧贸再约
+    - 黄金史诗·银河漫游·美德与罪
+    - 黄金史诗·银河漫游·少女战记
+    - 黄金史诗·银河漫游·四影谐光
+    - 黄金史诗·银河漫游·往事乐园
+    - 黄金史诗·银河漫游·智库研循
+- 流派
+  - 黄金史诗·本体
+
+成就
+- 常驻
+  - 黄金史诗·本体
+  - 黄金史诗·银河漫游
+  - 黄金史诗·银河漫游DLC
+    - 黄金史诗·银河漫游·旧贸再约
+    - 黄金史诗·银河漫游·美德与罪
+    - 黄金史诗·银河漫游·少女战记
+    - 黄金史诗·银河漫游·四影谐光
+    - 黄金史诗·银河漫游·往事乐园
+    - 黄金史诗·银河漫游·智库研循
+- 隐藏
+  - 黄金史诗·本体
+  - 黄金史诗·银河漫游
+  - 黄金史诗·银河漫游DLC
+    - 黄金史诗·银河漫游·旧贸再约
+    - 黄金史诗·银河漫游·美德与罪
+    - 黄金史诗·银河漫游·少女战记
+    - 黄金史诗·银河漫游·四影谐光
+    - 黄金史诗·银河漫游·往事乐园
+    - 黄金史诗·银河漫游·智库研循`;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* 解析大纲 */
+const TREE = [];
+{
+  let stack = [];
+  for(const ln of OUTLINE.split('\n')){
+    const s = ln.trim();
+    if(!s || s.startsWith('#')) continue;
+    if(s.startsWith('- ')){
+      const indent = ln.length - ln.replace(/^ +/,'').length;
+      const d = Math.floor(indent/2) + 1;
+      const node = {name:s.slice(2).trim(), children:[]};
+      while(stack.length && stack[stack.length-1][0] >= d) stack.pop();
+      if(stack.length) stack[stack.length-1][1].children.push(node);
+      else TREE.push(node);
+      stack.push([d,node]);
+    } else {
+      TREE.push({name:s,children:[]});
+      stack = [[0,TREE[TREE.length-1]]];
+    }
+  }
+}
+
+/* 按资料包裁剪幕布树 */
+const q = new URLSearchParams(location.search || (document.body.dataset.defaultQuery || ''));
+const packKey = q.get('pack') || 'base';
+const sub = (q.get('sub') || '').trim();
+const PACK = {
+  base: {title:'黄金史诗·本体', crumb:'总分类 › 黄金史诗·本体', targets:[['黄金史诗·本体']]},
+  roam: {title:'黄金史诗·银河漫游', crumb:'总分类 › 黄金史诗·银河漫游', targets:[['黄金史诗·银河漫游']]},
+  dlc:  {title:'黄金史诗·银河漫游DLC' + (sub ? ' › '+sub : ''),
+         crumb:'总分类 › 黄金史诗·银河漫游DLC' + (sub ? ' › '+sub : ''),
+         targets:[sub ? ['黄金史诗·银河漫游DLC','黄金史诗·银河漫游·'+sub] : ['黄金史诗·银河漫游DLC']]}
+}[packKey] || {title:'黄金史诗·本体',crumb:'总分类 › 黄金史诗·本体',targets:[['黄金史诗·本体']]};
+
+function matches(path){
+  if(path[0]==='角色文案') return packKey==='roam'; // 仅银河漫游 Wiki 保留角色文案
+  if(path[0]==='机制' && path[1]==='通用机制') return true; // 通用机制三处共用
+  return PACK.targets.some(t => t.every(x => path.includes(x)));
+}
+function prune(node, path){
+  const p = [...path, node.name];
+  const kids = (node.children||[]).map(c=>prune(c,p)).filter(Boolean);
+  return matches(p) || kids.length ? {name:node.name,children:kids} : null;
+}
+const SECTIONS = TREE.map(n=>prune(n,[])).filter(Boolean);
+
+const STATE = { sec:0, mpath:[], query:'' };
+function nodeAt(root, path){
+  let n = root;
+  for(const name of path){ if(!n||!n.children) return null; n = n.children.find(c=>c.name===name); }
+  return n || null;
+}
+/* 银河漫游 Wiki：卡牌下级分类直接铺开「阵营」下的 14 个阵营，去掉「黄金史诗·银河漫游」「阵营」两层外壳 */
+if(packKey==='roam'){
+  const cardSec = SECTIONS.find(s=>s.name==='卡牌');
+  if(cardSec){
+    const factions = nodeAt(cardSec, ['黄金史诗·银河漫游','阵营']);
+    if(factions && factions.children && factions.children.length){
+      cardSec.children = factions.children;
+      cardSec.flatLabel = '阵营';
+    }
+  }
+}
+/* 板块标签：本体只留「流派」，其余只留「推荐牌组」 */
+function secLabel(name){
+  if(name==='推荐牌组/流派') return packKey==='base' ? '流派' : '推荐牌组';
+  return name;
+}
+/* 下级分类规则（所有资料包一致）：
+   - 效果：全部 / 增益效果 / 负面效果
+   - 机制：全部 / 通用机制 / 专属机制
+   - 成就：全部 / 常驻 / 隐藏
+   - 银河漫游「卡牌」为 14 个阵营；其余包的「卡牌」及「流派」「推荐牌组」无下级分类 */
+const SUB_CATS = {
+  '效果': ['增益效果','负面效果'],
+  '机制': ['通用机制','专属机制'],
+  '成就': ['常驻','隐藏']
+};
+for(const sec of SECTIONS){
+  const label = secLabel(sec.name);
+  if(SUB_CATS[sec.name]){
+    sec.children = SUB_CATS[sec.name].map(n=>({name:n,children:[]}));
+    sec.flatLabel = '下级分类';
+  } else if(label==='流派' || label==='推荐牌组' || (sec.name==='卡牌' && packKey!=='roam')){
+    sec.children = [];
+  }
+}
+
+function renderTabs(){
+  $('#tabs').innerHTML = SECTIONS.map((s,i)=>
+    `<button class="tab ${STATE.sec===i?'active':''}" data-sec="${i}">${esc(secLabel(s.name))}<span class="n">0</span></button>`
+  ).join('');
+  $('#tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+    STATE.sec = +b.dataset.sec; STATE.mpath = []; renderAll();
+  });
+}
+
+function renderFilters(){
+  const root = SECTIONS[STATE.sec];
+  if(!root || !root.children || !root.children.length){ $('#filters').innerHTML = ''; return; }
+  const labels = [root.flatLabel || '下级分类','细分','阵营 / 子包','细分'];
+  let html = '', prefix = [];
+  for(let depth=0; depth<4; depth++){
+    const cur = nodeAt(root, prefix);
+    if(!cur || !cur.children || !cur.children.length) break;
+    const chosen = STATE.mpath[depth] || '';
+    html += `<span class="filter-label">${labels[depth]||'细分'}</span><div class="chips">`+
+      [['','全部'], ...cur.children.map(c=>[c.name,c.name])]
+        .map(([k,label])=>`<button class="chip ${chosen===k?'active':''}" data-d="${depth}" data-v="${esc(k)}">${esc(label)}</button>`)
+        .join('')+`</div>`;
+    if(!chosen) break;
+    prefix.push(chosen);
+  }
+  $('#filters').innerHTML = html;
+  $('#filters').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{
+    const d = +b.dataset.d, v = b.dataset.v;
+    STATE.mpath = STATE.mpath.slice(0,d);
+    if(v) STATE.mpath.push(v);
+    renderFilters(); renderMain();
+  });
+}
+
+function leaves(node, path, out){
+  const p = [...path, node.name];
+  if(!node.children || !node.children.length){ out.push(p); return; }
+  node.children.forEach(c=>leaves(c,p,out));
+}
+function renderMain(){
+  const sec = SECTIONS[STATE.sec];
+  const cur = nodeAt(sec, STATE.mpath);
+  const ls = [];
+  if(cur && (cur.children||[]).length) cur.children.forEach(c=>leaves(c,[sec.name,...STATE.mpath],ls));
+  else leaves(sec,[],ls);
+  const crumb = [secLabel(sec.name), ...STATE.mpath].join(' › ');
+  $('#sectionTitle').textContent = `${crumb} · 页面框架已搭好，词条待录入`;
+  const planList = ls.slice(0,24).map(p=>p.join(' › '));
+  $('#grid').innerHTML = `<div class="empty-box">
+      <div class="big">⌕</div>
+      <h2>${esc(PACK.title)}</h2>
+      <p>此资料包的页面与分类层级已按幕布模板搭好，卡牌内容暂未录入。</p>
+      <div class="plan">${planList.map(p=>`<span>${esc(p)}</span>`).join('')}</div>
+    </div>`;
+}
+
+function renderAll(){ renderTabs(); renderFilters(); renderMain(); }
+$('#packTitle').textContent = PACK.title;
+$('#packPath').textContent = PACK.crumb;
+document.title = PACK.title + ' · 黄金史诗·资料 Wiki';
+$('#back').onclick = ()=>{
+  if(history.length > 1) history.back();
+  else location.href = 'index.html';
+};
+$('#search').addEventListener('input', e=>{ $('#clear').classList.toggle('show', !!e.target.value); });
+$('#clear').onclick = ()=>{ $('#search').value=''; $('#clear').classList.remove('show'); };
+document.addEventListener('keydown', e=>{ if(e.key==='/' && document.activeElement!==$('#search')){ e.preventDefault(); $('#search').focus(); } });
+renderAll();
+</script>
+</body>
+</html>
