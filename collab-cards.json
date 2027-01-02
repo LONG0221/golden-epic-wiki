@@ -10,7 +10,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 12:40",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "效果"
+  ],
+  "collab": true
  },
  {
   "id": 33,
@@ -23,7 +28,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 13:10",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "效果"
+  ],
+  "collab": true
  },
  {
   "id": 29,
@@ -36,7 +46,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 12:52",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "效果"
+  ],
+  "collab": true
  },
  {
   "id": 55,
@@ -51,7 +66,12 @@
   "refs": [
    "布洛妮娅"
   ],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "黄金史诗·银河漫游 › 增益效果"
+  ],
+  "collab": true
  },
  {
   "id": 54,
@@ -66,7 +86,12 @@
   "refs": [
    "希儿"
   ],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "黄金史诗·银河漫游 › 专属机制"
+  ],
+  "collab": true
  },
  {
   "id": 23,
@@ -79,7 +104,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 12:39",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "效果"
+  ],
+  "collab": true
  },
  {
   "id": 27,
@@ -92,7 +122,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 12:44",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "效果"
+  ],
+  "collab": true
  },
  {
   "id": 41,
@@ -105,7 +140,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 13:20",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "卡牌"
+  ],
+  "collab": true
  },
  {
   "id": 50,
@@ -118,7 +158,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 13:28",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "其他"
+  ],
+  "collab": true
  },
  {
   "id": 15,
@@ -131,7 +176,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-01 12:27",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "效果"
+  ],
+  "collab": true
  },
  {
   "id": 34,
@@ -144,7 +194,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 13:11",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "效果"
+  ],
+  "collab": true
  },
  {
   "id": 53,
@@ -159,7 +214,12 @@
   "refs": [
    "作战再部署"
   ],
-  "roleCard": true
+  "roleCard": true,
+  "tags": [],
+  "mubu": [
+   "黄金史诗·银河漫游 › 贝洛伯格"
+  ],
+  "collab": true
  },
  {
   "id": 52,
@@ -174,7 +234,14 @@
   "refs": [
    "再现"
   ],
-  "roleCard": true
+  "roleCard": true,
+  "tags": [
+   "希儿"
+  ],
+  "mubu": [
+   "角色文案"
+  ],
+  "collab": true
  },
  {
   "id": 14,
@@ -187,7 +254,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-01 10:27",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "效果"
+  ],
+  "collab": true
  },
  {
   "id": 48,
@@ -200,7 +272,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 13:26",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "效果"
+  ],
+  "collab": true
  },
  {
   "id": 46,
@@ -213,7 +290,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 13:25",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "效果"
+  ],
+  "collab": true
  },
  {
   "id": 25,
@@ -226,7 +308,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 12:43",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "效果"
+  ],
+  "collab": true
  },
  {
   "id": 16,
@@ -239,7 +326,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-01 12:32",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "卡牌"
+  ],
+  "collab": true
  },
  {
   "id": 37,
@@ -252,7 +344,13 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 13:18",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "机制",
+   "专属机制"
+  ],
+  "collab": true
  },
  {
   "id": 47,
@@ -265,7 +363,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 13:26",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "效果"
+  ],
+  "collab": true
  },
  {
   "id": 39,
@@ -278,7 +381,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 13:19",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "效果"
+  ],
+  "collab": true
  },
  {
   "id": 38,
@@ -291,7 +399,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 13:18",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "效果"
+  ],
+  "collab": true
  },
  {
   "id": 42,
@@ -304,7 +417,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 13:20",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "卡牌"
+  ],
+  "collab": true
  },
  {
   "id": 43,
@@ -317,7 +435,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 13:22",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "卡牌"
+  ],
+  "collab": true
  },
  {
   "id": 31,
@@ -330,7 +453,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 13:08",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "其他"
+  ],
+  "collab": true
  },
  {
   "id": 45,
@@ -343,7 +471,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 13:24",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "效果"
+  ],
+  "collab": true
  },
  {
   "id": 13,
@@ -356,7 +489,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-01 10:24",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "效果"
+  ],
+  "collab": true
  },
  {
   "id": 35,
@@ -369,7 +507,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 13:12",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "效果"
+  ],
+  "collab": true
  },
  {
   "id": 22,
@@ -382,7 +525,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 12:34",
   "refs": [],
-  "roleCard": true
+  "roleCard": true,
+  "tags": [],
+  "mubu": [
+   "卡牌"
+  ],
+  "collab": true
  },
  {
   "id": 36,
@@ -395,7 +543,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 13:17",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "卡牌"
+  ],
+  "collab": true
  },
  {
   "id": 30,
@@ -408,7 +561,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 13:06",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "卡牌"
+  ],
+  "collab": true
  },
  {
   "id": 28,
@@ -421,7 +579,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 12:51",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "效果"
+  ],
+  "collab": true
  },
  {
   "id": 18,
@@ -434,7 +597,13 @@
   "author": "岁月壹花",
   "created_at": "2027-01-01 12:36",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "机制",
+   "专属机制"
+  ],
+  "collab": true
  },
  {
   "id": 57,
@@ -449,7 +618,12 @@
   "refs": [
    "献予「门径」之诗"
   ],
-  "roleCard": true
+  "roleCard": true,
+  "tags": [],
+  "mubu": [
+   "黄金史诗·银河漫游 › 黄金裔"
+  ],
+  "collab": true
  },
  {
   "id": 12,
@@ -462,7 +636,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-01 10:20",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "效果"
+  ],
+  "collab": true
  },
  {
   "id": 32,
@@ -475,7 +654,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 13:09",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "效果"
+  ],
+  "collab": true
  },
  {
   "id": 40,
@@ -488,7 +672,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 13:19",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "卡牌"
+  ],
+  "collab": true
  },
  {
   "id": 49,
@@ -501,7 +690,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 13:27",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "效果"
+  ],
+  "collab": true
  },
  {
   "id": 19,
@@ -514,7 +708,13 @@
   "author": "岁月壹花",
   "created_at": "2027-01-01 12:36",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "机制",
+   "专属机制"
+  ],
+  "collab": true
  },
  {
   "id": 56,
@@ -530,7 +730,14 @@
    "至高之姿",
    "献予「浪漫」之诗"
   ],
-  "roleCard": true
+  "roleCard": true,
+  "tags": [
+   "阿格莱雅"
+  ],
+  "mubu": [
+   "角色文案"
+  ],
+  "collab": true
  },
  {
   "id": 51,
@@ -543,7 +750,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 13:29",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "其他"
+  ],
+  "collab": true
  },
  {
   "id": 44,
@@ -556,6 +768,12 @@
   "author": "岁月壹花",
   "created_at": "2027-01-02 13:23",
   "refs": [],
-  "roleCard": false
+  "roleCard": false,
+  "tags": [],
+  "mubu": [
+   "机制",
+   "专属机制"
+  ],
+  "collab": true
  }
 ]

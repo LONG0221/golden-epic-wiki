@@ -104,23 +104,84 @@ a{color:var(--accent);text-decoration:none}
 .card .preview{font-size:12.5px;color:var(--fg2);line-height:1.7;
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .card .uploader{position:absolute;right:12px;bottom:8px;font-size:11px;color:var(--fg3)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
-.modal.show{display:flex}
-.modal-box{background:var(--bg2);border:1px solid var(--gold2);border-radius:12px;max-width:640px;width:100%;max-height:82vh;overflow:auto;padding:22px 24px}
-.modal-box h2{margin:0 0 8px;color:var(--gold);font-size:19px}
-.modal-box .cat{font-size:12px;color:var(--fg3);margin-bottom:14px}
-.modal-box .body{font-size:14px;color:var(--fg);line-height:1.85;white-space:pre-wrap}
-.modal-box .by{text-align:right;font-size:12px;font-style:italic;color:var(--fg3);margin-top:20px}
-.modal-box .close{float:right;background:var(--bg3);border:1px solid var(--line);color:var(--fg2);border-radius:6px;padding:3px 10px;cursor:pointer}
+/* 详情抽屉（沿用旧版右侧抽屉 + 移动端适配） */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.66);z-index:90;opacity:0;pointer-events:none;transition:opacity .2s}
+.overlay.show{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);
+  background:var(--bg2);border-left:1px solid var(--line);z-index:100;
+  transform:translateX(100%);transition:transform .25s cubic-bezier(.2,.8,.2,1);
+  display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.45);
+}
+.drawer.show{transform:translateX(0)}
+.drawer-head{padding:20px 24px 16px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:12px}
+.drawer-head .t{flex:1;min-width:0}
+.drawer-head h2{margin:0 0 8px;font-size:20px;color:var(--gold);word-break:break-word}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:11px;padding:2px 8px;border-radius:5px;border:1px solid var(--line);color:var(--fg2);background:var(--bg3)}
+.badge.role{color:#7fd1a6;border-color:rgba(127,209,166,.3);background:rgba(127,209,166,.08)}
+.badge.cat-card{color:var(--gold);border-color:rgba(232,196,122,.28);background:rgba(232,196,122,.07)}
+.badge.cat-effect{color:#7fd1a6;border-color:rgba(127,209,166,.3);background:rgba(127,209,166,.08)}
+.badge.cat-mechanic{color:var(--purple);border-color:rgba(176,140,255,.28);background:rgba(176,140,255,.07)}
+.drawer .close{
+  background:var(--bg3);border:1px solid var(--line);color:var(--fg2);
+  width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:18px;line-height:1;flex-shrink:0;
+}
+.drawer .close:hover{color:var(--fg);border-color:var(--fg3)}
+.drawer-body{padding:20px 24px 50px;overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch}
+.body-text{font-size:14px;line-height:1.85;white-space:pre-wrap;word-break:break-word;color:var(--fg)}
+.body-text .kw{color:var(--gold);border-bottom:1px dashed rgba(232,196,122,.4);cursor:pointer;padding:0 1px}
+.body-text .kw:hover{background:rgba(232,196,122,.12)}
+.sec{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.sec h4{margin:0 0 10px;font-size:12px;color:var(--fg3);font-weight:600;letter-spacing:.5px}
+.mech-preview{
+  display:block;cursor:pointer;background:var(--bg3);border:1px solid var(--line);
+  border-left:3px solid var(--cyan);border-radius:8px;padding:12px 14px;margin:10px 0;
+  transition:border-color .15s,background .15s;
+}
+.mech-preview:hover{border-color:var(--cyan);background:var(--bg2)}
+.mp-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.mp-title{font-size:13.5px;color:var(--cyan);font-weight:600}
+.mp-badge{font-size:10px;padding:1px 6px;border-radius:4px;background:rgba(99,198,198,.1);color:var(--cyan);border:1px solid rgba(99,198,198,.25)}
+.mp-open{margin-left:auto;font-size:11px;color:var(--fg3)}
+.mech-preview:hover .mp-open{color:var(--cyan)}
+.mp-text{font-size:12.5px;line-height:1.75;color:var(--fg2);white-space:pre-wrap;word-break:break-word;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mp-badge.mp-card{color:var(--gold);border-color:rgba(232,196,122,.28);background:rgba(232,196,122,.07)}
+.mp-badge.mp-mechanic{color:var(--purple);border-color:rgba(176,140,255,.28);background:rgba(176,140,255,.07)}
+.mp-badge.mp-effect{color:#7fd1a6;border-color:rgba(127,209,166,.3);background:rgba(127,209,166,.08)}
+.mp-expand{
+  display:block;width:100%;margin:8px 0 2px;padding:10px 12px;
+  background:var(--bg3);border:1px solid var(--line);border-radius:8px;
+  color:var(--cyan);font-size:12.5px;cursor:pointer;text-align:center;transition:.15s;
+}
+.mp-expand:hover{border-color:var(--cyan);background:var(--bg2)}
+.tag-link{
+  display:inline-block;background:var(--bg3);border:1px solid var(--line);color:var(--fg2);
+  padding:3px 9px;border-radius:6px;font-size:12px;margin:0 6px 6px 0;cursor:pointer;
+}
+.tag-link:hover{border-color:var(--accent);color:#a9c0ff}
+.drawer-corner{position:absolute;right:24px;bottom:14px;font-size:12px;font-style:italic;color:var(--fg3)}
+.correction{display:inline-block;margin-top:18px;font-size:12px;color:var(--gold)}
+.hint{font-size:11.5px;color:var(--fg3);margin-top:10px}
 .foot{max-width:1180px;margin:0 auto;padding:0 20px 40px;font-size:12px;color:var(--fg3);text-align:center}
 .foot a{color:var(--gold)}
 @media (max-width:640px){
   .top{padding:10px 14px 8px}
   .tabs,.filters,.main{padding-left:14px;padding-right:14px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex-shrink:0;padding:8px 14px}
   .brand .stat{margin-left:0;width:100%}
   .brand .sub{display:none}
+  .cards{grid-template-columns:1fr;gap:10px}
   .chip{padding:7px 12px}
   .empty-box{padding:34px 14px}
+  .drawer{width:100%;border-left:none;border-top:1px solid var(--gold2)}
+  .drawer-head,.drawer-body{padding-left:18px;padding-right:18px}
+  .drawer-corner{right:18px;bottom:12px}
+  .mp-expand{padding:12px 10px;font-size:13px}
+  .mp-open{font-size:11px}
 }
 </style>
 </head>
@@ -152,17 +213,17 @@ a{color:var(--accent);text-decoration:none}
   <div id="grid"></div>
 </main>
 
-<p class="foot">页面框架已搭好 · 协作录入的词条自动同步</p>
+<p class="foot">旧版词条已按总分类适配 · 协作录入自动同步</p>
 
-<div class="modal" id="modal">
-  <div class="modal-box">
-    <button class="close" id="modalClose" type="button">关闭</button>
-    <h2 id="mTitle"></h2>
-    <div class="cat" id="mCat"></div>
-    <div class="body" id="mBody"></div>
-    <div class="by" id="mBy"></div>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="详情">
+  <div class="drawer-head">
+    <div class="t"><h2 id="mTitle"></h2><div class="badges" id="mBadges"></div></div>
+    <button class="close" id="modalClose" type="button" title="关闭">×</button>
   </div>
-</div>
+  <div class="drawer-body" id="mBody"></div>
+  <div class="drawer-corner" id="mBy"></div>
+</aside>
 
 <script>
 /* 幕布《黄金史诗分类》大纲（与 .wiki_build.py 同一份模板） */
@@ -344,7 +405,40 @@ for(const sec of SECTIONS){
   }
 }
 
-let COLLAB_CARDS = [];
+let ENTRIES = [];
+let BY_NAME = new Map();
+
+/* 关联词条索引：旧版全量词条 + 协作录入（含角色卡、双链 refs） */
+function entryOf(name){
+  return BY_NAME.get(name) || null;
+}
+function relatedRefs(c){
+  const raw = c.refs || [];
+  const out = [], seen = new Set();
+  for(const name of raw){
+    if(seen.has(name) || name===c.name) continue;
+    if(!entryOf(name)) continue;
+    seen.add(name); out.push(name);
+  }
+  if(out.length) return out;
+  for(const m of String(c.content || c.text || '').matchAll(/「([^」]+)」/g)){
+    const name = m[1];
+    if(seen.has(name) || name===c.name || !entryOf(name)) continue;
+    seen.add(name); out.push(name);
+  }
+  return out;
+}
+function linkify(text){
+  return esc(text).replace(/「([^」]+)」/g, (s, name)=>{
+    return entryOf(name) ? `<span class="kw" data-goto="${esc(name)}">「${esc(name)}」</span>` : s;
+  });
+}
+function catClass(cat){
+  if(/卡牌|角色/.test(cat||'')) return 'cat-card';
+  if(/效果/.test(cat||'')) return 'cat-effect';
+  if(/机制/.test(cat||'')) return 'cat-mechanic';
+  return '';
+}
 
 function cardInPack(c){
   const cp = c.pack || '黄金史诗·银河漫游';
@@ -362,18 +456,18 @@ function cardsForSec(secIndex, ignoreChips){
   const label = secLabel(s.name);
   const chosenSub = ignoreChips ? '' : (STATE.mpath[STATE.mpath.length-1] || '');
   const kw = ($('#search').value || '').trim().toLowerCase();
-  return COLLAB_CARDS.filter(c=>{
+  return ENTRIES.filter(c=>{
     if(!cardInPack(c)) return false;
     if(c.section){
       if(c.section !== label && c.section !== s.name) return false;
     } else if(label !== '其他' && s.name !== '其他') return false;
     if(chosenSub && c.sub !== chosenSub) return false;
-    if(kw && !((c.name+' '+c.content+' '+c.category).toLowerCase().includes(kw))) return false;
+    if(kw && !((c.name+' '+c.content+' '+c.category+' '+(c.tags||[]).join(' ')).toLowerCase().includes(kw))) return false;
     return true;
   });
 }
 function ensureOtherSection(){
-  const hasOther = COLLAB_CARDS.some(c => cardInPack(c) && c.section === '其他');
+  const hasOther = ENTRIES.some(c => cardInPack(c) && c.section === '其他');
   if(hasOther && !SECTIONS.some(s => s.name === '其他')) SECTIONS.push({name:'其他', children:[]});
 }
 
@@ -424,8 +518,8 @@ function renderMain(){
   else leaves(sec,[],ls);
   const crumb = [secLabel(sec.name), ...STATE.mpath].join(' › ');
   const list = cardsForSec(STATE.sec, false);
-  const total = COLLAB_CARDS.filter(cardInPack).length;
-  $('#stat').textContent = `协作录入 ${total} 条`;
+  const total = ENTRIES.filter(cardInPack).length;
+  $('#stat').textContent = `共 ${total} 条词条`;
   $('#sectionTitle').textContent = `${crumb} · ${list.length} 条`;
   if(!list.length){
     const planList = ls.slice(0,24).map(p=>p.join(' › '));
@@ -439,19 +533,89 @@ function renderMain(){
   }
   $('#grid').innerHTML = `<div class="cards">` + list.map(c=>`<div class="card" data-id="${esc(c.id)}">
       <h3>${esc(c.name)}</h3>
-      <div class="cat">${esc(c.category || c.section || '')}</div>
+      <div class="cat">${esc(c.category || c.section || '')}${c.roleCard ? ' <span class="badge role">角色卡</span>' : ''}</div>
       <div class="preview">${esc(c.content)}</div>
       <div class="uploader">${esc(c.author || '褞铃音')}</div>
     </div>`).join('') + `</div>`;
   $('#grid').querySelectorAll('.card').forEach(el=>el.onclick=()=>{
     const c = list.find(x => String(x.id) === el.dataset.id);
-    if(!c) return;
-    $('#mTitle').textContent = c.name;
-    $('#mCat').textContent = c.category || c.section || '';
-    $('#mBody').textContent = c.content;
-    $('#mBy').textContent = '该词条由' + (c.author || '褞铃音') + '上传';
-    $('#modal').classList.add('show');
+    if(c) openDetail(c);
   });
+}
+
+/* ============ 详情抽屉 + 角色关联 / 关联词条展开 ============ */
+function openDetail(c){
+  if(!c) return;
+  const cat = c.category || c.section || '';
+  $('#mTitle').textContent = c.name;
+  $('#mBadges').innerHTML =
+    `<span class="badge ${catClass(cat)}">${esc(cat || '词条')}</span>` +
+    (c.roleCard ? `<span class="badge role">角色卡</span>` : '');
+  $('#mBy').textContent = '该词条由' + (c.author || '褞铃音') + '上传';
+
+  const refs = relatedRefs(c);
+  const MAX = 10, shown = refs.slice(0, MAX), more = refs.length - shown.length;
+  const previewHTML = name => {
+    const t = entryOf(name);
+    if(!t) return '';
+    const tc = t.category || t.section || '';
+    const txt = String(t.content || t.text || '');
+    return `<div class="mech-preview" data-goto="${esc(name)}" title="点击查看完整词条">
+      <div class="mp-head"><span class="mp-title">${esc(name)}</span>
+        <span class="mp-badge ${catClass(tc)}">${esc(tc || '词条')}</span>
+        <span class="mp-open">查看完整条目 →</span></div>
+      <div class="mp-text">${esc(txt)}</div>
+    </div>`;
+  };
+  const shownHTML = shown.map(previewHTML).join('');
+  const fullHTML = refs.map(previewHTML).join('');
+  let body = `<div class="body-text">${linkify(String(c.content || c.text || ''))}</div>`;
+  if(refs.length){
+    body += `<div class="sec"><h4>关联词条 · ${refs.length}</h4>
+      <div id="refsList">${shownHTML}</div>
+      ${more ? `<button type="button" class="mp-expand" id="refsExpand" data-expanded="0">展开查看剩余 ${more} 个关联词条 ▾</button>` : ''}
+    </div>`;
+  }
+  if(c.tags && c.tags.length){
+    body += `<div class="sec"><h4>关联标签</h4>` +
+      c.tags.map(t=>`<span class="tag-link" data-tag="${esc(t)}"># ${esc(t)}</span>`).join('') + `</div>`;
+  }
+  body += `<div><a class="correction" href="https://golden-epic-editor.app.workbuddy.host/review.html?sharecode=O5AC4OAROG&entry=${encodeURIComponent(c.name)}" target="_blank" rel="noopener">发现「${esc(c.name)}」有误？点此提交修改 →</a></div>`;
+  body += `<div class="hint">点击带下划线的「词条」或关联卡片可继续跳转 · Esc 关闭</div>`;
+  $('#mBody').innerHTML = body;
+  $('#mBody').scrollTop = 0;
+
+  function bindGoto(){
+    $('#mBody').querySelectorAll('[data-goto]').forEach(el=>{
+      el.onclick = ()=> openDetail(entryOf(el.dataset.goto));
+    });
+  }
+  bindGoto();
+  const exp = $('#refsExpand');
+  if(exp){
+    exp.onclick = ()=>{
+      const opened = exp.dataset.expanded === '1';
+      $('#refsList').innerHTML = opened ? shownHTML : fullHTML;
+      exp.dataset.expanded = opened ? '0' : '1';
+      exp.textContent = opened ? `展开查看剩余 ${more} 个关联词条 ▾` : '收起关联词条 ▴';
+      bindGoto();
+    };
+  }
+  $('#mBody').querySelectorAll('[data-tag]').forEach(el=>{
+    el.onclick = ()=>{
+      closeDetail();
+      $('#search').value = el.dataset.tag;
+      $('#clear').classList.add('show');
+      STATE.sec = 0; STATE.mpath = [];
+      renderAll();
+    };
+  });
+  $('#overlay').classList.add('show');
+  $('#drawer').classList.add('show');
+}
+function closeDetail(){
+  $('#overlay').classList.remove('show');
+  $('#drawer').classList.remove('show');
 }
 
 function renderAll(){ renderTabs(); renderFilters(); renderMain(); }
@@ -464,15 +628,16 @@ $('#back').onclick = ()=>{
 };
 $('#search').addEventListener('input', e=>{ $('#clear').classList.toggle('show', !!e.target.value); renderMain(); });
 $('#clear').onclick = ()=>{ $('#search').value=''; $('#clear').classList.remove('show'); renderMain(); };
-$('#modalClose').onclick = ()=> $('#modal').classList.remove('show');
-$('#modal').onclick = e=>{ if(e.target === $('#modal')) $('#modal').classList.remove('show'); };
+$('#modalClose').onclick = closeDetail;
+$('#overlay').onclick = closeDetail;
 document.addEventListener('keydown', e=>{
-  if(e.key==='Escape') $('#modal').classList.remove('show');
+  if(e.key==='Escape') closeDetail();
   if(e.key==='/' && document.activeElement!==$('#search')){ e.preventDefault(); $('#search').focus(); }
 });
 renderAll();
-fetch('collab-cards.json').then(r=>r.ok ? r.json() : []).then(d=>{
-  COLLAB_CARDS = Array.isArray(d) ? d : [];
+fetch('wiki-entries.json').then(r=>r.ok ? r.json() : []).then(d=>{
+  ENTRIES = Array.isArray(d) ? d : [];
+  BY_NAME = new Map(ENTRIES.map(e=>[e.name, e]));
   ensureOtherSection();
   renderAll();
 }).catch(()=>{});
