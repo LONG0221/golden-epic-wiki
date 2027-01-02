@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+<script>
+(function(){
+  var f = location.pathname.split('/').pop();
+  var page = (f === 'dlc.html' || f === 'wiki.html') ? f : '';
+  var q = new URLSearchParams(location.search);
+  q.set('sharecode', 'O5AC4OAROG');
+  location.replace('https://golden-epic-editor.app.workbuddy.host/wiki/' + page + '?' + q.toString());
+})();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>黄金史诗·资料 Wiki</title>
@@ -545,6 +554,7 @@ function renderMain(){
 /* ============ 详情抽屉 + 角色关联 / 关联词条展开 ============ */
 function openDetail(c){
   if(!c) return;
+  OPEN_NAME = c.name;
   const cat = c.category || c.section || '';
   $('#mTitle').textContent = c.name;
   $('#mBadges').innerHTML =
@@ -632,13 +642,44 @@ document.addEventListener('keydown', e=>{
   if(e.key==='Escape') closeDetail();
   if(e.key==='/' && document.activeElement!==$('#search')){ e.preventDefault(); $('#search').focus(); }
 });
-renderAll();
-fetch('wiki-entries.json').then(r=>r.ok ? r.json() : []).then(d=>{
-  ENTRIES = Array.isArray(d) ? d : [];
+const CLOUD_RPC = 'https://golden-epic-editor.app.workbuddy.host/.cloud/database/rest/rpc/';
+const PUB_KEY = 'wbpk_lfRaldx6avVibvSkWz38wX_qKkm1kbRrj7Ifx7v47C81RUbscRY6zT7';
+let OPEN_NAME = '';
+let LAST_SIG = '';
+
+function applyEntries(list){
+  ENTRIES = Array.isArray(list) ? list : [];
   BY_NAME = new Map(ENTRIES.map(e=>[e.name, e]));
   ensureOtherSection();
   renderAll();
+  if(OPEN_NAME && $('#drawer').classList.contains('show')){
+    const cur = entryOf(OPEN_NAME);
+    if(cur) openDetail(cur);
+  }
+}
+
+/* 实时从同源云端快照读取；跨源或离线时自动回退静态 wiki-entries.json */
+async function loadCloudEntries(){
+  try{
+    const r = await fetch(CLOUD_RPC + 'get_wiki_snapshot', {
+      method:'POST', headers:{'Content-Type':'application/json','x-wb-webapp-access-key':PUB_KEY}, body:'{}'
+    });
+    if(!r.ok) throw new Error('http ' + r.status);
+    let d = await r.json();
+    if(Array.isArray(d)) d = d[0] || {};
+    if(!d || !d.ok || !Array.isArray(d.entries)) throw new Error('bad snapshot');
+    const sig = d.entries.length + ':' + (d.entries.reduce((a,e)=>a + (e.name||'').length + (e.content||'').length + (e.category||'').length + (e.pack||'').length + (e.section||'').length + (e.sub||'').length, 0));
+    if(sig !== LAST_SIG){ LAST_SIG = sig; applyEntries(d.entries); }
+  }catch(e){ /* 静态兜底已渲染，不影响浏览 */ }
+}
+
+renderAll();
+fetch('wiki-entries.json').then(r=>r.ok ? r.json() : []).then(d=>{
+  if(!ENTRIES.length) applyEntries(d);
 }).catch(()=>{});
+loadCloudEntries();
+setInterval(()=>{ if(!document.hidden) loadCloudEntries(); }, 5000);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) loadCloudEntries(); });
 </script>
 </body>
 </html>

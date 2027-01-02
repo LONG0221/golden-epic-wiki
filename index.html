@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+<script>
+(function(){
+  var f = location.pathname.split('/').pop();
+  var page = (f === 'dlc.html' || f === 'wiki.html') ? f : '';
+  var q = new URLSearchParams(location.search);
+  q.set('sharecode', 'O5AC4OAROG');
+  location.replace('https://golden-epic-editor.app.workbuddy.host/wiki/' + page + '?' + q.toString());
+})();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>黄金史诗·资料 Wiki</title>
