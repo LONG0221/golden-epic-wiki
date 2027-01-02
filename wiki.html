@@ -119,7 +119,6 @@ a{color:var(--accent);text-decoration:none}
 .drawer-head h2{margin:0 0 8px;font-size:20px;color:var(--gold);word-break:break-word}
 .badges{display:flex;gap:6px;flex-wrap:wrap}
 .badge{font-size:11px;padding:2px 8px;border-radius:5px;border:1px solid var(--line);color:var(--fg2);background:var(--bg3)}
-.badge.role{color:#7fd1a6;border-color:rgba(127,209,166,.3);background:rgba(127,209,166,.08)}
 .badge.cat-card{color:var(--gold);border-color:rgba(232,196,122,.28);background:rgba(232,196,122,.07)}
 .badge.cat-effect{color:#7fd1a6;border-color:rgba(127,209,166,.3);background:rgba(127,209,166,.08)}
 .badge.cat-mechanic{color:var(--purple);border-color:rgba(176,140,255,.28);background:rgba(176,140,255,.07)}
@@ -533,7 +532,7 @@ function renderMain(){
   }
   $('#grid').innerHTML = `<div class="cards">` + list.map(c=>`<div class="card" data-id="${esc(c.id)}">
       <h3>${esc(c.name)}</h3>
-      <div class="cat">${esc(c.category || c.section || '')}${c.roleCard ? ' <span class="badge role">角色卡</span>' : ''}</div>
+      <div class="cat">${esc(c.category || c.section || '')}</div>
       <div class="preview">${esc(c.content)}</div>
       <div class="uploader">${esc(c.author || '褞铃音')}</div>
     </div>`).join('') + `</div>`;
@@ -549,8 +548,7 @@ function openDetail(c){
   const cat = c.category || c.section || '';
   $('#mTitle').textContent = c.name;
   $('#mBadges').innerHTML =
-    `<span class="badge ${catClass(cat)}">${esc(cat || '词条')}</span>` +
-    (c.roleCard ? `<span class="badge role">角色卡</span>` : '');
+    `<span class="badge ${catClass(cat)}">${esc(cat || '词条')}</span>`;
   $('#mBy').textContent = '该词条由' + (c.author || '褞铃音') + '上传';
 
   const refs = relatedRefs(c);
