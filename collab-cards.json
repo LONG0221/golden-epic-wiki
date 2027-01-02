@@ -8,7 +8,9 @@
   "section": "效果",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 12:40"
+  "created_at": "2027-01-02 12:40",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 33,
@@ -19,7 +21,9 @@
   "section": "效果",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 13:10"
+  "created_at": "2027-01-02 13:10",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 29,
@@ -30,7 +34,9 @@
   "section": "效果",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 12:52"
+  "created_at": "2027-01-02 12:52",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 55,
@@ -41,7 +47,11 @@
   "section": "效果",
   "sub": "增益效果",
   "author": "褞铃音",
-  "created_at": "2027-01-02 20:28"
+  "created_at": "2027-01-02 20:28",
+  "refs": [
+   "布洛妮娅"
+  ],
+  "roleCard": false
  },
  {
   "id": 54,
@@ -52,7 +62,11 @@
   "section": "机制",
   "sub": "专属机制",
   "author": "褞铃音",
-  "created_at": "2027-01-02 20:28"
+  "created_at": "2027-01-02 20:28",
+  "refs": [
+   "希儿"
+  ],
+  "roleCard": false
  },
  {
   "id": 23,
@@ -63,7 +77,9 @@
   "section": "效果",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 12:39"
+  "created_at": "2027-01-02 12:39",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 27,
@@ -74,7 +90,9 @@
   "section": "效果",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 12:44"
+  "created_at": "2027-01-02 12:44",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 41,
@@ -85,7 +103,9 @@
   "section": "卡牌",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 13:20"
+  "created_at": "2027-01-02 13:20",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 50,
@@ -96,7 +116,9 @@
   "section": "其他",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 13:28"
+  "created_at": "2027-01-02 13:28",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 15,
@@ -107,7 +129,9 @@
   "section": "效果",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-01 12:27"
+  "created_at": "2027-01-01 12:27",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 34,
@@ -118,7 +142,9 @@
   "section": "效果",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 13:11"
+  "created_at": "2027-01-02 13:11",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 53,
@@ -129,7 +155,11 @@
   "section": "卡牌",
   "sub": "贝洛伯格",
   "author": "褞铃音",
-  "created_at": "2027-01-02 20:27"
+  "created_at": "2027-01-02 20:27",
+  "refs": [
+   "作战再部署"
+  ],
+  "roleCard": true
  },
  {
   "id": 52,
@@ -140,7 +170,11 @@
   "section": "卡牌",
   "sub": "贝洛伯格",
   "author": "褞铃音",
-  "created_at": "2027-01-02 20:18"
+  "created_at": "2027-01-02 20:18",
+  "refs": [
+   "再现"
+  ],
+  "roleCard": true
  },
  {
   "id": 14,
@@ -151,7 +185,9 @@
   "section": "效果",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-01 10:27"
+  "created_at": "2027-01-01 10:27",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 48,
@@ -162,7 +198,9 @@
   "section": "效果",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 13:26"
+  "created_at": "2027-01-02 13:26",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 46,
@@ -173,7 +211,9 @@
   "section": "效果",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 13:25"
+  "created_at": "2027-01-02 13:25",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 25,
@@ -184,7 +224,9 @@
   "section": "效果",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 12:43"
+  "created_at": "2027-01-02 12:43",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 16,
@@ -195,7 +237,9 @@
   "section": "卡牌",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-01 12:32"
+  "created_at": "2027-01-01 12:32",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 37,
@@ -206,7 +250,9 @@
   "section": "机制",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 13:18"
+  "created_at": "2027-01-02 13:18",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 47,
@@ -217,7 +263,9 @@
   "section": "效果",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 13:26"
+  "created_at": "2027-01-02 13:26",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 39,
@@ -228,7 +276,9 @@
   "section": "效果",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 13:19"
+  "created_at": "2027-01-02 13:19",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 38,
@@ -239,7 +289,9 @@
   "section": "效果",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 13:18"
+  "created_at": "2027-01-02 13:18",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 42,
@@ -250,7 +302,9 @@
   "section": "卡牌",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 13:20"
+  "created_at": "2027-01-02 13:20",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 43,
@@ -261,7 +315,9 @@
   "section": "卡牌",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 13:22"
+  "created_at": "2027-01-02 13:22",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 31,
@@ -272,7 +328,9 @@
   "section": "其他",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 13:08"
+  "created_at": "2027-01-02 13:08",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 45,
@@ -283,7 +341,9 @@
   "section": "效果",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 13:24"
+  "created_at": "2027-01-02 13:24",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 13,
@@ -294,7 +354,9 @@
   "section": "效果",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-01 10:24"
+  "created_at": "2027-01-01 10:24",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 35,
@@ -305,7 +367,9 @@
   "section": "效果",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 13:12"
+  "created_at": "2027-01-02 13:12",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 22,
@@ -316,7 +380,9 @@
   "section": "卡牌",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 12:34"
+  "created_at": "2027-01-02 12:34",
+  "refs": [],
+  "roleCard": true
  },
  {
   "id": 36,
@@ -327,7 +393,9 @@
   "section": "卡牌",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 13:17"
+  "created_at": "2027-01-02 13:17",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 30,
@@ -338,7 +406,9 @@
   "section": "卡牌",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 13:06"
+  "created_at": "2027-01-02 13:06",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 28,
@@ -349,7 +419,9 @@
   "section": "效果",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 12:51"
+  "created_at": "2027-01-02 12:51",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 18,
@@ -360,7 +432,24 @@
   "section": "机制",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-01 12:36"
+  "created_at": "2027-01-01 12:36",
+  "refs": [],
+  "roleCard": false
+ },
+ {
+  "id": 57,
+  "name": "缇宝",
+  "content": "打出后使我方接下来造成的总伤害＋2，持续3回合。当我方通过卡牌技能获得手牌时，立即造成1点伤害，每张卡牌只能触发一次。",
+  "category": "黄金史诗·银河漫游 › 黄金裔",
+  "pack": "黄金史诗·银河漫游",
+  "section": "卡牌",
+  "sub": "黄金裔",
+  "author": "褞铃音",
+  "created_at": "2027-01-02 20:35",
+  "refs": [
+   "献予「门径」之诗"
+  ],
+  "roleCard": true
  },
  {
   "id": 12,
@@ -371,7 +460,9 @@
   "section": "效果",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-01 10:20"
+  "created_at": "2027-01-01 10:20",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 32,
@@ -382,7 +473,9 @@
   "section": "效果",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 13:09"
+  "created_at": "2027-01-02 13:09",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 40,
@@ -393,7 +486,9 @@
   "section": "卡牌",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 13:19"
+  "created_at": "2027-01-02 13:19",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 49,
@@ -404,7 +499,9 @@
   "section": "效果",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 13:27"
+  "created_at": "2027-01-02 13:27",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 19,
@@ -415,7 +512,9 @@
   "section": "机制",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-01 12:36"
+  "created_at": "2027-01-01 12:36",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 56,
@@ -426,7 +525,12 @@
   "section": "卡牌",
   "sub": "黄金裔",
   "author": "褞铃音",
-  "created_at": "2027-01-02 20:28"
+  "created_at": "2027-01-02 20:28",
+  "refs": [
+   "至高之姿",
+   "献予「浪漫」之诗"
+  ],
+  "roleCard": true
  },
  {
   "id": 51,
@@ -437,7 +541,9 @@
   "section": "其他",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 13:29"
+  "created_at": "2027-01-02 13:29",
+  "refs": [],
+  "roleCard": false
  },
  {
   "id": 44,
@@ -448,6 +554,8 @@
   "section": "机制",
   "sub": "",
   "author": "岁月壹花",
-  "created_at": "2027-01-02 13:23"
+  "created_at": "2027-01-02 13:23",
+  "refs": [],
+  "roleCard": false
  }
 ]
