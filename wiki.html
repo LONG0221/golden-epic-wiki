@@ -92,6 +92,25 @@ a{color:var(--accent);text-decoration:none}
   background:var(--bg3);border:1px solid var(--line);border-radius:6px;
   padding:3px 9px;font-size:11.5px;color:var(--fg2);
 }
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{
+  background:var(--bg2);border:1px solid var(--line);border-radius:10px;
+  padding:14px 15px 30px;cursor:pointer;position:relative;transition:.15s;
+}
+.card:hover{border-color:var(--gold2);transform:translateY(-2px)}
+.card h3{margin:0 0 6px;font-size:15px;color:var(--gold);font-weight:600}
+.card .cat{font-size:11px;color:var(--fg3);margin-bottom:8px}
+.card .preview{font-size:12.5px;color:var(--fg2);line-height:1.7;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .uploader{position:absolute;right:12px;bottom:8px;font-size:11px;color:var(--fg3)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-box{background:var(--bg2);border:1px solid var(--gold2);border-radius:12px;max-width:640px;width:100%;max-height:82vh;overflow:auto;padding:22px 24px}
+.modal-box h2{margin:0 0 8px;color:var(--gold);font-size:19px}
+.modal-box .cat{font-size:12px;color:var(--fg3);margin-bottom:14px}
+.modal-box .body{font-size:14px;color:var(--fg);line-height:1.85;white-space:pre-wrap}
+.modal-box .by{text-align:right;font-size:12px;font-style:italic;color:var(--fg3);margin-top:20px}
+.modal-box .close{float:right;background:var(--bg3);border:1px solid var(--line);color:var(--fg2);border-radius:6px;padding:3px 10px;cursor:pointer}
 .foot{max-width:1180px;margin:0 auto;padding:0 20px 40px;font-size:12px;color:var(--fg3);text-align:center}
 .foot a{color:var(--gold)}
 @media (max-width:640px){
@@ -132,7 +151,17 @@ a{color:var(--accent);text-decoration:none}
   <div id="grid"></div>
 </main>
 
-<p class="foot">页面框架已搭好 · 词条待录入</p>
+<p class="foot">页面框架已搭好 · 协作录入的词条自动同步</p>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="close" id="modalClose" type="button">关闭</button>
+    <h2 id="mTitle"></h2>
+    <div class="cat" id="mCat"></div>
+    <div class="body" id="mBody"></div>
+    <div class="by" id="mBy"></div>
+  </div>
+</div>
 
 <script>
 /* 幕布《黄金史诗分类》大纲（与 .wiki_build.py 同一份模板） */
@@ -314,9 +343,42 @@ for(const sec of SECTIONS){
   }
 }
 
+let COLLAB_CARDS = [];
+
+function cardInPack(c){
+  const cp = c.pack || '黄金史诗·银河漫游';
+  if(cp.startsWith('黄金史诗·银河漫游·')){
+    if(packKey !== 'dlc') return false;
+    return !sub || cp === '黄金史诗·银河漫游·' + sub;
+  }
+  const key = cp==='黄金史诗·本体' ? 'base' : cp==='黄金史诗·银河漫游' ? 'roam' : 'dlc';
+  if(key !== packKey) return false;
+  return !(packKey==='dlc' && sub);
+}
+function cardsForSec(secIndex, ignoreChips){
+  const s = SECTIONS[secIndex];
+  if(!s) return [];
+  const label = secLabel(s.name);
+  const chosenSub = ignoreChips ? '' : (STATE.mpath[STATE.mpath.length-1] || '');
+  const kw = ($('#search').value || '').trim().toLowerCase();
+  return COLLAB_CARDS.filter(c=>{
+    if(!cardInPack(c)) return false;
+    if(c.section){
+      if(c.section !== label && c.section !== s.name) return false;
+    } else if(label !== '其他' && s.name !== '其他') return false;
+    if(chosenSub && c.sub !== chosenSub) return false;
+    if(kw && !((c.name+' '+c.content+' '+c.category).toLowerCase().includes(kw))) return false;
+    return true;
+  });
+}
+function ensureOtherSection(){
+  const hasOther = COLLAB_CARDS.some(c => cardInPack(c) && c.section === '其他');
+  if(hasOther && !SECTIONS.some(s => s.name === '其他')) SECTIONS.push({name:'其他', children:[]});
+}
+
 function renderTabs(){
   $('#tabs').innerHTML = SECTIONS.map((s,i)=>
-    `<button class="tab ${STATE.sec===i?'active':''}" data-sec="${i}">${esc(secLabel(s.name))}<span class="n">0</span></button>`
+    `<button class="tab ${STATE.sec===i?'active':''}" data-sec="${i}">${esc(secLabel(s.name))}<span class="n">${cardsForSec(i,true).length}</span></button>`
   ).join('');
   $('#tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
     STATE.sec = +b.dataset.sec; STATE.mpath = []; renderAll();
@@ -360,14 +422,35 @@ function renderMain(){
   if(cur && (cur.children||[]).length) cur.children.forEach(c=>leaves(c,[sec.name,...STATE.mpath],ls));
   else leaves(sec,[],ls);
   const crumb = [secLabel(sec.name), ...STATE.mpath].join(' › ');
-  $('#sectionTitle').textContent = `${crumb} · 页面框架已搭好，词条待录入`;
-  const planList = ls.slice(0,24).map(p=>p.join(' › '));
-  $('#grid').innerHTML = `<div class="empty-box">
-      <div class="big">⌕</div>
-      <h2>${esc(PACK.title)}</h2>
-      <p>此资料包的页面与分类层级已按幕布模板搭好，卡牌内容暂未录入。</p>
-      <div class="plan">${planList.map(p=>`<span>${esc(p)}</span>`).join('')}</div>
-    </div>`;
+  const list = cardsForSec(STATE.sec, false);
+  const total = COLLAB_CARDS.filter(cardInPack).length;
+  $('#stat').textContent = `协作录入 ${total} 条`;
+  $('#sectionTitle').textContent = `${crumb} · ${list.length} 条`;
+  if(!list.length){
+    const planList = ls.slice(0,24).map(p=>p.join(' › '));
+    $('#grid').innerHTML = `<div class="empty-box">
+        <div class="big">⌕</div>
+        <h2>${esc(PACK.title)}</h2>
+        <p>此分类下暂无协作录入词条，页面与分类层级已按模板搭好。</p>
+        <div class="plan">${planList.map(p=>`<span>${esc(p)}</span>`).join('')}</div>
+      </div>`;
+    return;
+  }
+  $('#grid').innerHTML = `<div class="cards">` + list.map(c=>`<div class="card" data-id="${esc(c.id)}">
+      <h3>${esc(c.name)}</h3>
+      <div class="cat">${esc(c.category || c.section || '')}</div>
+      <div class="preview">${esc(c.content)}</div>
+      <div class="uploader">${esc(c.author || '褞铃音')}</div>
+    </div>`).join('') + `</div>`;
+  $('#grid').querySelectorAll('.card').forEach(el=>el.onclick=()=>{
+    const c = list.find(x => String(x.id) === el.dataset.id);
+    if(!c) return;
+    $('#mTitle').textContent = c.name;
+    $('#mCat').textContent = c.category || c.section || '';
+    $('#mBody').textContent = c.content;
+    $('#mBy').textContent = '该词条由' + (c.author || '褞铃音') + '上传';
+    $('#modal').classList.add('show');
+  });
 }
 
 function renderAll(){ renderTabs(); renderFilters(); renderMain(); }
@@ -378,10 +461,20 @@ $('#back').onclick = ()=>{
   if(history.length > 1) history.back();
   else location.href = 'index.html';
 };
-$('#search').addEventListener('input', e=>{ $('#clear').classList.toggle('show', !!e.target.value); });
-$('#clear').onclick = ()=>{ $('#search').value=''; $('#clear').classList.remove('show'); };
-document.addEventListener('keydown', e=>{ if(e.key==='/' && document.activeElement!==$('#search')){ e.preventDefault(); $('#search').focus(); } });
+$('#search').addEventListener('input', e=>{ $('#clear').classList.toggle('show', !!e.target.value); renderMain(); });
+$('#clear').onclick = ()=>{ $('#search').value=''; $('#clear').classList.remove('show'); renderMain(); };
+$('#modalClose').onclick = ()=> $('#modal').classList.remove('show');
+$('#modal').onclick = e=>{ if(e.target === $('#modal')) $('#modal').classList.remove('show'); };
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape') $('#modal').classList.remove('show');
+  if(e.key==='/' && document.activeElement!==$('#search')){ e.preventDefault(); $('#search').focus(); }
+});
 renderAll();
+fetch('collab-cards.json').then(r=>r.ok ? r.json() : []).then(d=>{
+  COLLAB_CARDS = Array.isArray(d) ? d : [];
+  ensureOtherSection();
+  renderAll();
+}).catch(()=>{});
 </script>
 </body>
 </html>
